@@ -76,6 +76,8 @@
       font-size: .9rem; font-weight: 700;
       display: flex; align-items: center; gap: .4rem;
       transition: background .2s, transform .15s;
+      border: none; cursor: pointer;
+      font-family: inherit;
     }
     .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
     .nav-cta svg { width: 16px; height: 16px; }
@@ -143,6 +145,7 @@
       display: flex; align-items: center; gap: .5rem;
       box-shadow: 0 4px 16px rgba(45,106,79,.35);
       transition: all .2s; cursor: pointer; border: none;
+      font-family: inherit;
     }
     .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45,106,79,.4); }
     .btn-secondary {
@@ -252,6 +255,122 @@
     .fb2 { bottom: 18%; left: -20px; }
     .fb3 { top: 55%; right: -25px; }
 
+    /* ── شاشة الـ Onboarding المميزة للكود الحالي ── */
+    .onboarding-screen-wrapper {
+      width: 100%;
+      min-height: calc(100vh - 64px);
+      background-color: #f8fdf9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 5vw 4rem;
+    }
+    .onboarding-header {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .skip-btn {
+      font-size: 1rem;
+      color: var(--text-light);
+      font-weight: 500;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.2s;
+    }
+    .skip-btn:hover { color: var(--green-main); }
+    .progress-dots { display: flex; gap: 6px; align-items: center; }
+    .progress-dots .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--green-pale);
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+    .progress-dots .dot.active {
+      width: 24px;
+      background-color: var(--green-main);
+      border-radius: 4px;
+    }
+    .onboarding-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 450px;
+      flex-grow: 1;
+      justify-content: center;
+    }
+    .onboarding-icon-wrap {
+      width: 120px;
+      height: 120px;
+      background-color: #eaf6ed;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(45,106,79,.05);
+    }
+    .swap-box {
+      width: 54px;
+      height: 54px;
+      background-color: var(--green-main);
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(45,106,79,.2);
+    }
+    .onboarding-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .onboarding-desc {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      padding: 0 1rem;
+    }
+    .onboarding-footer {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .btn-next {
+      width: 100%;
+      max-width: 320px;
+      background-color: var(--green-main);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(45, 106, 79, 0.2);
+      transition: background-color 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+    .btn-next:hover { background-color: var(--green-dark); transform: translateY(-1px); }
+    .btn-next svg { transition: transform 0.2s; }
+    .btn-next:hover svg { transform: translateX(-4px); }
+
+    /* Utility Helper */
+    .hidden { display: none !important; }
+
     /* ── Stats ── */
     .stats {
       background: white;
@@ -328,9 +447,6 @@
     .step-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; margin-top: .5rem; }
     .step h3 { font-size: 1.1rem; font-weight: 800; color: var(--green-dark); margin-bottom: .6rem; }
     .step p { font-size: .88rem; color: var(--text-light); line-height: 1.75; }
-    .step-connector {
-      display: none;
-    }
 
     /* ── Listings ── */
     .listings { background: var(--green-bg); }
@@ -495,521 +611,470 @@
 </head>
 <body>
 
-<!-- ── Navigation ── -->
-<nav>
-  <div class="nav-logo">
-    <div class="logo-icon">
-      <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
-    </div>
-    بدّل
-  </div>
-  <ul class="nav-links">
-    <li><a href="#features">المميزات</a></li>
-    <li><a href="#how">كيف يعمل</a></li>
-    <li><a href="#listings">العروض</a></li>
-    <li><a href="#testimonials">آراء المستخدمين</a></li>
-    <li><a href="#contact">تواصل</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">
-    <svg viewBox="0 0 24 24" fill="white"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    جرب التطبيق
-  </a>
-  <div class="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
-
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#features" onclick="toggleMenu()">المميزات</a>
-  <a href="#how" onclick="toggleMenu()">كيف يعمل</a>
-  <a href="#listings" onclick="toggleMenu()">العروض</a>
-  <a href="#testimonials" onclick="toggleMenu()">آراء المستخدمين</a>
-  <a href="#contact" onclick="toggleMenu()">تواصل</a>
-</div>
-
-<!-- ── Hero ── -->
-<section class="hero">
-  <div class="hero-text fade-in">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      أول تطبيق مقايضة فلسطيني
-    </div>
-    <h1 class="hero-title">
-      <span class="accent">بدّل</span> أغراضك<br />
-      بدون <span class="money">مال</span>
-    </h1>
-    <p class="hero-desc">
-      منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده، مع مجتمع موثوق من جميع المدن الفلسطينية وذكاء اصطناعي يساعدك على إيجاد أفضل الصفقات.
-    </p>
-    <div class="hero-buttons">
-      <a href="#contact" class="btn-primary">
-        ابدأ المقايضة الآن
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </a>
-      <a href="#how" class="btn-secondary">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-        شاهد كيف يعمل
-      </a>
-    </div>
-    <div class="hero-social-proof">
-      <div class="avatars">
-        <span></span><span></span><span></span><span></span>
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
       </div>
-      <div>
-        <div class="stars">★★★★★</div>
-        <div class="proof-text"><strong>+10,000</strong> مستخدم سعيد</div>
-      </div>
+      بدّل
     </div>
+    <ul class="nav-links">
+      <li><a href="#features">المميزات</a></li>
+      <li><a href="#how">كيف يعمل</a></li>
+      <li><a href="#listings">العروض</a></li>
+      <li><a href="#testimonials">آراء المستخدمين</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <button id="nav-try-btn" class="nav-cta">  
+        <svg viewBox="0 0 24 24" fill="white">
+          <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        جرب التطبيق
+    </button>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features" onclick="toggleMenu()">المميزات</a>
+    <a href="#how" onclick="toggleMenu()">كيف يعمل</a>
+    <a href="#listings" onclick="toggleMenu()">العروض</a>
+    <a href="#testimonials" onclick="toggleMenu()">آراء المستخدمين</a>
+    <a href="#contact" onclick="toggleMenu()">تواصل معنا</a>
+    <a href="#" onclick="toggleMenu(); openAppScreen();" style="color: var(--green-main); font-weight: bold;">جرب التطبيق الآن</a>
   </div>
 
-  <!-- Phone Mockup -->
-  <div class="hero-visual fade-in">
-    <div class="phone-wrap">
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <div class="phone-header">
-            <div class="phone-avatar">م</div>
-            <div class="phone-header-text">
-              <h4>مرحبًا 👋</h4>
-              <p>اكتشف عروضاً جديدة</p>
-            </div>
+  <div id="main-landing-content">
+    
+    <section class="hero">
+      <div class="hero-text fade-in visible">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          أول تطبيق مقايضة فلسطيني
+        </div>
+        <h1 class="hero-title">
+          <span class="accent">بدّل</span> أغراضك<br />
+          بدون <span class="money">مال</span>
+        </h1>
+        <p class="hero-desc">
+          منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده، مع مجتمع موثوق من جميع المدن الفلسطينية وذكاء اصطناعي يساعدك على إيجاد أفضل الصفقات.
+        </p>
+        <div class="hero-buttons">
+          <button id="hero-try-btn" class="btn-primary">
+            ابدأ التجربة الآن ✨
+          </button>
+          <a href="#how" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            شاهد كيف يعمل
+          </a>
+        </div>
+        <div class="hero-social-proof">
+          <div class="avatars">
+            <span></span><span></span><span></span><span></span>
           </div>
-          <div class="phone-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            ابحث بالذكاء الاصطناعي...
-          </div>
-          <div class="phone-grid">
-            <div class="phone-card">
-              <div class="phone-card-img c1">🪑</div>
-              <h5>دراجة</h5>
-              <p>رام الله</p>
-            </div>
-            <div class="phone-card">
-              <div class="phone-card-img c2">📷</div>
-              <h5>كاميرا</h5>
-              <p>رام الله</p>
-            </div>
-            <div class="phone-card">
-              <div class="phone-card-img c3">⌚</div>
-              <h5>ساعة</h5>
-              <p>رام الله</p>
-            </div>
-            <div class="phone-card">
-              <div class="phone-card-img c4">📚</div>
-              <h5>كتب</h5>
-              <p>رام الله</p>
-            </div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="proof-text"><strong>+10,000</strong> مستخدم سعيد</div>
           </div>
         </div>
       </div>
 
-      <!-- Floating badges -->
-      <div class="float-badge fb1">
-        <span class="dot" style="background:#2d6a4f"></span>
-        صفقة ناجحة! ✅
-      </div>
-      <div class="float-badge fb2">
-        <span class="dot" style="background:#f4a417"></span>
-        25K+ مقايضة
-      </div>
-      <div class="float-badge fb3">
-        <span class="dot" style="background:#74c69d"></span>
-        آمن وموثوق 🔒
-      </div>
-    </div>
-  </div>
-</section>
+      <div class="hero-visual fade-in visible">
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-header">
+                <div class="phone-avatar">م</div>
+                <div class="phone-header-text">
+                  <h4>مرحبًا 👋</h4>
+                  <p>اكتشف عروضاً جديدة</p>
+                </div>
+              </div>
+              <div class="phone-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                ابحث بالذكاء الاصطناعي...
+              </div>
+              <div class="phone-grid">
+                <div class="phone-card">
+                  <div class="phone-card-img c1">🪑</div>
+                  <h5>دراجة</h5>
+                  <p>نابلس</p>
+                </div>
+                <div class="phone-card">
+                  <div class="phone-card-img c2">📷</div>
+                  <h5>كاميرا</h5>
+                  <p>نابلس</p>
+                </div>
+                <div class="phone-card">
+                  <div class="phone-card-img c3">⌚</div>
+                  <h5>ساعة</h5>
+                  <p>نابلس</p>
+                </div>
+                <div class="phone-card">
+                  <div class="phone-card-img c4">📚</div>
+                  <h5>كتب</h5>
+                  <p>نابلس</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-<!-- ── Stats ── -->
-<div class="stats">
-  <div class="stat-item fade-in">
-    <span class="stat-icon">⭐</span>
-    <span class="stat-num" data-target="4.9">0</span>
-    <span class="stat-label">تقييم المستخدمين</span>
-  </div>
-  <div class="stat-item fade-in">
-    <span class="stat-icon">📍</span>
-    <span class="stat-num" data-target="500" data-suffix="+">0</span>
-    <span class="stat-label">مدينة وقرية</span>
-  </div>
-  <div class="stat-item fade-in">
-    <span class="stat-icon">🔄</span>
-    <span class="stat-num" data-target="25" data-suffix="K+">0</span>
-    <span class="stat-label">مقايضة ناجحة</span>
-  </div>
-  <div class="stat-item fade-in">
-    <span class="stat-icon">👥</span>
-    <span class="stat-num" data-target="10" data-suffix="K+">0</span>
-    <span class="stat-label">مستخدم نشط</span>
-  </div>
-</div>
-
-<!-- ── Features ── -->
-<section class="features" id="features">
-  <div class="features-inner">
-    <div class="fade-in">
-      <span class="section-tag">المميزات</span>
-      <h2 class="section-title">لماذا تختار بدّل؟</h2>
-      <p class="section-desc">منصة متكاملة تجمع بين الذكاء الاصطناعي والمجتمع المحلي لتجربة مقايضة لا مثيل لها.</p>
-    </div>
-    <div class="features-cards fade-in">
-      <div class="feat-card highlight">
-        <div class="feat-icon">🤖</div>
-        <h3>ذكاء اصطناعي</h3>
-        <p>يقترح عليك أفضل الصفقات بناءً على احتياجاتك تلقائياً</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">🔒</div>
-        <h3>آمن وموثوق</h3>
-        <p>نظام تحقق من الهوية وتقييمات المستخدمين لضمان الأمان</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">📍</div>
-        <h3>محلي وقريب</h3>
-        <p>ابحث عن عروض في مدينتك وتواصل مع جيرانك مباشرة</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">💬</div>
-        <h3>دردشة مباشرة</h3>
-        <p>تواصل مع البائعين بسهولة وأتمّ صفقتك بثقة</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── How It Works ── -->
-<section class="how-it-works" id="how">
-  <div style="text-align:center; max-width:600px; margin:0 auto;">
-    <span class="section-tag">كيف يعمل</span>
-    <h2 class="section-title">ثلاث خطوات بسيطة</h2>
-    <p class="section-desc" style="margin:0 auto;">بدّل أغراضك في دقائق مع خطوات سهلة وبسيطة</p>
-  </div>
-  <div class="steps">
-    <div class="step fade-in">
-      <div class="step-num">١</div>
-      <span class="step-icon">📸</span>
-      <h3>أضف غرضك</h3>
-      <p>صوّر الغرض الذي تريد مقايضته وارفعه مع وصف مختصر وحدد ما تريده بدلاً منه</p>
-    </div>
-    <div class="step fade-in">
-      <div class="step-num">٢</div>
-      <span class="step-icon">🤝</span>
-      <h3>اعثر على صفقتك</h3>
-      <p>يقترح عليك الذكاء الاصطناعي أفضل العروض المتطابقة أو ابحث بنفسك في آلاف الإعلانات</p>
-    </div>
-    <div class="step fade-in">
-      <div class="step-num">٣</div>
-      <span class="step-icon">🎉</span>
-      <h3>أتمّ المقايضة</h3>
-      <p>تواصل مع الطرف الآخر، حدد موعد التسليم وأتمّ الصفقة بشكل آمن بدون أي مال</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Listings ── -->
-<section class="listings" id="listings">
-  <div class="listings-header">
-    <div>
-      <span class="section-tag">أحدث العروض</span>
-      <h2 class="section-title">عروض متاحة الآن</h2>
-    </div>
-    <a href="#contact" class="view-all">
-      مشاهدة الكل
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-    </a>
-  </div>
-  <div class="listing-grid" id="listingsGrid">
-    <!-- Filled by JS -->
-  </div>
-</section>
-
-<!-- ── Testimonials ── -->
-<section class="testimonials" id="testimonials">
-  <div style="text-align:center; max-width:600px; margin:0 auto 2.5rem;">
-    <span class="section-tag">آراء المستخدمين</span>
-    <h2 class="section-title">ماذا يقول مستخدمونا؟</h2>
-  </div>
-  <div class="testimonials-grid">
-    <div class="testi-card fade-in">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"بدّلت دراجتي القديمة بكاميرا جديدة وكانت التجربة رائعة! التطبيق سهل جداً والمجتمع موثوق."</p>
-      <div class="testi-author">
-        <div class="testi-avatar" style="background:linear-gradient(135deg,#2d6a4f,#74c69d)">أ</div>
-        <div>
-          <div class="testi-name">أحمد محمود</div>
-          <div class="testi-role">رام الله · 12 مقايضة</div>
+          <div class="float-badge fb1">
+            <span class="dot" style="background:#2d6a4f"></span>
+            صفقة ناجحة! ✅
+          </div>
+          <div class="float-badge fb2">
+            <span class="dot" style="background:#f4a417"></span>
+            25K+ مقايضة
+          </div>
+          <div class="float-badge fb3">
+            <span class="dot" style="background:#74c69d"></span>
+            آمن وموثوق 🔒
+          </div>
         </div>
       </div>
-    </div>
-    <div class="testi-card fade-in">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"أخيراً تطبيق يفهمنا كفلسطينيين! وفرت مبالغ كبيرة وحصلت على كل ما أحتاجه بدون إنفاق مال."</p>
-      <div class="testi-author">
-        <div class="testi-avatar" style="background:linear-gradient(135deg,#40916c,#b7e4c7)">س</div>
-        <div>
-          <div class="testi-name">سارة عيسى</div>
-          <div class="testi-role">نابلس · 8 مقايضات</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card fade-in">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-text">"الذكاء الاصطناعي اقترح عليّ صفقات ما خطرت على بالي! التطبيق غيّر طريقة تفكيري بالأغراض القديمة."</p>
-      <div class="testi-author">
-        <div class="testi-avatar" style="background:linear-gradient(135deg,#1a4a2e,#52b788)">م</div>
-        <div>
-          <div class="testi-name">محمد خالد</div>
-          <div class="testi-role">الخليل · 20 مقايضة</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ── Contact / CTA ── -->
-<section class="cta-section" id="contact">
-  <h2>ابدأ رحلتك مع بدّل</h2>
-  <p>انضم لأكثر من 10,000 مستخدم ووفّر المال من خلال مقايضة أغراضك بما تحتاجه فعلاً</p>
-  <div class="cta-form">
-    <h3>سجّل اهتمامك الآن</h3>
-    <form id="contactForm" onsubmit="submitForm(event)">
-      <div class="form-row">
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-icon">⭐</span>
+        <span class="stat-num" data-target="4.9">4.9</span>
+        <span class="stat-label">تقييم المستخدمين</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">📍</span>
+        <span class="stat-num" data-target="500" data-suffix="+">500+</span>
+        <span class="stat-label">مدينة وقرية</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🔄</span>
+        <span class="stat-num" data-target="25" data-suffix="K+">25K+</span>
+        <span class="stat-label">مقايضة ناجحة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">👥</span>
+        <span class="stat-num" data-target="10" data-suffix="K+">10K+</span>
+        <span class="stat-label">مستخدم نشط</span>
+      </div>
+    </div>
+
+    <section class="features" id="features">
+      <div class="features-inner">
+        <div>
+          <span class="section-tag">المميزات</span>
+          <h2 class="section-title">لماذا تختار بدّل؟</h2>
+          <p class="section-desc">منصة متكاملة تجمع بين الذكاء الاصطناعي والمجتمع المحلي لتجربة مقايضة لا مثيل لها.</p>
+        </div>
+        <div class="features-cards">
+          <div class="feat-card highlight">
+            <div class="feat-icon">🤖</div>
+            <h3>ذكاء اصطناعي</h3>
+            <p>يقترح عليك أفضل الصفقات بناءً على احتياجاتك تلقائياً</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🔒</div>
+            <h3>آمن وموثوق</h3>
+            <p>نظام تحقق من الهوية وتقييمات المستخدمين لضمان الأمان</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">📍</div>
+            <h3>محلي وقريب</h3>
+            <p>ابحث عن عروض في مدينتك وتواصل مع جيرانك مباشرة</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">💬</div>
+            <h3>دردشة مباشرة</h3>
+            <p>تواصل مع البائعين بسهولة وأتمّ صفقتك بثقة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="how">
+      <div style="text-align:center; max-width:600px; margin:0 auto;">
+        <span class="section-tag">كيف يعمل</span>
+        <h2 class="section-title">ثلاث خطوات بسيطة</h2>
+        <p class="section-desc" style="margin:0 auto;">بدّل أغراضك في دقائق مع خطوات سهلة وبسيطة</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">١</div>
+          <span class="step-icon">📸</span>
+          <h3>أضف غرضك</h3>
+          <p>صوّر الغرض الذي تريد مقايضته وارفعه مع وصف مختصر وحدد ما تريده بدلاً منه</p>
+        </div>
+        <div class="step">
+          <div class="step-num">٢</div>
+          <span class="step-icon">🤝</span>
+          <h3>اعثر على صفقتك</h3>
+          <p>يقترح عليك الذكاء الاصطناعي أفضل العروض المتطابقة أو ابحث بنفسك في آلاف الإعلانات</p>
+        </div>
+        <div class="step">
+          <div class="step-num">٣</div>
+          <span class="step-icon">🎉</span>
+          <h3>أتمّ المقايضة</h3>
+          <p>تواصل مع الطرف الآخر، حدد موعد التسليم وأتمّ الصفقة بشكل آمن بدون أي مال</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="listings" id="listings">
+      <div class="listings-header">
+        <div>
+          <span class="section-tag">أحدث العروض</span>
+          <h2 class="section-title">عروض متاحة الآن</h2>
+        </div>
+        <a href="#contact" class="view-all">
+          مشاهدة الكل
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
+      </div>
+      <div class="listing-grid" id="listingsGrid">
+        <div class="listing-card">
+          <div class="listing-img" style="background:#ffddd2;">🚲</div>
+          <div class="listing-body">
+            <h4>دراجة هوائية ممتازة</h4>
+            <p class="city">نابلس</p>
+            <span class="listing-badge">مقابل: تابلت أو لابتوب</span>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-img" style="background:#b7e4c7;">📷</div>
+          <div class="listing-body">
+            <h4>كاميرا كانون ديجيتال</h4>
+            <p class="city">رام الله</p>
+            <span class="listing-badge">مقابل: بلايستيشن 4</span>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-img" style="background:#fce8c3;">🎸</div>
+          <div class="listing-body">
+            <h4>جيتار صوتي كلاسيك</h4>
+            <p class="city">الخليل</p>
+            <span class="listing-badge">مقابل: سماعات لاسلكية</span>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-img" style="background:#c9e4e7;">📚</div>
+          <div class="listing-body">
+            <h4>مجموعة روايات عالمية</h4>
+            <p class="city">جنين</p>
+            <span class="listing-badge">مقابل: كتب تاريخية</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div style="text-align:center; max-width:600px; margin:0 auto 2.5rem;">
+        <span class="section-tag">آراء المستخدمين</span>
+        <h2 class="section-title">ماذا يقول مستخدمونا؟</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"بدّلت دراجتي القديمة بكاميرا جديدة وكانت التجربة رائعة! التطبيق سهل جداً والمجتمع موثوق ومحترم."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#2d6a4f,#74c69d)">أ</div>
+            <div>
+              <div class="testi-name">أحمد محمود</div>
+              <div class="testi-role">نابلس · 12 مقايضة</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"أخيراً تطبيق يفهمنا كفلسطينيين! وفرت مبالغ كبيرة وحصلت على كل الكتب والروايات التي أحتاجها بدون إنفاق قرش واحد."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#40916c,#b7e4c7)">س</div>
+            <div>
+              <div class="testi-name">سناء جميل</div>
+              <div class="testi-role">رام الله · 7 مقايضات</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"فكرة رائعة جداً، قمت بمقايضة أثاث مكتب قديم بقطع إلكترونية بكل سهولة وأمان عبر ميزة المحادثة السريعة."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#1a4a2e,#40916c)">م</div>
+            <div>
+              <div class="testi-name">محمد علي</div>
+              <div class="testi-role">بيت لحم · 5 مقايضات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <h2>سجل اهتمامك الآن</h2>
+      <p>كن أول من يعلم بإطلاق النسخة التجريبية الرسمية للتطبيق في مدينتك واحصل على ميزات حصرية.</p>
+      <form class="cta-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+        <h3>انضم لقائمة الانتظار 👥</h3>
         <div class="form-group">
-          <label>الاسم الكامل *</label>
-          <input type="text" id="name" placeholder="أحمد محمود" required />
+          <label>الاسم الكامل</label>
+          <input type="text" id="form-name" placeholder="مثال: رزان أحمد" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>المدينة</label>
+            <select id="form-city" required>
+              <option value="نابلس">نابلس</option>
+              <option value="رام الله">رام الله</option>
+              <option value="الخليل">الخليل</option>
+              <option value="جنين">جنين</option>
+              <option value="بيت لحم">بيت لحم</option>
+              <option value="طولكرم">طولكرم</option>
+              <option value="غزة">غزة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف أو الواتساب</label>
+            <input type="tel" id="form-phone" placeholder="059XXXXXXX" required />
+          </div>
         </div>
         <div class="form-group">
-          <label>رقم الهاتف *</label>
-          <input type="tel" id="phone" placeholder="059xxxxxxx" required />
+          <label>ما هي الأغراض التي تود مقايضتها غالباً؟</label>
+          <textarea id="form-notes" placeholder="مثال: كتب، أجهزة إلكترونية، ملابس، أثاث..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">تأكيد التسجيل</button>
+        <div id="form-status"></div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-col footer-brand">
+          <div class="nav-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+            </div>
+            بدّل
+          </div>
+          <p>أول منصة ومجتمع فلسطيني ذكي للمقايضة الرقمية الآمنة وبدون استخدام الأموال.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#how">كيف يعمل</a></li>
+            <li><a href="#listings">العروض الحالية</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الشروط والقوانين</h4>
+          <ul>
+            <li><a href="#">سياسة الخصوصية</a></li>
+            <li><a href="#">شروط الاستخدام</a></li>
+            <li><a href="#">دليل الأمان</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="#">support@baddel.ps</a></li>
+            <li><a href="#">واتساب: 970+</a></li>
+          </ul>
         </div>
       </div>
-      <div class="form-group">
-        <label>البريد الإلكتروني *</label>
-        <input type="email" id="email" placeholder="ahmed@example.com" required />
+      <div class="footer-bottom">
+        &copy; 2026 تطبيق بدّل للمقايضة. جميع الحقوق محفوظة لـ رزان وأحمد.
       </div>
-      <div class="form-group">
-        <label>المدينة</label>
-        <select id="city">
-          <option value="">اختر مدينتك</option>
-          <option>رام الله</option>
-          <option>نابلس</option>
-          <option>الخليل</option>
-          <option>بيت لحم</option>
-          <option>جنين</option>
-          <option>طولكرم</option>
-          <option>قلقيلية</option>
-          <option>أريحا</option>
-          <option>سلفيت</option>
-          <option>طوباس</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>ما الذي تريد مقايضته؟</label>
-        <textarea id="message" placeholder="أخبرنا عن الأغراض التي تريد مقايضتها..."></textarea>
-      </div>
-      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;">
-        أرسل الطلب
-      </button>
-      <div id="form-status"></div>
-    </form>
+    </footer>
   </div>
-</section>
 
-<!-- ── Footer ── -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="nav-logo" style="margin-bottom:.8rem">
-        <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg></div>
-        بدّل
-      </div>
-      <p>أول منصة مقايضة فلسطينية ذكية. بدّل ما لا تحتاجه بما تريده بدون مال.</p>
-    </div>
-    <div class="footer-col">
-      <h4>المنصة</h4>
-      <ul>
-        <li><a href="#features">المميزات</a></li>
-        <li><a href="#how">كيف يعمل</a></li>
-        <li><a href="#listings">العروض</a></li>
-        <li><a href="#contact">انضم الآن</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>الدعم</h4>
-      <ul>
-        <li><a href="#">الأسئلة الشائعة</a></li>
-        <li><a href="#">مركز المساعدة</a></li>
-        <li><a href="#">الإبلاغ عن مشكلة</a></li>
-        <li><a href="#">تواصل معنا</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>قانوني</h4>
-      <ul>
-        <li><a href="#">سياسة الخصوصية</a></li>
-        <li><a href="#">شروط الاستخدام</a></li>
-        <li><a href="#">سياسة الأمان</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    © 2025 بدّل. جميع الحقوق محفوظة. صُنع بـ ❤️ في فلسطين
-  </div>
-</footer>
-
-<!-- Toast -->
-<div class="toast" id="toast"></div>
-
-<script>
-  /* ── API base URL — change to your server address ── */
-  const API = "https://fuzzy-space-barnacle-r4wr5j75rx9hxqqg-5000.app.github.dev/";
-
-  /* ── Mobile menu ── */
-  function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open');
-  }
-
-  /* ── Scroll animations ── */
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  /* ── Counter animation ── */
-  function animateCounter(el) {
-    const target = parseFloat(el.dataset.target);
-    const suffix = el.dataset.suffix || '';
-    const isDecimal = target % 1 !== 0;
-    const duration = 1800;
-    const start = performance.now();
-    function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const val = target * eased;
-      el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val)) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  const statObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('[data-target]').forEach(animateCounter);
-        statObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.stats').forEach(el => statObserver.observe(el));
-
-  /* ── Sample listings ── */
-  const sampleListings = [
-    { emoji:'🚲', title:'دراجة هوائية', city:'رام الله', want:'كاميرا', color:'#d8f3dc' },
-   
-   
-   
-    { emoji:'📷', title:'كاميرا كانون', city:'نابلس', want:'حاسوب محمول', color:'#b7e4c7' },
-    { emoji:'📚', title:'كتب جامعية', city:'الخليل', want:'ألعاب أطفال', color:'#fce8c3' },
-    { emoji:'⌚', title:'ساعة ذكية', city:'بيت لحم', want:'هاتف', color:'#c9e4e7' },
-    { emoji:'🎮', title:'بلايستيشن 4', city:'جنين', want:'لابتوب', color:'#ffddd2' },
-    { emoji:'🪑', title:'طاولة مكتب', city:'طولكرم', want:'دراجة', color:'#d8f3dc' },
-    { emoji:'👗', title:'ملابس شتوية', city:'قلقيلية', want:'كتب', color:'#e9d8fd' },
-    { emoji:'🎸', title:'جيتار كلاسيكي', city:'أريحا', want:'كيبورد موسيقي', color:'#fce8c3' },
-  ];
-
-  function renderListings(data) {
-    const grid = document.getElementById('listingsGrid');
-    grid.innerHTML = data.map(l => `
-      <div class="listing-card fade-in" onclick="showToast('تم حفظ الإعلان: ${l.title}')">
-        <div class="listing-img" style="background:${l.color}">${l.emoji}</div>
-        <div class="listing-body">
-          <h4>${l.title}</h4>
-          <div class="city">${l.city}</div>
-          <span class="listing-badge">أبحث عن: ${l.want}</span>
+  <div id="app-screen" class="hidden">
+    <section class="onboarding-screen-wrapper">
+      
+      <div class="onboarding-header">
+        <button class="skip-btn" onclick="closeAppScreen()">تخطي</button>
+        <div class="progress-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
         </div>
       </div>
-    `).join('');
-    grid.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  }
+      
+      <div class="onboarding-content">
+        <div class="onboarding-icon-wrap">
+          <div class="swap-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+          </div>
+        </div>
+        <h2 class="onboarding-title">مقايضة بدون نقود</h2>
+        <p class="onboarding-desc">بادِل أغراضك مع الآخرين بسهولة تامة بدون الحاجة لدفع أي مبلغ مالي.</p>
+      </div>
 
-  /* Try to fetch from API, fall back to sample data */
-  async function loadListings() {
-    try {
-      const res = await fetch(`${API}/listings`);
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      if (data.length) { renderListings(data); return; }
-    } catch (_) {}
-    renderListings(sampleListings);
-  }
-  loadListings();
+      <div class="onboarding-footer">
+        <button class="btn-next" onclick="showToast('جاري تشغيل منصة بدّل التجريبية...')">
+          <span>التالي</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </div>
 
-  /* ── Contact form ── */
-  async function submitForm(e) {
-    e.preventDefault();
-    const status = document.getElementById('form-status');
-    const btn = e.target.querySelector('button[type=submit]');
-    btn.disabled = true;
-    btn.textContent = 'جارٍ الإرسال...';
-    status.textContent = '';
-    status.className = '';
+  <div id="toast" class="toast"></div>
 
-    const payload = {
-      name:    document.getElementById('name').value.trim(),
-      phone:   document.getElementById('phone').value.trim(),
-      email:   document.getElementById('email').value.trim(),
-      city:    document.getElementById('city').value,
-      message: document.getElementById('message').value.trim(),
-    };
-
-    try {
-      const res = await fetch(`${API}/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        status.textContent = '✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.';
-        status.className = 'success';
-        e.target.reset();
-        showToast('تم تسجيل اهتمامك بنجاح!');
-      } else {
-        throw new Error(data.error || 'خطأ في الإرسال');
-      }
-    } catch (err) {
-      status.textContent = '❌ ' + err.message;
-      status.className = 'error';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'أرسل الطلب';
+  <script>
+    // فتح شاشة التطبيق وإخفاء الأقسام الأخرى
+    function openAppScreen() {
+      document.getElementById('main-landing-content').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }
 
-  /* ── Toast ── */
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
+    // إغلاق شاشة التطبيق والرجوع للموقع
+    function closeAppScreen() {
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('main-landing-content').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-  /* ── Smooth active nav highlight ── */
-  const sections = document.querySelectorAll('section[id], div.stats');
-  const links = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 90) current = s.id || '';
+    // إظهار رسائل الـ Toast البوب اب الجانبية
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.innerText = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // تبديل القائمة الجانبية للموبايل
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+    }
+
+    // معالجة نموذج التسجيل (Form Submit)
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const status = document.getElementById('form-status');
+      status.innerText = "جاري تسجيل بياناتك الحصرية...";
+      status.className = "success";
+      
+      setTimeout(() => {
+        status.innerText = "تم تسجيلك بنجاح في قائمة الانتظار! سنتواصل معك قريباً 🎉";
+        document.getElementById('contactForm').reset();
+      }, 1500);
+    }
+
+    // ربط مستمعي الأحداث فور تحميل المستند لضمان الاستقرار
+    document.addEventListener("DOMContentLoaded", () => {
+      const navTryBtn = document.getElementById('nav-try-btn');
+      const heroTryBtn = document.getElementById('hero-try-btn');
+
+      if (navTryBtn) navTryBtn.addEventListener('click', openAppScreen);
+      if (heroTryBtn) heroTryBtn.addEventListener('click', openAppScreen);
     });
-    links.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current
-        ? 'var(--green-main)' : '';
-    });
-  }, { passive: true });
-</script>
+  </script>
 </body>
 </html>
