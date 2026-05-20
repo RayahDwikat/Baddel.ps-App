@@ -539,7 +539,66 @@
     #form-status { margin-top: .8rem; font-size: .88rem; font-weight: 600; text-align: center; min-height: 1.4em; }
     #form-status.success { color: var(--green-main); }
     #form-status.error { color: #e74c3c; }
+    /* __ onboarding style __*/
+    .onboarding-screen-wrapper {
+      min-height: 90vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      padding: 40px 5vw; background: #fdfdfd;
+    }
+    .onboarding-header { width: 100%; max-width: 500px; display: flex; justify-content: space-between; align-items: center; }
+    .skip-btn { background: none; border: none; font-size: 1.1rem; color: var(--text-light); cursor: pointer; font-family: inherit; }
+    .progress-dots { display: flex; gap: 8px; }
+    .progress-dots .dot { width: 10px; height: 10px; background: #e0e0e0; border-radius: 50%; transition: 0.4s; }
+    .progress-dots .dot.active { width: 30px; background: var(--green-main); border-radius: 5px; }
+    
+    .onboarding-content { text-align: center; max-width: 450px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .onboarding-icon-wrap { 
+      width: 140px; height: 140px; border-radius: 50%; 
+      display: grid; place-items: center; margin-bottom: 30px; 
+      transition: all 0.4s ease;
+    }
+    .swap-box { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; transition: 0.3s; }
+    .onboarding-title { font-size: 2rem; font-weight: 800; margin-bottom: 15px; color: var(--text-dark); }
+    .onboarding-desc { font-size: 1.1rem; color: var(--text-light); line-height: 1.7; }
 
+    .btn-next {
+      width: 100%; max-width: 350px; padding: 18px;
+      background: var(--green-main); color: white; border: none;
+      border-radius: 15px; font-size: 1.2rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 10px 20px rgba(45,106,79,0.2); transition: 0.3s;
+    }
+    .btn-next:hover { background: var(--green-dark); transform: scale(1.02); }
+
+    /* ── صفحة تسجيل الدخول (Login Screen) ── */
+    .login-container {
+      max-width: 450px; margin: 60px auto; background: white;
+      border-radius: 25px; overflow: hidden; box-shadow: var(--card-shadow);
+      border: 1px solid #f0f0f0;
+    }
+    .login-header {
+      background: var(--green-main); color: white; padding: 40px 30px;
+      text-align: center; border-radius: 0 0 50px 50px;
+    }
+    .login-form { padding: 40px 35px; }
+    .form-group { margin-bottom: 25px; position: relative; }
+    .form-group label { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+    .form-group input {
+      width: 100%; padding: 14px 15px; border-radius: 12px;
+      border: 1.5px solid #ececec; background: #fcfcfc; font-family: inherit; font-size: 1rem;
+    }
+    .login-btn {
+      width: 100%; padding: 15px; background: var(--green-main);
+      color: white; border: none; border-radius: 12px;
+      font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 10px;
+    }
+    .social-login { text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
+    .google-btn {
+      width: 100%; padding: 12px; border: 1.5px solid #e0e0e0;
+      background: white; border-radius: 12px; display: flex;
+      align-items: center; justify-content: center; gap: 10px;
+      font-weight: 600; cursor: pointer; font-family: inherit;
+    }
     /* ── Footer ── */
     footer {
       background: var(--green-dark); color: rgba(255,255,255,.75);
@@ -980,12 +1039,78 @@
         </div>
       </div>
       <div class="footer-bottom">
-        &copy; 2026 تطبيق بدّل للمقايضة. جميع الحقوق محفوظة لـ رزان وأحمد.
+        &copy; 2026 تطبيق بدّل للمقايضة. جميع الحقوق محفوظة
       </div>
     </footer>
   </div>
+<!-- updated html code onboarding page -->
+ <div id="app-screen" class="hidden">
+    <div class="onboarding-screen-wrapper">
+      <div class="onboarding-header">
+        <button class="skip-btn" onclick="openLogin()">تخطي</button>
+        <div class="progress-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
 
-  <div id="app-screen" class="hidden">
+      <div class="onboarding-content">
+        <div class="onboarding-icon-wrap" id="icon-bg" style="background-color: #eaf6ed;">
+          <div class="swap-box" id="step-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+          </div>
+        </div>
+        <h2 class="onboarding-title" id="step-title">مقايضة بدون نقود</h2>
+        <p class="onboarding-desc" id="step-desc">بادِل أغراضك مع الآخرين بسهولة تامة بدون الحاجة لدفع أي مبلغ مالي.</p>
+      </div>
+
+      <div class="onboarding-footer">
+        <button class="btn-next" onclick="nextStep(event)">
+          <span id="btn-text">التالي</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="login-screen" class="hidden">
+    <div class="login-container">
+      <div class="login-header">
+        <h1 style="font-size:2.8rem; margin-bottom:10px; font-weight: 900; letter-spacing: -1px;">مقايضة</h1>
+        <p style="font-size: 1.1rem; opacity: 0.9;">سجّل دخولك وابدأ المقايضة</p>
+      </div>
+      <form class="login-form" onsubmit="event.preventDefault(); alert('تم محاكاة تسجيل الدخول بنجاح! 🎉')">
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>كلمة المُرور</label>
+          <input type="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="login-btn">تسجيل الدخول</button>
+        
+        <div class="social-login">
+          <p style="font-size:0.85rem; color:#aaa; margin-bottom:15px">أو</p>
+          <button type="button" class="google-btn">
+            <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" width="18" alt="Google">
+            Sign in with Google
+          </button>
+        </div>
+        <p style="text-align:center; margin-top:25px; font-size:0.95rem; color: var(--text-mid);">ليس لديك حساب؟ <a href="#" style="color:var(--green-main); font-weight:700; text-decoration: none;">إنشاء حساب جديد</a></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" style="position:fixed; bottom:-100px; left:50%; transform:translateX(-50%); background:var(--green-dark); color:white; padding:15px 30px; border-radius:50px; transition:0.5s; z-index:9999; font-weight: 500;"></div>
+<!-- --> 
+<div id="app-screen" class="hidden">
     <section class="onboarding-screen-wrapper">
       
       <div class="onboarding-header">
@@ -1024,6 +1149,112 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    // شاشات جرب التطبيق 
+    let currentStep = 0;
+
+    // المصفوفة الكاملة المنظمة للشاشات الثلاث بالتفصيل والألوان الصحيحة
+    const stepsData = [
+      {
+        title: "مقايضة بدون نقود",
+        desc: "بادِل أغراضك مع الآخرين بسهولة تامة بدون الحاجة لدفع أي مبلغ مالي.",
+        icon: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>`,
+        bgColor: "#eaf6ed", // شاشة المقايضة
+        isSvg: true
+      },
+      {
+        title: "تواصل ذكي",
+        desc: "تواصل مع مستخدمين آخرين وابدأ صفقات مقايضة ذكية ومريحة للجميع.",
+        icon: "🤝",
+        bgColor: "#fdf5eb", // شاشة التواصل
+        isSvg: false
+      },
+      {
+        title: "ذكاء اصطناعي يساعدك",
+        desc: "دع الذكاء الاصطناعي يساعدك في إيجاد أفضل صفقة مقايضة ممكنة لأغراضك.",
+        icon: "🤖",
+        bgColor: "#f0f0f5", // شاشة الذكاء الاصطناعي
+        isSvg: false
+      }
+    ];
+
+    // فتح الـ Onboarding وإخفاء صفحة الهبوط
+    function openOnboarding() {
+      document.getElementById('main-landing-content').classList.add('hidden');
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      currentStep = 0;
+      updateUI();
+    }
+
+    // دالة الانتقال للخطوة التالية وحل مشكلة جملة "جاري تشغيل المنصة..."
+    function nextStep(e) {
+      if (e) e.preventDefault(); 
+      
+      // إذا وصلنا للخطوة الثالثة وضغط "ابدأ الآن" -> ننتقل فوراً لصفحة الدخول الخضراء
+      if (currentStep >= stepsData.length - 1) {
+        showToast("🎉 جاري فتح منصة بدّل... أهلاً بك!");
+        setTimeout(openLogin, 1000); 
+        return;
+      }
+      
+      currentStep++;
+      updateUI();
+    }
+
+    // تحديث تفاصيل الواجهة ديناميكياً
+    function updateUI() {
+      const data = stepsData[currentStep];
+      
+      document.getElementById('step-title').innerText = data.title;
+      document.getElementById('step-desc').innerText = data.desc;
+      document.getElementById('icon-bg').style.backgroundColor = data.bgColor;
+      
+      const iconBox = document.getElementById('step-icon');
+      if(data.isSvg) {
+        iconBox.innerHTML = data.icon;
+        iconBox.style.fontSize = "initial";
+      } else {
+        iconBox.innerHTML = data.icon;
+        iconBox.style.fontSize = "3.8rem"; // حجم مثالي للإيموجي والروبوت
+      }
+
+      // تحديث نص زر التحكم (يصبح "ابدأ الآن" في الشاشة الأخيرة)
+      document.getElementById('btn-text').innerText = (currentStep === stepsData.length - 1) ? "ابدأ الآن" : "التالي";
+
+      // تحديث حالة النقاط الثلاث العلوية بنشاط
+      const dots = document.querySelectorAll('.progress-dots .dot');
+      dots.forEach((dot, i) => {
+        if (i === currentStep) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    // فتح واجهة تسجيل الدخول
+    function openLogin() {
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('main-landing-content').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // إغلاق الواجهات الفرعية والعودة لصفحة الهبوط الكاملة للأعلى
+    function closeApp() {
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('main-landing-content').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // إظهار التنبيهات
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg; t.style.bottom = "30px";
+      setTimeout(() => t.style.bottom = "-100px", 2500);
+    }
+    ///////////////////////////////////////////////////////
     // فتح شاشة التطبيق وإخفاء الأقسام الأخرى
     function openAppScreen() {
       document.getElementById('main-landing-content').classList.add('hidden');
