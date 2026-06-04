@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بدّل - بدّل أغراضك بدون مال</title>
+  <title>بدّل - Baddel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    /* المتغيرات الافتراضية (Light Mode) */
     :root {
       --green-dark:   #1a4a2e;
       --green-main:   #2d6a4f;
@@ -24,18 +26,48 @@
       --card-shadow:  0 4px 24px rgba(45,106,79,.12);
       --radius-lg:    1.2rem;
       --radius-xl:    2rem;
+      --font-site:    'Tajawal', sans-serif;
+      
+      /* ألوان المحاكي (Simulator Light) */
+      --sim-bg:       #f4f9f5;
+      --sim-card:     #ffffff;
+      --sim-header:   #ffffff;
+      --sim-border:   rgba(0,0,0,0.05);
+      --hero-gradient: linear-gradient(160deg, var(--green-bg) 0%, #eaf7ef 50%, var(--white) 100%);
     }
+    
+    /* متغيرات الوضع الداكن (Dark Mode) */
+    body.dark-mode {
+      --white:        #121212;
+      --green-bg:     #1a261f;
+      --green-pale:   #2a3e33;
+      --green-dark:   #d8f3dc;
+      --text-dark:    #f0f9f2;
+      --text-mid:     #b2c7b8;
+      --text-light:   #8fa896;
+      --card-shadow:  0 4px 24px rgba(0,0,0,.4);
+      
+      /* ألوان المحاكي في الوضع الداكن */
+      --sim-bg:       #181c19;
+      --sim-card:     #222824;
+      --sim-header:   #1e2320;
+      --sim-border:   rgba(255,255,255,0.08);
+      --hero-gradient: linear-gradient(160deg, #141b17 0%, #121212 100%);
+    }
+    
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Tajawal', 'Arial', sans-serif;
+      font-family: var(--font-site);
       background: var(--white);
       color: var(--text-dark);
-      direction: rtl;
       overflow-x: hidden;
+      transition: direction 0.3s, font-family 0.3s, background-color 0.3s, color 0.3s;
     }
+    
+    body.lang-en { --font-site: 'Inter', sans-serif; }
+    
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
-    img { max-width: 100%; }
 
     /* ── Scrollbar ── */
     ::-webkit-scrollbar { width: 6px; }
@@ -45,13 +77,12 @@
     /* ── Navbar ── */
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(116,198,157,0.2);
-      padding: 0 2rem;
-      height: 64px;
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 0 2rem; height: 64px;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 2px 12px rgba(45,106,79,.06);
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+      transition: background-color 0.3s, border-color 0.3s;
     }
     .nav-logo {
       display: flex; align-items: center; gap: .5rem;
@@ -62,1250 +93,1082 @@
       border-radius: 10px; display: grid; place-items: center;
     }
     .nav-logo .logo-icon svg { width: 22px; height: 22px; fill: white; }
-    .nav-links {
-      display: flex; gap: 2rem; align-items: center;
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { font-size: .95rem; font-weight: 500; color: var(--text-mid); transition: color .2s; }
+    .nav-links a:hover { color: var(--green-light); }
+    
+    .nav-actions { display: flex; align-items: center; gap: 0.8rem; }
+    
+    /* أزرار التحكم (اللغة والثيم) */
+    .control-btn {
+      background: var(--green-bg); color: var(--green-main);
+      border: 1px solid var(--green-pale); padding: .4rem .9rem;
+      border-radius: 50px; font-weight: 700; font-size: .85rem;
+      cursor: pointer; font-family: inherit; transition: all 0.2s;
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .nav-links a {
-      font-size: .95rem; font-weight: 500; color: var(--text-mid);
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--green-main); }
+    body.dark-mode .control-btn { color: var(--green-light); }
+    .control-btn:hover { background: var(--green-pale); }
+    .theme-toggle-btn { width: 36px; height: 36px; padding: 0; font-size: 1.1rem; }
+
     .nav-cta {
       background: var(--green-main); color: white;
       padding: .5rem 1.4rem; border-radius: 50px;
       font-size: .9rem; font-weight: 700;
-      display: flex; align-items: center; gap: .4rem;
       transition: background .2s, transform .15s;
-      border: none; cursor: pointer;
-      font-family: inherit;
+      cursor: pointer; border: none; font-family: inherit;
     }
     .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
-    .nav-cta svg { width: 16px; height: 16px; }
+    body.dark-mode .nav-cta:hover { color: #121212; }
+    
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
     .hamburger span { width: 26px; height: 2.5px; background: var(--green-dark); border-radius: 2px; transition: .3s; }
+    
     .mobile-menu {
       display: none; position: fixed; top: 64px; right: 0; left: 0;
-      background: white; padding: 1.5rem 2rem;
+      background: var(--white); padding: 1.5rem 2rem;
       box-shadow: 0 8px 24px rgba(0,0,0,.1); z-index: 99;
-      flex-direction: column; gap: 1.2rem;
+      flex-direction: column; gap: 1.2rem; border-bottom: 1px solid var(--green-pale);
     }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); }
 
     /* ── Hero ── */
     .hero {
       min-height: calc(100vh - 64px);
-      background: linear-gradient(160deg, var(--green-bg) 0%, #eaf7ef 50%, var(--white) 100%);
-      display: grid; grid-template-columns: 1fr 1fr;
-      align-items: center; gap: 2rem;
-      padding: 4rem 5vw;
-      position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: ''; position: absolute;
-      top: -120px; left: -120px;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(116,198,157,.25) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: ''; position: absolute;
-      bottom: -80px; right: 20%;
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(45,106,79,.1) 0%, transparent 70%);
-      pointer-events: none;
+      background: var(--hero-gradient);
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      align-items: center; gap: 3rem; padding: 3rem 5vw; position: relative; overflow: hidden;
+      transition: background 0.3s;
     }
     .hero-text { position: relative; z-index: 1; }
     .hero-badge {
       display: inline-flex; align-items: center; gap: .5rem;
-      background: white; border: 1px solid var(--green-pale);
+      background: var(--sim-card); border: 1px solid var(--green-pale);
       padding: .4rem 1rem; border-radius: 50px;
       font-size: .85rem; color: var(--green-main); font-weight: 600;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 8px rgba(45,106,79,.1);
+      margin-bottom: 1.5rem; box-shadow: var(--card-shadow);
     }
+    body.dark-mode .hero-badge { color: var(--green-light); }
     .hero-badge .dot { width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; }
-    .hero-title {
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      font-weight: 900; line-height: 1.15;
-      color: var(--green-dark); margin-bottom: .5rem;
-    }
-    .hero-title .accent { color: var(--green-main); }
+    .hero-title { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.2; color: var(--green-dark); margin-bottom: 1rem; }
+    .hero-title .accent { color: var(--green-light); }
+    body:not(.dark-mode) .hero-title .accent { color: var(--green-main); }
     .hero-title .money { color: var(--gold); }
-    .hero-desc {
-      font-size: 1.05rem; line-height: 1.9;
-      color: var(--text-mid); max-width: 480px;
-      margin-bottom: 2rem;
-    }
-    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .hero-desc { font-size: 1.05rem; line-height: 1.9; color: var(--text-mid); max-width: 520px; margin-bottom: 2rem; }
+    
     .btn-primary {
       background: var(--green-main); color: white;
       padding: .85rem 2rem; border-radius: 50px;
       font-size: 1rem; font-weight: 700;
-      display: flex; align-items: center; gap: .5rem;
+      display: inline-flex; align-items: center; gap: .5rem;
       box-shadow: 0 4px 16px rgba(45,106,79,.35);
-      transition: all .2s; cursor: pointer; border: none;
-      font-family: inherit;
+      transition: all .2s; cursor: pointer; border: none; font-family: inherit;
     }
-    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45,106,79,.4); }
-    .btn-secondary {
-      background: white; color: var(--green-main);
-      padding: .85rem 2rem; border-radius: 50px;
-      font-size: 1rem; font-weight: 700;
-      border: 2px solid var(--green-light);
-      display: flex; align-items: center; gap: .5rem;
-      transition: all .2s; cursor: pointer;
-    }
-    .btn-secondary:hover { background: var(--green-bg); }
-    .hero-social-proof {
-      display: flex; align-items: center; gap: 1rem;
-    }
-    .avatars { display: flex; }
-    .avatars span {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 2.5px solid white;
-      margin-left: -10px; display: block;
-    }
-    .avatars span:nth-child(1) { background: #a8dadc; }
-    .avatars span:nth-child(2) { background: #84a98c; }
-    .avatars span:nth-child(3) { background: #b7e4c7; }
-    .avatars span:nth-child(4) { background: #52b788; }
-    .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
-    .proof-text { font-size: .85rem; color: var(--text-light); }
-    .proof-text strong { color: var(--text-dark); }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+    body.dark-mode .btn-primary:hover { color: #121212; }
 
-    /* Phone Mockup */
-    .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; z-index: 1; }
-    .phone-wrap {
-      position: relative;
-      animation: floatPhone 3.5s ease-in-out infinite;
-    }
-    @keyframes floatPhone {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-16px); }
-    }
-    .phone {
-      width: 260px;
-      background: white;
-      border-radius: 38px;
-      padding: 14px 12px;
-      box-shadow: 0 24px 60px rgba(45,106,79,.22), 0 4px 16px rgba(0,0,0,.08);
-      border: 1px solid rgba(116,198,157,.3);
-      position: relative;
+    /* ── محاكي التطبيق المدمج ── */
+    .simulator-container { display: flex; justify-content: center; align-items: center; position: relative; }
+    .phone-frame {
+      width: 340px; height: 600px; background: #1a2e1f; border-radius: 40px;
+      padding: 12px; box-shadow: 0 25px 65px rgba(0,0,0,0.4);
+      border: 4px solid #2d4233; position: relative;
     }
     .phone-notch {
-      width: 70px; height: 6px;
-      background: #d0d0d0; border-radius: 3px;
-      margin: 0 auto 12px;
+      width: 110px; height: 18px; background: #1a2e1f;
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; z-index: 1000;
     }
-    .phone-screen { background: #f8fdf9; border-radius: 26px; overflow: hidden; }
-    .phone-header {
-      background: white; padding: 12px 14px 8px;
-      display: flex; align-items: center; gap: 10px;
+    .phone-screen {
+      background: var(--sim-bg); width: 100%; height: 100%; border-radius: 32px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      transition: background-color 0.3s;
     }
-    .phone-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: linear-gradient(135deg,#74c69d,#40916c);
-      flex-shrink: 0; display: grid; place-items: center;
-      color: white; font-size: .9rem; font-weight: 700;
-    }
-    .phone-header-text h4 { font-size: .8rem; font-weight: 700; color: var(--text-dark); }
-    .phone-header-text p { font-size: .65rem; color: var(--green-light); }
-    .phone-search {
-      display: flex; align-items: center; gap: 6px;
-      background: #f0f9f2; border-radius: 10px;
-      padding: 7px 12px; margin: 8px 12px;
-      font-size: .72rem; color: var(--text-light);
-    }
-    .phone-search svg { width: 14px; height: 14px; flex-shrink: 0; opacity: .6; }
-    .phone-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 8px; padding: 4px 12px 14px;
-    }
-    .phone-card {
-      background: white; border-radius: 12px;
-      padding: 10px 8px; text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,.07);
-      cursor: pointer; transition: transform .15s;
-    }
-    .phone-card:hover { transform: scale(1.03); }
-    .phone-card-img {
-      width: 100%; height: 56px; border-radius: 8px;
-      margin-bottom: 6px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
-    }
-    .phone-card-img.c1 { background: #ffddd2; }
-    .phone-card-img.c2 { background: #b7e4c7; }
-    .phone-card-img.c3 { background: #fce8c3; }
-    .phone-card-img.c4 { background: #c9e4e7; }
-    .phone-card h5 { font-size: .7rem; font-weight: 700; color: var(--text-dark); }
-    .phone-card p { font-size: .6rem; color: var(--text-light); margin-top: 2px; }
 
-    /* Floating badges */
-    .float-badge {
-      position: absolute; background: white;
-      border-radius: var(--radius-lg); padding: .6rem 1rem;
-      box-shadow: var(--card-shadow);
-      display: flex; align-items: center; gap: .5rem;
-      font-size: .78rem; font-weight: 700; color: var(--text-dark);
-      border: 1px solid var(--green-pale);
-    }
-    .float-badge .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .fb1 { top: 12%; right: -30px; }
-    .fb2 { bottom: 18%; left: -20px; }
-    .fb3 { top: 55%; right: -25px; }
+    .app-view { display: none; width: 100%; height: 100%; flex-direction: column; overflow-y: auto; padding-bottom: 65px; padding-top: 20px; }
+    .app-view.active { display: flex; }
 
-    /* ── شاشة الـ Onboarding المميزة للكود الحالي ── */
-    .onboarding-screen-wrapper {
-      width: 100%;
-      min-height: calc(100vh - 64px);
-      background-color: #f8fdf9;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem 5vw 4rem;
+    .app-header {
+      background: var(--sim-header); padding: 1rem 1rem .6rem; border-bottom: 1px solid var(--sim-border);
+      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
+      transition: background-color 0.3s, border-color 0.3s;
     }
-    .onboarding-header {
-      width: 100%;
-      max-width: 500px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-    .skip-btn {
-      font-size: 1rem;
-      color: var(--text-light);
-      font-weight: 500;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      transition: color 0.2s;
-    }
-    .skip-btn:hover { color: var(--green-main); }
-    .progress-dots { display: flex; gap: 6px; align-items: center; }
-    .progress-dots .dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--green-pale);
-      border-radius: 50%;
-      transition: all 0.3s;
-    }
-    .progress-dots .dot.active {
-      width: 24px;
-      background-color: var(--green-main);
-      border-radius: 4px;
-    }
-    .onboarding-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      max-width: 450px;
-      flex-grow: 1;
-      justify-content: center;
-    }
-    .onboarding-icon-wrap {
-      width: 120px;
-      height: 120px;
-      background-color: #eaf6ed;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      margin-bottom: 2rem;
-      box-shadow: 0 4px 12px rgba(45,106,79,.05);
-    }
-    .swap-box {
-      width: 54px;
-      height: 54px;
-      background-color: var(--green-main);
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(45,106,79,.2);
-    }
-    .onboarding-title {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--text-dark);
-      margin-bottom: 1rem;
-    }
-    .onboarding-desc {
-      font-size: 1.05rem;
-      line-height: 1.7;
-      color: var(--text-light);
-      padding: 0 1rem;
-    }
-    .onboarding-footer {
-      width: 100%;
-      max-width: 500px;
-      display: flex;
-      justify-content: center;
-      margin-top: 2rem;
-    }
-    .btn-next {
-      width: 100%;
-      max-width: 320px;
-      background-color: var(--green-main);
-      color: var(--white);
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 16px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(45, 106, 79, 0.2);
-      transition: background-color 0.2s, transform 0.15s;
-      font-family: inherit;
-    }
-    .btn-next:hover { background-color: var(--green-dark); transform: translateY(-1px); }
-    .btn-next svg { transition: transform 0.2s; }
-    .btn-next:hover svg { transform: translateX(-4px); }
+    .app-header h4 { font-weight: 800; color: var(--green-dark); font-size: 1.05rem; }
+    .app-body { padding: 0.8rem; }
+    .app-search { width: 100%; padding: .6rem .9rem; border: 1px solid var(--green-pale); border-radius: 10px; background: var(--sim-card); color: var(--text-dark); margin-bottom: .8rem; font-family: inherit; font-size: .85rem; outline: none; }
 
-    /* Utility Helper */
-    .hidden { display: none !important; }
+    /* بطاقات السلع */
+    .app-card { background: var(--sim-card); border-radius: 12px; padding: .8rem; display: flex; gap: .8rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: .8rem; transition: background-color 0.3s; }
+    .app-card-thumb { width: 60px; height: 60px; background: var(--green-bg); border-radius: 8px; display: grid; place-items: center; font-size: 1.6rem; flex-shrink: 0; }
+    .app-card-info { display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+    .app-card-title { font-weight: 700; font-size: .88rem; color: var(--text-dark); }
+    .app-card-req { font-size: .75rem; color: var(--text-mid); margin-top: 2px; }
+    .app-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: var(--text-light); margin-top: 4px; }
+    
+    .btn-action-sm { background: var(--green-main); color: white; border: none; padding: .25rem .7rem; border-radius: 6px; font-size: .75rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+    body.dark-mode .btn-action-sm { color: #121212; background: var(--green-light); }
+
+    /* فورم الإضافة */
+    .app-form-group { margin-bottom: .8rem; }
+    body[dir="rtl"] .app-form-group { text-align: right; }
+    body[dir="ltr"] .app-form-group { text-align: left; }
+    .app-form-group label { font-size: .8rem; font-weight: 600; color: var(--text-mid); display: block; margin-bottom: 4px; }
+    .app-form-group input, .app-form-group select {
+      width: 100%; padding: .6rem; border-radius: 8px; border: 1.5px solid var(--green-pale); background: var(--sim-card); color: var(--text-dark); font-family: inherit; font-size: .8rem; outline: none;
+    }
+
+    /* واجهة شات المحاكي */
+    .app-chat-item { background: var(--sim-card); padding: .8rem; border-radius: 10px; margin-bottom: .6rem; display: flex; align-items: center; gap: .8rem; box-shadow: 0 2px 6px rgba(0,0,0,0.02); cursor: pointer; }
+    .app-chat-avatar { width: 36px; height: 36px; background: var(--green-light); border-radius: 50%; display: grid; place-items: center; color: white; font-weight: 700; font-size: .85rem; }
+    body.dark-mode .app-chat-avatar { color: #121212; }
+
+    /* شريط تنقل المحاكي السفلي */
+    .phone-nav {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 56px;
+      background: var(--sim-header); border-top: 1px solid var(--sim-border);
+      display: flex; justify-content: space-around; align-items: center; z-index: 100; padding-bottom: 4px;
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+    .phone-nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--text-light); font-size: .7rem; font-weight: 600; cursor: pointer; background: none; border: none; font-family: inherit;
+    }
+    .phone-nav-item.active { color: var(--green-main); }
+    body.dark-mode .phone-nav-item.active { color: var(--green-light); }
+    .phone-nav-item svg { width: 18px; height: 18px; fill: currentColor; }
 
     /* ── Stats ── */
-    .stats {
-      background: white;
-      padding: 3.5rem 5vw;
-      display: grid; grid-template-columns: repeat(4,1fr);
-      gap: 1.5rem; text-align: center;
-      border-top: 1px solid var(--green-pale);
-    }
-    .stat-item .stat-icon {
-      font-size: 1.6rem; margin-bottom: .6rem;
-      display: block;
-    }
-    .stat-item .stat-num {
-      font-size: 2.2rem; font-weight: 900;
-      color: var(--green-main); display: block;
-    }
-    .stat-item .stat-label { font-size: .9rem; color: var(--text-light); font-weight: 500; }
+    .stats { background: var(--white); padding: 3.5rem 5vw; display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; text-align: center; border-top: 1px solid var(--green-pale); transition: background-color 0.3s; }
+    .stat-item .stat-num { font-size: 2.2rem; font-weight: 900; color: var(--green-main); display: block; }
+    body.dark-mode .stat-item .stat-num { color: var(--green-light); }
+    .stat-item .stat-label { font-size: .9rem; color: var(--text-light); }
 
     /* ── Section Shared ── */
     section { padding: 5rem 5vw; }
-    .section-tag {
-      display: inline-block; background: var(--green-pale);
-      color: var(--green-main); padding: .35rem 1rem;
-      border-radius: 50px; font-size: .82rem; font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 900; color: var(--green-dark);
-      margin-bottom: 1rem; line-height: 1.25;
-    }
+    .section-tag { display: inline-block; background: var(--green-pale); color: var(--green-main); padding: .35rem 1rem; border-radius: 50px; font-size: .82rem; font-weight: 700; margin-bottom: 1rem; }
+    body.dark-mode .section-tag { color: var(--green-light); }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: var(--green-dark); margin-bottom: 1rem; }
     .section-desc { font-size: 1rem; color: var(--text-light); max-width: 520px; line-height: 1.8; }
 
     /* ── Features ── */
-    .features { background: var(--green-bg); }
+    .features { background: var(--green-bg); transition: background-color 0.3s; }
     .features-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
     .features-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .feat-card {
-      background: white; border-radius: var(--radius-lg);
-      padding: 1.5rem; box-shadow: var(--card-shadow);
-      border: 1px solid var(--green-pale);
-      transition: transform .25s, box-shadow .25s;
-    }
-    .feat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(45,106,79,.18); }
-    .feat-icon {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: var(--green-pale); display: grid; place-items: center;
-      font-size: 1.4rem; margin-bottom: 1rem;
-    }
-    .feat-card h3 { font-size: 1rem; font-weight: 800; color: var(--text-dark); margin-bottom: .4rem; }
-    .feat-card p { font-size: .85rem; color: var(--text-light); line-height: 1.7; }
-    .feat-card.highlight { background: var(--green-main); border-color: var(--green-main); }
-    .feat-card.highlight .feat-icon { background: rgba(255,255,255,.2); }
-    .feat-card.highlight h3, .feat-card.highlight p { color: white; }
+    .feat-card { background: var(--white); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); transition: background-color 0.3s; }
+    .feat-card.highlight { background: var(--green-main); color: white; }
+    body.dark-mode .feat-card.highlight { background: var(--green-pale); color: var(--text-dark); }
+    .feat-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--green-pale); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 1rem; }
+    .feat-card.highlight .feat-icon { background: rgba(255,255,255,0.2); }
 
     /* ── How it works ── */
-    .how-it-works { background: white; }
     .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
-    .step {
-      text-align: center; padding: 2rem 1.5rem;
-      border-radius: var(--radius-xl); background: var(--green-bg);
-      border: 1px solid var(--green-pale); position: relative;
-      transition: transform .25s;
-    }
-    .step:hover { transform: translateY(-6px); }
-    .step-num {
-      position: absolute; top: -1rem; right: 50%; transform: translateX(50%);
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--green-main); color: white;
-      font-size: .9rem; font-weight: 900;
-      display: grid; place-items: center;
-      box-shadow: 0 4px 12px rgba(45,106,79,.3);
-    }
-    .step-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; margin-top: .5rem; }
-    .step h3 { font-size: 1.1rem; font-weight: 800; color: var(--green-dark); margin-bottom: .6rem; }
-    .step p { font-size: .88rem; color: var(--text-light); line-height: 1.75; }
+    .step { text-align: center; padding: 2rem 1.5rem; border-radius: var(--radius-xl); background: var(--green-bg); position: relative; transition: background-color 0.3s; }
+    .step-num { position: absolute; top: -1rem; right: 50%; transform: translateX(50%); width: 32px; height: 32px; border-radius: 50%; background: var(--green-main); color: white; display: grid; place-items: center; font-weight: 700; }
+    body.dark-mode .step-num { background: var(--green-light); color: #121212; }
 
-    /* ── Listings ── */
-    .listings { background: var(--green-bg); }
-    .listings-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
-    .view-all { color: var(--green-main); font-weight: 700; font-size: .9rem; display: flex; align-items: center; gap: .3rem; }
-    .listing-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; }
-    .listing-card {
-      background: white; border-radius: var(--radius-lg);
-      overflow: hidden; box-shadow: var(--card-shadow);
-      transition: transform .25s, box-shadow .25s;
-      cursor: pointer;
-    }
-    .listing-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(45,106,79,.2); }
-    .listing-img {
-      height: 150px; display: flex; align-items: center;
-      justify-content: center; font-size: 3rem;
-    }
-    .listing-body { padding: 1rem; }
-    .listing-body h4 { font-size: .95rem; font-weight: 700; margin-bottom: .3rem; color: var(--text-dark); }
-    .listing-body .city { font-size: .8rem; color: var(--text-light); display: flex; align-items: center; gap: .3rem; }
-    .listing-body .city::before { content: '📍'; font-size: .75rem; }
-    .listing-badge {
-      display: inline-block; margin-top: .5rem;
-      background: var(--green-pale); color: var(--green-main);
-      font-size: .72rem; font-weight: 700;
-      padding: .2rem .7rem; border-radius: 50px;
-    }
-
-    /* ── Testimonials ── */
-    .testimonials { background: white; }
-    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
-    .testi-card {
-      background: var(--green-bg); border-radius: var(--radius-lg);
-      padding: 1.8rem; border: 1px solid var(--green-pale);
-      transition: transform .25s;
-    }
-    .testi-card:hover { transform: translateY(-4px); }
-    .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
-    .testi-text { font-size: .9rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 1.2rem; }
-    .testi-author { display: flex; align-items: center; gap: .8rem; }
-    .testi-avatar {
-      width: 42px; height: 42px; border-radius: 50%;
-      display: grid; place-items: center;
-      font-size: 1rem; font-weight: 700; color: white;
-      flex-shrink: 0;
-    }
-    .testi-name { font-weight: 700; font-size: .9rem; color: var(--text-dark); }
-    .testi-role { font-size: .78rem; color: var(--text-light); }
-
-    /* ── Contact / CTA ── */
-    .cta-section {
-      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
-      padding: 5rem 5vw; text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .cta-section::before {
-      content: ''; position: absolute; top: -100px; right: -100px;
-      width: 300px; height: 300px;
-      background: rgba(255,255,255,.06); border-radius: 50%;
-    }
-    .cta-section::after {
-      content: ''; position: absolute; bottom: -80px; left: -80px;
-      width: 250px; height: 250px;
-      background: rgba(255,255,255,.05); border-radius: 50%;
-    }
-    .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: white; margin-bottom: 1rem; }
-    .cta-section p { font-size: 1.05rem; color: rgba(255,255,255,.8); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.8; }
-    .cta-form {
-      background: white; border-radius: var(--radius-xl);
-      padding: 2.5rem; max-width: 540px; margin: 0 auto;
-      box-shadow: 0 24px 60px rgba(0,0,0,.2);
-      position: relative; z-index: 1;
-    }
-    .cta-form h3 { font-size: 1.3rem; font-weight: 800; color: var(--green-dark); margin-bottom: 1.5rem; }
-    .form-group { margin-bottom: 1rem; text-align: right; }
-    .form-group label { display: block; font-size: .85rem; font-weight: 600; color: var(--text-mid); margin-bottom: .4rem; }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%; padding: .8rem 1rem; border-radius: 10px;
-      border: 1.5px solid #e0ece4; font-size: .95rem;
-      font-family: inherit; background: var(--green-bg);
-      color: var(--text-dark); transition: border .2s;
-      direction: rtl;
-    }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-      outline: none; border-color: var(--green-light);
-      background: white;
-    }
-    .form-group textarea { height: 100px; resize: none; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    #form-status { margin-top: .8rem; font-size: .88rem; font-weight: 600; text-align: center; min-height: 1.4em; }
-    #form-status.success { color: var(--green-main); }
-    #form-status.error { color: #e74c3c; }
-    /* __ onboarding style __*/
-    .onboarding-screen-wrapper {
-      min-height: 90vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: space-between;
-      padding: 40px 5vw; background: #fdfdfd;
-    }
-    .onboarding-header { width: 100%; max-width: 500px; display: flex; justify-content: space-between; align-items: center; }
-    .skip-btn { background: none; border: none; font-size: 1.1rem; color: var(--text-light); cursor: pointer; font-family: inherit; }
-    .progress-dots { display: flex; gap: 8px; }
-    .progress-dots .dot { width: 10px; height: 10px; background: #e0e0e0; border-radius: 50%; transition: 0.4s; }
-    .progress-dots .dot.active { width: 30px; background: var(--green-main); border-radius: 5px; }
+    /* ── AI Smart Search Section ── */
+    .ai-search-section { background: var(--white); text-align: center; transition: background-color 0.3s; }
+    .ai-search-box { background: var(--green-bg); border-radius: var(--radius-xl); padding: 3rem 2rem; max-width: 750px; margin: 2rem auto 0; box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); transition: background-color 0.3s; }
+    .ai-search-wrapper { display: flex; gap: .8rem; background: var(--white); padding: .5rem; border-radius: 50px; border: 2px solid var(--green-light); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .ai-search-input { flex-grow: 1; border: none; background: transparent; padding: 0 1.5rem; font-family: inherit; font-size: 1rem; color: var(--text-dark); outline: none; }
+    .ai-results-container { margin-top: 2rem; display: none; }
+    body[dir="rtl"] .ai-results-container { text-align: right; }
+    body[dir="ltr"] .ai-results-container { text-align: left; }
+    .ai-results-title { font-weight: 800; color: var(--green-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
     
-    .onboarding-content { text-align: center; max-width: 450px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-    .onboarding-icon-wrap { 
-      width: 140px; height: 140px; border-radius: 50%; 
-      display: grid; place-items: center; margin-bottom: 30px; 
-      transition: all 0.4s ease;
-    }
-    .swap-box { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; transition: 0.3s; }
-    .onboarding-title { font-size: 2rem; font-weight: 800; margin-bottom: 15px; color: var(--text-dark); }
-    .onboarding-desc { font-size: 1.1rem; color: var(--text-light); line-height: 1.7; }
+    /* ── AI Chatbot Window ── */
+    .ai-bot-launcher { position: fixed; bottom: 2rem; width: 60px; height: 60px; background: var(--green-main); color: white; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; box-shadow: 0 8px 32px rgba(0,0,0,0.3); cursor: pointer; z-index: 9999; transition: transform .2s; }
+    body.dark-mode .ai-bot-launcher { background: var(--green-light); color: #121212; }
+    .ai-bot-launcher:hover { transform: scale(1.05); }
+    .ai-chat-window { position: fixed; bottom: 6.5rem; width: 340px; height: 450px; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); display: none; flex-direction: column; overflow: hidden; z-index: 9999; animation: slideUp .3s ease-in-out; }
+    
+    body[dir="rtl"] .ai-bot-launcher, body[dir="rtl"] .ai-chat-window { left: 2rem; }
+    body[dir="ltr"] .ai-bot-launcher, body[dir="ltr"] .ai-chat-window { right: 2rem; }
 
-    .btn-next {
-      width: 100%; max-width: 350px; padding: 18px;
-      background: var(--green-main); color: white; border: none;
-      border-radius: 15px; font-size: 1.2rem; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 10px 20px rgba(45,106,79,0.2); transition: 0.3s;
-    }
-    .btn-next:hover { background: var(--green-dark); transform: scale(1.02); }
+    .ai-chat-header { background: var(--green-main); color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    body.dark-mode .ai-chat-header { background: var(--green-pale); color: var(--text-dark); }
+    .ai-chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .8rem; background: var(--sim-bg); }
+    .msg-bubble { padding: .7rem 1rem; border-radius: 14px; max-width: 80%; font-size: .88rem; line-height: 1.5; }
+    
+    body[dir="rtl"] .msg-bubble.bot { border-bottom-right-radius: 2px; align-self: flex-start; }
+    body[dir="rtl"] .msg-bubble.user { border-bottom-left-radius: 2px; align-self: flex-end; }
+    body[dir="ltr"] .msg-bubble.bot { border-bottom-left-radius: 2px; align-self: flex-start; }
+    body[dir="ltr"] .msg-bubble.user { border-bottom-right-radius: 2px; align-self: flex-end; }
+    
+    .msg-bubble.bot { background: var(--sim-card); color: var(--text-dark); border: 1px solid var(--green-pale); }
+    .msg-bubble.user { background: var(--green-main); color: white; }
+    body.dark-mode .msg-bubble.user { background: var(--green-light); color: #121212; }
+    
+    .ai-chat-input-area { padding: .6rem; border-top: 1px solid var(--green-pale); display: flex; gap: .5rem; background: var(--white); }
+    .ai-chat-input { flex-grow: 1; border: 1px solid var(--green-pale); background: var(--sim-card); color: var(--text-dark); padding: .6rem 1rem; border-radius: 50px; font-family: inherit; font-size: .85rem; outline: none; }
+    
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-    /* ── صفحة تسجيل الدخول (Login Screen) ── */
-    .login-container {
-      max-width: 450px; margin: 60px auto; background: white;
-      border-radius: 25px; overflow: hidden; box-shadow: var(--card-shadow);
-      border: 1px solid #f0f0f0;
-    }
-    .login-header {
-      background: var(--green-main); color: white; padding: 40px 30px;
-      text-align: center; border-radius: 0 0 50px 50px;
-    }
-    .login-form { padding: 40px 35px; }
-    .form-group { margin-bottom: 25px; position: relative; }
-    .form-group label { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
-    .form-group input {
-      width: 100%; padding: 14px 15px; border-radius: 12px;
-      border: 1.5px solid #ececec; background: #fcfcfc; font-family: inherit; font-size: 1rem;
-    }
-    .login-btn {
-      width: 100%; padding: 15px; background: var(--green-main);
-      color: white; border: none; border-radius: 12px;
-      font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 10px;
-    }
-    .social-login { text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
-    .google-btn {
-      width: 100%; padding: 12px; border: 1.5px solid #e0e0e0;
-      background: white; border-radius: 12px; display: flex;
-      align-items: center; justify-content: center; gap: 10px;
-      font-weight: 600; cursor: pointer; font-family: inherit;
-    }
     /* ── Footer ── */
-    footer {
-      background: var(--green-dark); color: rgba(255,255,255,.75);
-      padding: 3rem 5vw 1.5rem;
-    }
-    .footer-inner {
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 2.5rem; margin-bottom: 2.5rem;
-    }
-    .footer-brand .nav-logo { color: white; margin-bottom: 1rem; }
-    .footer-brand p { font-size: .88rem; line-height: 1.8; max-width: 240px; }
-    .footer-col h4 { font-size: .95rem; font-weight: 800; color: white; margin-bottom: 1rem; }
-    .footer-col ul li { margin-bottom: .6rem; }
-    .footer-col ul li a { font-size: .85rem; color: rgba(255,255,255,.65); transition: color .2s; }
-    .footer-col ul li a:hover { color: var(--green-light); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding-top: 1.5rem; text-align: center;
-      font-size: .82rem; color: rgba(255,255,255,.45);
-    }
+    footer { background: #112e1d; color: rgba(255,255,255,0.6); padding: 3rem 5vw 1.5rem; text-align: center; border-top: 1px solid var(--green-pale); margin-top: 5rem; }
 
-    /* ── Toast ── */
-    .toast {
-      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: var(--green-dark); color: white;
-      padding: .9rem 1.8rem; border-radius: 50px;
-      font-size: .92rem; font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0,0,0,.2);
-      transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .3s;
-      opacity: 0; z-index: 999; white-space: nowrap;
-    }
+    /* ── Toast Alert ── */
+    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: #1a4a2e; color: white; padding: .8rem 1.5rem; border-radius: 50px; font-size: .9rem; opacity: 0; transition: all .3s; z-index: 10001; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-    /* ── Animations ── */
-    .fade-in {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity .6s ease, transform .6s ease;
-    }
+    
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .5s; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
-    /* ── Responsive ── */
-    @media (max-width: 1024px) {
-      .listing-grid { grid-template-columns: repeat(2,1fr); }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 992px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2rem; }
+      .hero-desc { margin: 0 auto 2rem; }
+      .simulator-container { order: -1; margin-bottom: 1rem; }
     }
     @media (max-width: 768px) {
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
-      .hero { grid-template-columns: 1fr; text-align: center; padding: 3rem 5vw; }
-      .hero-visual { order: -1; }
-      .hero-desc { margin: 0 auto 2rem; }
-      .hero-buttons { justify-content: center; }
-      .hero-social-proof { justify-content: center; }
       .stats { grid-template-columns: repeat(2,1fr); }
-      .features-inner { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr; }
-      .listing-grid { grid-template-columns: 1fr 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .features-inner, .steps { grid-template-columns: 1fr; }
+      .ai-search-wrapper { border-radius: 20px; flex-direction: column; padding: .8rem; }
+      .ai-search-input { padding: .5rem; text-align: center; }
     }
-    @media (max-width: 480px) {
-      .hero-title { font-size: 2.2rem; }
-      .listing-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr; }
-      .features-cards { grid-template-columns: 1fr; }
+    .web-interactive-panel {
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid rgba(45, 106, 79, 0.08);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 580px;
     }
+
+    /* شريط التبويب العلوي النظيف */
+    .panel-tabs {
+      display: flex;
+      background: #fafcfb;
+      border-bottom: 1px solid #edf2f0;
+    }
+    .panel-tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 1.2rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .panel-tab-btn.active {
+      color: var(--green-main);
+      background: var(--white);
+      border-bottom: 3px solid var(--green-main);
+    }
+
+    /* محتوى لوحة الويب */
+    .panel-body { padding: 1.8rem; flex-grow: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+    .panel-view { display: none; flex-direction: column; gap: 1.2rem; }
+    .panel-view.active { display: flex; }
+
+    /* صندوق البحث الذكي العريض */
+    .search-wrapper { display: flex; gap: 0.8rem; width: 100%; }
+    .search-wrapper input { flex-grow: 1; padding: 0.9rem 1.2rem; border-radius: 10px; border: 1px solid #e2e8f0; font-family: inherit; font-size: 0.95rem; outline: none; background: #f8fafc; transition: 0.2s; }
+    .search-wrapper input:focus { border-color: var(--green-main); background: var(--white); }
+    .btn-camera { background: #edf2f0; border: none; padding: 0 1.2rem; border-radius: 10px; cursor: pointer; font-size: 1.2rem; transition: 0.2s; }
+    .btn-camera:hover { background: #e2e8f0; }
+
+    /* بلوك تحليل الذكاء الاصطناعي الأنيق */
+    .ai-feedback-box { background: var(--green-pale); border-radius: 10px; padding: 1rem; font-size: 0.9rem; line-height: 1.6; border-right: 4px solid var(--green-main); color: var(--green-dark); }
+
+    /* شبكة عرض السلع المرتبة (Web Style) */
+    .web-items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 550px) { .web-items-grid { grid-template-columns: 1fr; } }
+    
+    .web-card {
+      background: var(--white);
+      border: 1px solid #edf2f0;
+      border-radius: 12px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      position: relative;
+      transition: 0.2s;
+    }
+    .web-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; }
+    .card-badge { background: var(--green-bg); color: var(--green-main); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); }
+    .card-swap { font-size: 0.85rem; color: var(--text-mid); }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px dashed #f0f0f0; }
+    .card-location { font-size: 0.8rem; color: #a0a0a0; }
+    .btn-card-action { background: var(--green-dark); color: white; border: none; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .btn-card-action:hover { background: var(--green-main); }
+
+    /* نموذج الإضافة المرتب */
+    .web-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    @media (max-width: 550px) { .web-form { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group.full-width { grid-column: span 2; }
+    @media (max-width: 550px) { .form-group.full-width { grid-column: span 1; } }
+    .form-group label { font-size: 0.9rem; font-weight: 700; color: var(--text-dark); }
+    .form-group input, .form-group select { padding: 0.8rem; border: 1px solid #e2e8f0; border-radius: 8px; font-family: inherit; font-size: 0.9rem; outline: none; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--green-main); }
+    .btn-submit-web { grid-column: span 2; background: var(--green-main); color: white; border: none; padding: 1rem; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.2s; margin-top: 0.5rem; }
+    @media (max-width: 550px) { .btn-submit-web { grid-column: span 1; } }
+    .btn-submit-web:hover { background: var(--green-dark); }
+
+    /* التنبيه السريع */
+    .toast { position: fixed; top: 2rem; left: 50%; transform: translateX(-50%); background: var(--green-dark); color: white; padding: 0.8rem 1.8rem; border-radius: 8px; display: none; font-size: 0.95rem; font-weight: 700; z-index: 10000; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
-      </div>
-      بدّل
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
     </div>
-    <ul class="nav-links">
-      <li><a href="#features">المميزات</a></li>
-      <li><a href="#how">كيف يعمل</a></li>
-      <li><a href="#listings">العروض</a></li>
-      <li><a href="#testimonials">آراء المستخدمين</a></li>
-      <li><a href="#contact">تواصل معنا</a></li>
-    </ul>
-    <button id="nav-try-btn" class="nav-cta">  
-        <svg viewBox="0 0 24 24" fill="white">
-          <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        جرب التطبيق
-    </button>
-    <div class="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </div>
-  </nav>
+    <span id="txt-logo">بدّل</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features" id="nav-feat">المميزات</a></li>
+    <li><a href="#how" id="nav-how">كيف يعمل</a></li>
+    <li><a href="#ai-search" id="nav-search">البحث الذكي</a></li>
+    <li><a href="#simulator-section" id="nav-sim">جرب التطبيق</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="control-btn theme-toggle-btn" onclick="toggleDarkMode()" id="themeBtn" title="تبديل الوضع الداكن">🌗</button>
+    <button class="control-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+    <a href="#simulator-section" class="nav-cta" id="nav-cta-btn">جرب التطبيق بالأسفل</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
 
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#features" onclick="toggleMenu()">المميزات</a>
-    <a href="#how" onclick="toggleMenu()">كيف يعمل</a>
-    <a href="#listings" onclick="toggleMenu()">العروض</a>
-    <a href="#testimonials" onclick="toggleMenu()">آراء المستخدمين</a>
-    <a href="#contact" onclick="toggleMenu()">تواصل معنا</a>
-    <a href="#" onclick="toggleMenu(); openAppScreen();" style="color: var(--green-main); font-weight: bold;">جرب التطبيق الآن</a>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="toggleMenu()" id="mob-feat">المميزات</a>
+  <a href="#how" onclick="toggleMenu()" id="mob-how">كيف يعمل</a>
+  <a href="#ai-search" onclick="toggleMenu()" id="mob-search">البحث الذكي</a>
+  <a href="#simulator-section" onclick="toggleMenu()" id="mob-sim">جرب التطبيق</a>
+</div>
+
+<section class="hero" id="simulator-section">
+  <div class="hero-text fade-in">
+    <div class="hero-badge"><span class="dot"></span><span id="hero-badge-txt">محرك مقايضة مدعوم بالذكاء الاصطناعي</span></div>
+    <h1 class="hero-title" id="hero-title-html">
+      <span class="accent">بدّل</span> أغراضك<br />
+      بذكاء وبدون <span class="money">مال</span>
+    </h1>
+    <p class="hero-desc" id="hero-desc-txt">منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده في فلسطين. تصفح، أضف إعلانك، ودردش فوراً من الشاشة المجاورة كأنك داخل التطبيق تماماً!</p>
+    <a href="#ai-search" class="btn-primary" id="hero-btn">جرب البحث الذكي بالذكاء الاصطناعي ↓</a>
   </div>
 
-  <div id="main-landing-content">
+  
+<div class="web-interactive-panel">
     
-    <section class="hero">
-      <div class="hero-text fade-in visible">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          أول تطبيق مقايضة فلسطيني
-        </div>
-        <h1 class="hero-title">
-          <span class="accent">بدّل</span> أغراضك<br />
-          بدون <span class="money">مال</span>
-        </h1>
-        <p class="hero-desc">
-          منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده، مع مجتمع موثوق من جميع المدن الفلسطينية وذكاء اصطناعي يساعدك على إيجاد أفضل الصفقات.
-        </p>
-        <div class="hero-buttons">
-          <button id="hero-try-btn" class="btn-primary">
-            ابدأ التجربة الآن ✨
-          </button>
-          <a href="#how" class="btn-secondary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-            شاهد كيف يعمل
-          </a>
-        </div>
-        <div class="hero-social-proof">
-          <div class="avatars">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div>
-            <div class="stars">★★★★★</div>
-            <div class="proof-text"><strong>+10,000</strong> مستخدم سعيد</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual fade-in visible">
-        <div class="phone-wrap">
-          <div class="phone">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <div class="phone-header">
-                <div class="phone-avatar">م</div>
-                <div class="phone-header-text">
-                  <h4>مرحبًا 👋</h4>
-                  <p>اكتشف عروضاً جديدة</p>
-                </div>
-              </div>
-              <div class="phone-search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                ابحث بالذكاء الاصطناعي...
-              </div>
-              <div class="phone-grid">
-                <div class="phone-card">
-                  <div class="phone-card-img c1">🪑</div>
-                  <h5>دراجة</h5>
-                  <p>نابلس</p>
-                </div>
-                <div class="phone-card">
-                  <div class="phone-card-img c2">📷</div>
-                  <h5>كاميرا</h5>
-                  <p>نابلس</p>
-                </div>
-                <div class="phone-card">
-                  <div class="phone-card-img c3">⌚</div>
-                  <h5>ساعة</h5>
-                  <p>نابلس</p>
-                </div>
-                <div class="phone-card">
-                  <div class="phone-card-img c4">📚</div>
-                  <h5>كتب</h5>
-                  <p>نابلس</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="float-badge fb1">
-            <span class="dot" style="background:#2d6a4f"></span>
-            صفقة ناجحة! ✅
-          </div>
-          <div class="float-badge fb2">
-            <span class="dot" style="background:#f4a417"></span>
-            25K+ مقايضة
-          </div>
-          <div class="float-badge fb3">
-            <span class="dot" style="background:#74c69d"></span>
-            آمن وموثوق 🔒
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="stats">
-      <div class="stat-item">
-        <span class="stat-icon">⭐</span>
-        <span class="stat-num" data-target="4.9">4.9</span>
-        <span class="stat-label">تقييم المستخدمين</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-icon">📍</span>
-        <span class="stat-num" data-target="500" data-suffix="+">500+</span>
-        <span class="stat-label">مدينة وقرية</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-icon">🔄</span>
-        <span class="stat-num" data-target="25" data-suffix="K+">25K+</span>
-        <span class="stat-label">مقايضة ناجحة</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-icon">👥</span>
-        <span class="stat-num" data-target="10" data-suffix="K+">10K+</span>
-        <span class="stat-label">مستخدم نشط</span>
-      </div>
+    <!-- شريط التبويبات النظيف -->
+    <div class="panel-tabs">
+      <button class="panel-tab-btn active" id="tab-explore" onclick="switchView('explore')" data-i18n="tab_explore">🔍 استكشاف السوق الحي</button>
+      <button class="panel-tab-btn" id="tab-add" onclick="switchView('add')" data-i18n="tab_add">➕ أضف غرضاً جديداً</button>
     </div>
 
-    <section class="features" id="features">
-      <div class="features-inner">
-        <div>
-          <span class="section-tag">المميزات</span>
-          <h2 class="section-title">لماذا تختار بدّل؟</h2>
-          <p class="section-desc">منصة متكاملة تجمع بين الذكاء الاصطناعي والمجتمع المحلي لتجربة مقايضة لا مثيل لها.</p>
+    <div class="panel-body">
+      
+      <!-- تبويب 1: استكشاف السلع والبحث الذكي -->
+      <div id="view-explore" class="panel-view active">
+        <div class="search-wrapper">
+          <!-- أضفنا id لسهولة الوصول للـ placeholder -->
+          <input type="text" id="webSearchInput" placeholder="ابحث عن مقتنيات، مدن، أو اكتب طلبك بالعامية للـ AI..." oninput="simulateAISearch()" />
+          <button class="btn-camera" title="البحث الفوري بالصور والكاميرا">📷</button>
         </div>
-        <div class="features-cards">
-          <div class="feat-card highlight">
-            <div class="feat-icon">🤖</div>
-            <h3>ذكاء اصطناعي</h3>
-            <p>يقترح عليك أفضل الصفقات بناءً على احتياجاتك تلقائياً</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon">🔒</div>
-            <h3>آمن وموثوق</h3>
-            <p>نظام تحقق من الهوية وتقييمات المستخدمين لضمان الأمان</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon">📍</div>
-            <h3>محلي وقريب</h3>
-            <p>ابحث عن عروض في مدينتك وتواصل مع جيرانك مباشرة</p>
-          </div>
-          <div class="feat-card">
-            <div class="feat-icon">💬</div>
-            <h3>دردشة مباشرة</h3>
-            <p>تواصل مع البائعين بسهولة وأتمّ صفقتك بثقة</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="how-it-works" id="how">
-      <div style="text-align:center; max-width:600px; margin:0 auto;">
-        <span class="section-tag">كيف يعمل</span>
-        <h2 class="section-title">ثلاث خطوات بسيطة</h2>
-        <p class="section-desc" style="margin:0 auto;">بدّل أغراضك في دقائق مع خطوات سهلة وبسيطة</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">١</div>
-          <span class="step-icon">📸</span>
-          <h3>أضف غرضك</h3>
-          <p>صوّر الغرض الذي تريد مقايضته وارفعه مع وصف مختصر وحدد ما تريده بدلاً منه</p>
+        <!-- البلوك الذكي -->
+        <div id="aiBlock" style="display: none;">
+          <div class="ai-feedback-box">
+            <strong id="aiHeader" data-i18n="ai_header">✨ تحليل جيميناي الدلالي فوري:</strong> 
+            <span id="aiText" data-i18n="ai_loading">جاري البحث ومطابقة الرغبات في نابلس ورام الله...</span>
+          </div>
         </div>
-        <div class="step">
-          <div class="step-num">٢</div>
-          <span class="step-icon">🤝</span>
-          <h3>اعثر على صفقتك</h3>
-          <p>يقترح عليك الذكاء الاصطناعي أفضل العروض المتطابقة أو ابحث بنفسك في آلاف الإعلانات</p>
-        </div>
-        <div class="step">
-          <div class="step-num">٣</div>
-          <span class="step-icon">🎉</span>
-          <h3>أتمّ المقايضة</h3>
-          <p>تواصل مع الطرف الآخر، حدد موعد التسليم وأتمّ الصفقة بشكل آمن بدون أي مال</p>
-        </div>
-      </div>
-    </section>
 
-    <section class="listings" id="listings">
-      <div class="listings-header">
-        <div>
-          <span class="section-tag">أحدث العروض</span>
-          <h2 class="section-title">عروض متاحة الآن</h2>
-        </div>
-        <a href="#contact" class="view-all">
-          مشاهدة الكل
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        </a>
-      </div>
-      <div class="listing-grid" id="listingsGrid">
-        <div class="listing-card">
-          <div class="listing-img" style="background:#ffddd2;">🚲</div>
-          <div class="listing-body">
-            <h4>دراجة هوائية ممتازة</h4>
-            <p class="city">نابلس</p>
-            <span class="listing-badge">مقابل: تابلت أو لابتوب</span>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-img" style="background:#b7e4c7;">📷</div>
-          <div class="listing-body">
-            <h4>كاميرا كانون ديجيتال</h4>
-            <p class="city">رام الله</p>
-            <span class="listing-badge">مقابل: بلايستيشن 4</span>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-img" style="background:#fce8c3;">🎸</div>
-          <div class="listing-body">
-            <h4>جيتار صوتي كلاسيك</h4>
-            <p class="city">الخليل</p>
-            <span class="listing-badge">مقابل: سماعات لاسلكية</span>
-          </div>
-        </div>
-        <div class="listing-card">
-          <div class="listing-img" style="background:#c9e4e7;">📚</div>
-          <div class="listing-body">
-            <h4>مجموعة روايات عالمية</h4>
-            <p class="city">جنين</p>
-            <span class="listing-badge">مقابل: كتب تاريخية</span>
-          </div>
+        <!-- شبكة السلع الحية -->
+        <div class="web-items-grid" id="webItemsContainer">
+          <!-- يتم تحميل البطاقات ديناميكياً من الـ JS -->
         </div>
       </div>
-    </section>
 
-    <section class="testimonials" id="testimonials">
-      <div style="text-align:center; max-width:600px; margin:0 auto 2.5rem;">
-        <span class="section-tag">آراء المستخدمين</span>
-        <h2 class="section-title">ماذا يقول مستخدمونا؟</h2>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"بدّلت دراجتي القديمة بكاميرا جديدة وكانت التجربة رائعة! التطبيق سهل جداً والمجتمع موثوق ومحترم."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:linear-gradient(135deg,#2d6a4f,#74c69d)">أ</div>
-            <div>
-              <div class="testi-name">أحمد محمود</div>
-              <div class="testi-role">نابلس · 12 مقايضة</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"أخيراً تطبيق يفهمنا كفلسطينيين! وفرت مبالغ كبيرة وحصلت على كل الكتب والروايات التي أحتاجها بدون إنفاق قرش واحد."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:linear-gradient(135deg,#40916c,#b7e4c7)">س</div>
-            <div>
-              <div class="testi-name">سناء جميل</div>
-              <div class="testi-role">رام الله · 7 مقايضات</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">"فكرة رائعة جداً، قمت بمقايضة أثاث مكتب قديم بقطع إلكترونية بكل سهولة وأمان عبر ميزة المحادثة السريعة."</p>
-          <div class="testi-author">
-            <div class="testi-avatar" style="background:linear-gradient(135deg,#1a4a2e,#40916c)">م</div>
-            <div>
-              <div class="testi-name">محمد علي</div>
-              <div class="testi-role">بيت لحم · 5 مقايضات</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" id="contact">
-      <h2>سجل اهتمامك الآن</h2>
-      <p>كن أول من يعلم بإطلاق النسخة التجريبية الرسمية للتطبيق في مدينتك واحصل على ميزات حصرية.</p>
-      <form class="cta-form" id="contactForm" onsubmit="handleFormSubmit(event)">
-        <h3>انضم لقائمة الانتظار 👥</h3>
-        <div class="form-group">
-          <label>الاسم الكامل</label>
-          <input type="text" id="form-name" placeholder="مثال: رزان أحمد" required />
-        </div>
-        <div class="form-row">
+      <!-- تبويب 2: فورم إضافة الغرض -->
+      <div id="view-add" class="panel-view">
+        <form class="web-form" onsubmit="handleWebSubmit(event)">
           <div class="form-group">
-            <label>المدينة</label>
-            <select id="form-city" required>
-              <option value="نابلس">نابلس</option>
-              <option value="رام الله">رام الله</option>
-              <option value="الخليل">الخليل</option>
-              <option value="جنين">جنين</option>
-              <option value="بيت لحم">بيت لحم</option>
-              <option value="طولكرم">طولكرم</option>
-              <option value="غزة">غزة</option>
+            <label data-i18n="label_have">الغرض المتوفر لديك</label>
+            <input type="text" id="formTitle" placeholder="مثال: كاميرا احترافية غيار عدسة" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="label_want">الغرض المطلوب بديله</label>
+            <input type="text" id="formSwap" placeholder="مثال: بلايستيشن 4 أو لابتوب" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="label_city">المدينة المتواجد بها</label>
+            <select id="formLocation">
+              <!-- القيم ستترجم ديناميكياً أو تترك كأسماء مدن ثابته، ويفضل إعطاؤها وسوم ترجمة -->
+              <option value="Nablus" data-i18n="city_nablus">نابلس</option>
+              <option value="Ramallah" data-i18n="city_ramallah">رام الله</option>
+              <option value="Hebron" data-i18n="city_hebron">الخليل</option>
+              <option value="Jenin" data-i18n="city_jenin">جنين</option>
             </select>
           </div>
           <div class="form-group">
-            <label>رقم الهاتف أو الواتساب</label>
-            <input type="tel" id="form-phone" placeholder="059XXXXXXX" required />
+            <label data-i18n="label_category">تصنيف الغرض (أيقونة تظهر بالسوق)</label>
+            <select id="formIcon">
+              <option value="📷" data-i18n="cat_electronics">كاميرات وإلكترونيات</option>
+              <option value="🚲" data-i18n="cat_sports">رياضة ودراجات</option>
+              <option value="💻" data-i18n="cat_computers">أجهزة حاسوب ولابتوب</option>
+              <option value="📦" data-i18n="cat_others">أخرى</option>
+            </select>
           </div>
-        </div>
-        <div class="form-group">
-          <label>ما هي الأغراض التي تود مقايضتها غالباً؟</label>
-          <textarea id="form-notes" placeholder="مثال: كتب، أجهزة إلكترونية، ملابس، أثاث..."></textarea>
-        </div>
-        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">تأكيد التسجيل</button>
-        <div id="form-status"></div>
-      </form>
-    </section>
+          <button type="submit" class="btn-submit-web" id="btnSubmitWeb" data-i18n="btn_submit">انشر العرض في السوق الحي فوراً 🚀</button>
+        </form>
+      </div>
 
-    <footer>
-      <div class="footer-inner">
-        <div class="footer-col footer-brand">
-          <div class="nav-logo">
-            <div class="logo-icon">
-              <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
-            </div>
-            بدّل
-          </div>
-          <p>أول منصة ومجتمع فلسطيني ذكي للمقايضة الرقمية الآمنة وبدون استخدام الأموال.</p>
-        </div>
-        <div class="footer-col">
-          <h4>روابط سريعة</h4>
-          <ul>
-            <li><a href="#features">المميزات</a></li>
-            <li><a href="#how">كيف يعمل</a></li>
-            <li><a href="#listings">العروض الحالية</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>الشروط والقوانين</h4>
-          <ul>
-            <li><a href="#">سياسة الخصوصية</a></li>
-            <li><a href="#">شروط الاستخدام</a></li>
-            <li><a href="#">دليل الأمان</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>تواصل معنا</h4>
-          <ul>
-            <li><a href="#">support@baddel.ps</a></li>
-            <li><a href="#">واتساب: 970+</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        &copy; 2026 تطبيق بدّل للمقايضة. جميع الحقوق محفوظة
-      </div>
-    </footer>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+</section>
+
+<div class="stats">
+  <div class="stat-item fade-in"><span class="stat-num">4.9</span><span class="stat-label" id="stat-lbl1">تقييم المنصة</span></div>
+  <div class="stat-item fade-in"><span class="stat-num">25K+</span><span class="stat-label" id="stat-lbl2">مقايضة ناجحة</span></div>
+  <div class="stat-item fade-in"><span class="stat-num">10K+</span><span class="stat-label" id="stat-lbl3">مستعمل نشط</span></div>
+  <div class="stat-item fade-in"><span class="stat-num">100%</span><span class="stat-label" id="stat-lbl4">مجاني بالكامل</span></div>
+</div>
+
+<section class="ai-search-section" id="ai-search">
+  <div style="text-align:center; max-width:600px; margin:0 auto;">
+    <span class="section-tag" style="background: var(--green-pale); color: var(--green-main);" id="ai-search-tag">مطابق الصفقات الآلي</span>
+    <h2 class="section-title" id="ai-search-title">🤖 ميزة البحث الذكي بالـ AI</h2>
+    <p class="section-desc" id="ai-search-desc">اكتب جملة بسيطة تشرح فيها ما تملكه وما تبحث عنه، وسيقوم الذكاء الاصطناعي بربطك فوراً بأفضل المقايضات المتوفرة في المدن الفلسطينية.</p>
   </div>
-<!-- updated html code onboarding page -->
- <div id="app-screen" class="hidden">
-    <div class="onboarding-screen-wrapper">
-      <div class="onboarding-header">
-        <button class="skip-btn" onclick="openLogin()">تخطي</button>
-        <div class="progress-dots">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-      </div>
+  
+  <div class="ai-search-box fade-in">
+    <div class="ai-search-wrapper">
+      <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="مثال: عندي بلايستيشن 4 وبدي أبدله بدراجة هوائية في نابلس..." />
+      <button class="btn-primary" onclick="triggerAISearch()" id="ai-search-btn" style="border-radius: 50px; padding: .7rem 1.8rem;">تحليل بالـ AI</button>
+    </div>
 
-      <div class="onboarding-content">
-        <div class="onboarding-icon-wrap" id="icon-bg" style="background-color: #eaf6ed;">
-          <div class="swap-box" id="step-icon">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-            </svg>
-          </div>
+    <div class="ai-results-container" id="aiResults">
+      <div class="ai-results-title" id="ai-res-title">✨ صفقات مقترحة لك فوراً:</div>
+      <div class="app-card" style="border: 1px solid var(--green-light);">
+        <div class="app-card-thumb">🚲</div>
+        <div class="app-card-info">
+          <div class="app-card-title" id="ai-res-card-t">دراجة هوائية جبلية (صاحب العرض: أحمد من نابلس)</div>
+          <div class="app-card-req" id="ai-res-card-r">المطلوب منه للمقايضة: بلايستيشن 4 أو شاشة ذكية</div>
+          <div class="app-card-meta"><span style="color:var(--green-light); font-weight:700;" id="ai-res-card-m">🎯 تطابق بنسبة 98%</span><button class="btn-action-sm" id="ai-res-card-b" onclick="showToastByLang('تم فتح محادثة المقايضة المباشرة!', 'Barter chat opened!')">ابدأ التبادل الآن</button></div>
         </div>
-        <h2 class="onboarding-title" id="step-title">مقايضة بدون نقود</h2>
-        <p class="onboarding-desc" id="step-desc">بادِل أغراضك مع الآخرين بسهولة تامة بدون الحاجة لدفع أي مبلغ مالي.</p>
-      </div>
-
-      <div class="onboarding-footer">
-        <button class="btn-next" onclick="nextStep(event)">
-          <span id="btn-text">التالي</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-        </button>
       </div>
     </div>
   </div>
+</section>
 
-  <div id="login-screen" class="hidden">
-    <div class="login-container">
-      <div class="login-header">
-        <h1 style="font-size:2.8rem; margin-bottom:10px; font-weight: 900; letter-spacing: -1px;">مقايضة</h1>
-        <p style="font-size: 1.1rem; opacity: 0.9;">سجّل دخولك وابدأ المقايضة</p>
+<section class="features" id="features">
+  <div class="features-inner">
+    <div>
+      <span class="section-tag" id="feat-tag">المميزات</span>
+      <h2 class="section-title" id="feat-title">لماذا تختار بدّل؟</h2>
+      <p class="section-desc" id="feat-desc">منصة متكاملة تجمع بين المقايضة المباشرة والمجتمع المحلي لتجربة آمنة وسريعة بدون تكاليف مالية.</p>
+    </div>
+    <div class="features-cards">
+      <div class="feat-card highlight">
+        <div class="feat-icon">🤖</div>
+        <h3 id="feat-c1-t">مطابقة ذكية بالـ AI</h3>
+        <p id="feat-c1-d">نظام ذكاء اصطناعي يحلل طلبات المقايضة ويربط أصحاب المصالح تلقائياً وبأعلى دقة.</p>
       </div>
-      <form class="login-form" onsubmit="event.preventDefault(); alert('تم محاكاة تسجيل الدخول بنجاح! 🎉')">
-        <div class="form-group">
-          <label>البريد الإلكتروني</label>
-          <input type="email" placeholder="example@email.com" required>
-        </div>
-        <div class="form-group">
-          <label>كلمة المُرور</label>
-          <input type="password" placeholder="••••••••" required>
-        </div>
-        <button type="submit" class="login-btn">تسجيل الدخول</button>
-        
-        <div class="social-login">
-          <p style="font-size:0.85rem; color:#aaa; margin-bottom:15px">أو</p>
-          <button type="button" class="google-btn">
-            <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" width="18" alt="Google">
-            Sign in with Google
-          </button>
-        </div>
-        <p style="text-align:center; margin-top:25px; font-size:0.95rem; color: var(--text-mid);">ليس لديك حساب؟ <a href="#" style="color:var(--green-main); font-weight:700; text-decoration: none;">إنشاء حساب جديد</a></p>
-      </form>
+      <div class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3 id="feat-c2-t">آمن وموثوق</h3>
+        <p id="feat-c2-d">نظام تقييمات واضح ومجتمع محلي لضمان تبادل آمن وناجح للأغراض.</p>
+      </div>
     </div>
   </div>
+</section>
 
-  <div id="toast" style="position:fixed; bottom:-100px; left:50%; transform:translateX(-50%); background:var(--green-dark); color:white; padding:15px 30px; border-radius:50px; transition:0.5s; z-index:9999; font-weight: 500;"></div>
-<!-- --> 
-<div id="app-screen" class="hidden">
-    <section class="onboarding-screen-wrapper">
-      
-      <div class="onboarding-header">
-        <button class="skip-btn" onclick="closeAppScreen()">تخطي</button>
-        <div class="progress-dots">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-      </div>
-      
-      <div class="onboarding-content">
-        <div class="onboarding-icon-wrap">
-          <div class="swap-box">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-            </svg>
-          </div>
-        </div>
-        <h2 class="onboarding-title">مقايضة بدون نقود</h2>
-        <p class="onboarding-desc">بادِل أغراضك مع الآخرين بسهولة تامة بدون الحاجة لدفع أي مبلغ مالي.</p>
-      </div>
-
-      <div class="onboarding-footer">
-        <button class="btn-next" onclick="showToast('جاري تشغيل منصة بدّل التجريبية...')">
-          <span>التالي</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-        </button>
-      </div>
-    </section>
+<section class="how-it-works" id="how">
+  <div style="text-align:center; max-width:600px; margin:0 auto;">
+    <span class="section-tag" id="how-tag">كيف يعمل</span>
+    <h2 class="section-title" id="how-title">ثلاث خطوات بسيطة للمقايضة</h2>
   </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">١</div><h3 id="step1-t">أضف غرضك</h3><p id="step1-d">ارفع تفاصيل وحالة الغرض الذي تملكه وحدد ماذا تريد بدلاً منه.</p></div>
+    <div class="step"><div class="step-num">٢</div><h3 id="step2-t">تصفح الصفقات</h3><p id="step2-d">اكتشف ما يعرضه الآخرون في مدينتك وتواصل مع صاحب العرض المتوافق.</p></div>
+    <div class="step"><div class="step-num">٣</div><h3 id="step3-t">أتم المقايضة</h3><p id="step3-d">تواصل مباشرة عبر صندوق الرسائل الفوري لتحديد مكان اللقاء والتبادل.</p></div>
+  </div>
+</section>
 
-  <div id="toast" class="toast"></div>
+<div class="ai-bot-launcher" onclick="toggleAIChat()">🤖</div>
+<div class="ai-chat-window" id="aiChatWindow">
+  <div class="ai-chat-header">
+    <div style="display:flex; align-items:center; gap:.5rem;">
+      <span style="font-size:1.2rem;">🤖</span>
+      <div>
+        <h5 style="font-weight:bold; font-size:.85rem;" id="bot-h-title">مساعد بدّل الذكي</h5>
+        <p style="font-size:.65rem; color:var(--green-light);" id="bot-h-status">متصل ومستعد لمساعدتك</p>
+      </div>
+    </div>
+    <button onclick="toggleAIChat()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">×</button>
+  </div>
+  <div class="ai-chat-messages" id="aiChatMessages">
+    <div class="msg-bubble bot" id="bot-welcome-msg">مرحباً بك! أنا مساعدك الذكي في منصة بدّل. كيف يمكنني مساعدتك في مقايضة أغراضك اليوم بدون مال؟ 🔄</div>
+  </div>
+  <div class="ai-chat-input-area">
+    <input type="text" id="aiChatInputField" class="ai-chat-input" placeholder="اسألني عن كيفية عمل التطبيق..." onkeypress="if(event.key === 'Enter') sendFloatingChatMessage()" />
+    <button class="btn-primary" onclick="sendFloatingChatMessage()" id="bot-send-btn" style="padding:.4rem 1rem; font-size:.8rem; border-radius:50px;">إرسال</button>
+  </div>
+</div>
 
-  <script>
-    // شاشات جرب التطبيق 
-    let currentStep = 0;
+<footer>
+  <p id="footer-text">جميع الحقوق محفوظة © منصة بدّل 2026</p>
+</footer>
 
-    // المصفوفة الكاملة المنظمة للشاشات الثلاث بالتفصيل والألوان الصحيحة
-    const stepsData = [
-      {
-        title: "مقايضة بدون نقود",
-        desc: "بادِل أغراضك مع الآخرين بسهولة تامة بدون الحاجة لدفع أي مبلغ مالي.",
-        icon: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>`,
-        bgColor: "#eaf6ed", // شاشة المقايضة
-        isSvg: true
-      },
-      {
-        title: "تواصل ذكي",
-        desc: "تواصل مع مستخدمين آخرين وابدأ صفقات مقايضة ذكية ومريحة للجميع.",
-        icon: "🤝",
-        bgColor: "#fdf5eb", // شاشة التواصل
-        isSvg: false
-      },
-      {
-        title: "ذكاء اصطناعي يساعدك",
-        desc: "دع الذكاء الاصطناعي يساعدك في إيجاد أفضل صفقة مقايضة ممكنة لأغراضك.",
-        icon: "🤖",
-        bgColor: "#f0f0f5", // شاشة الذكاء الاصطناعي
-        isSvg: false
-      }
-    ];
+<script>
+  let itemsData = [
+    { title: "دراجة هوائية ممتازة", swapFor: "تابلت أو شاشة ذكية", location: "نابلس", icon: "🚲", category: "رياضة" },
+    { title: "كاميرا احترافية غيار عدسة", swapFor: "بلايستيشن 4 أو لابتوب", location: "رام الله", icon: "📷", category: "إلكترونيات" }
+  ];
 
-    // فتح الـ Onboarding وإخفاء صفحة الهبوط
-    function openOnboarding() {
-      document.getElementById('main-landing-content').classList.add('hidden');
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      currentStep = 0;
-      updateUI();
-    }
+  let currentLang = 'ar';
+  
 
-    // دالة الانتقال للخطوة التالية وحل مشكلة جملة "جاري تشغيل المنصة..."
-    function nextStep(e) {
-      if (e) e.preventDefault(); 
-      
-      // إذا وصلنا للخطوة الثالثة وضغط "ابدأ الآن" -> ننتقل فوراً لصفحة الدخول الخضراء
-      if (currentStep >= stepsData.length - 1) {
-        showToast("🎉 جاري فتح منصة بدّل... أهلاً بك!");
-        setTimeout(openLogin, 1000); 
-        return;
-      }
-      
-      currentStep++;
-      updateUI();
-    }
+  function renderItems() {
+    const container = document.getElementById('webItemsContainer');
+    if (!container) return; // حماية في حال عدم تحميل العنصر بعد
+    container.innerHTML = '';
+    
+    itemsData.forEach(item => {
+      // ترجمة التصنيف والطلب ديناميكياً داخل الكارد حسب اللغة الحالية للموقع
+      let displayCategory = item.category;
+      let displaySwapLabel = currentLang === 'ar' ? 'طلب التبديل:' : 'Wanted Swap:';
+      let displayActionBtn = currentLang === 'ar' ? 'تقديم عرض' : 'Make Offer';
+      let loc = item.location;
 
-    // تحديث تفاصيل الواجهة ديناميكياً
-    function updateUI() {
-      const data = stepsData[currentStep];
-      
-      document.getElementById('step-title').innerText = data.title;
-      document.getElementById('step-desc').innerText = data.desc;
-      document.getElementById('icon-bg').style.backgroundColor = data.bgColor;
-      
-      const iconBox = document.getElementById('step-icon');
-      if(data.isSvg) {
-        iconBox.innerHTML = data.icon;
-        iconBox.style.fontSize = "initial";
+      if (currentLang === 'en') {
+        if(item.category === 'رياضة' || item.category === 'Sports') displayCategory = 'Sports';
+        if(item.category === 'إلكترونيات' || item.category === 'Electronics') displayCategory = 'Electronics';
+        if(item.location === 'نابلس') loc = 'Nablus';
+        if(item.location === 'رام الله') loc = 'Ramallah';
+        if(item.location === 'الخليل') loc = 'Hebron';
+        if(item.location === 'جنين') loc = 'Jenin';
       } else {
-        iconBox.innerHTML = data.icon;
-        iconBox.style.fontSize = "3.8rem"; // حجم مثالي للإيموجي والروبوت
+        if(item.category === 'Sports') displayCategory = 'رياضة';
+        if(item.category === 'Electronics') displayCategory = 'إلكترونيات';
       }
 
-      // تحديث نص زر التحكم (يصبح "ابدأ الآن" في الشاشة الأخيرة)
-      document.getElementById('btn-text').innerText = (currentStep === stepsData.length - 1) ? "ابدأ الآن" : "التالي";
-
-      // تحديث حالة النقاط الثلاث العلوية بنشاط
-      const dots = document.querySelectorAll('.progress-dots .dot');
-      dots.forEach((dot, i) => {
-        if (i === currentStep) {
-          dot.classList.add('active');
-        } else {
-          dot.classList.remove('active');
-        }
-      });
-    }
-
-    // فتح واجهة تسجيل الدخول
-    function openLogin() {
-      document.getElementById('app-screen').classList.add('hidden');
-      document.getElementById('main-landing-content').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // إغلاق الواجهات الفرعية والعودة لصفحة الهبوط الكاملة للأعلى
-    function closeApp() {
-      document.getElementById('app-screen').classList.add('hidden');
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('main-landing-content').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // إظهار التنبيهات
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg; t.style.bottom = "30px";
-      setTimeout(() => t.style.bottom = "-100px", 2500);
-    }
-    ///////////////////////////////////////////////////////
-    // فتح شاشة التطبيق وإخفاء الأقسام الأخرى
-    function openAppScreen() {
-      document.getElementById('main-landing-content').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // إغلاق شاشة التطبيق والرجوع للموقع
-    function closeAppScreen() {
-      document.getElementById('app-screen').classList.add('hidden');
-      document.getElementById('main-landing-content').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // إظهار رسائل الـ Toast البوب اب الجانبية
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.innerText = message;
-      toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
-    }
-
-    // تبديل القائمة الجانبية للموبايل
-    function toggleMenu() {
-      const menu = document.getElementById('mobileMenu');
-      menu.classList.toggle('open');
-    }
-
-    // معالجة نموذج التسجيل (Form Submit)
-    function handleFormSubmit(event) {
-      event.preventDefault();
-      const status = document.getElementById('form-status');
-      status.innerText = "جاري تسجيل بياناتك الحصرية...";
-      status.className = "success";
-      
-      setTimeout(() => {
-        status.innerText = "تم تسجيلك بنجاح في قائمة الانتظار! سنتواصل معك قريباً 🎉";
-        document.getElementById('contactForm').reset();
-      }, 1500);
-    }
-
-    // ربط مستمعي الأحداث فور تحميل المستند لضمان الاستقرار
-    document.addEventListener("DOMContentLoaded", () => {
-      const navTryBtn = document.getElementById('nav-try-btn');
-      const heroTryBtn = document.getElementById('hero-try-btn');
-
-      if (navTryBtn) navTryBtn.addEventListener('click', openAppScreen);
-      if (heroTryBtn) heroTryBtn.addEventListener('click', openAppScreen);
+      container.innerHTML += `
+        <div class="web-card">
+          <div class="card-meta">
+            <span class="card-badge">${item.icon} ${displayCategory || 'Items'}</span>
+          </div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-swap">${displaySwapLabel} <strong>${item.swapFor}</strong></div>
+          <div class="card-footer">
+            <span class="card-location">📍 ${loc}</span>
+            <button class="btn-card-action" onclick="triggerTrade()">${displayActionBtn}</button>
+          </div>
+        </div>
+      `;
     });
-  </script>
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.panel-view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.panel-tab-btn').forEach(b => b.classList.remove('active'));
+    
+    if(viewName === 'explore') {
+      document.getElementById('view-explore').classList.add('active');
+      document.getElementById('tab-explore').classList.add('active');
+    } else {
+      document.getElementById('view-add').classList.add('active');
+      document.getElementById('tab-add').classList.add('active');
+    }
+  }
+
+  function simulateAISearch() {
+    const query = document.getElementById('webSearchInput').value;
+    const aiBlock = document.getElementById('aiBlock');
+    const aiText = document.getElementById('aiText');
+    
+    if(query.trim().length > 2) {
+      aiBlock.style.display = 'block';
+      if (currentLang === 'ar') {
+        aiText.textContent = `جاري مطابقة طلبك ("${query}") مع قاعدة البيانات دلالياً لتوفير صفقات تبادل عادلة بفلسطين...`;
+      } else {
+        aiText.textContent = `Matching your request ("${query}") semantically with our database to provide fair barter deals in Palestine...`;
+      }
+    } else {
+      aiBlock.style.display = 'none';
+    }
+  }
+// 🌟 تعريف رابط الباك إند الخاص بكِ على Codespaces (بناءً على رابط بورت 3000 المفتوح لديكِ)
+const BACKEND_URL = "https://fuzzy-space-barnacle-r4wr5j75rx9hxqqg-5000.app.github.dev";
+
+function handleWebSubmit(e) {
+  e.preventDefault();
+  const iconSelect = document.getElementById('formIcon');
+  const selectedText = iconSelect.options[iconSelect.selectedIndex].text;
+  
+  // 1. تجميع البيانات الأصلية من الـ Form
+  const newItem = {
+    title: document.getElementById('formTitle').value,
+    swapFor: document.getElementById('formSwap').value,
+    location: document.getElementById('formLocation').value,
+    icon: iconSelect.value,
+    category: currentLang === 'ar' ? selectedText.split(' ')[1] : selectedText.split(' ')[0],
+    desc: "خالية من الخدوش واستخدام خفيف جداً ونظيف", // حقل افتراضي ليتناسب مع الداتابيس
+    user: "مستخدم مبادر"
+  };
+
+  // 2. إرسال البيانات فوراً للباك إند ليتم تخزينها في MongoDB Atlas
+  fetch(`${BACKEND_URL}/api/items`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(newItem)
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("فشل في الاتصال بالسيرفر وحفظ الغرض");
+    }
+    return response.json();
+  })
+  .then(savedItem => {
+    // 3. عند نجاح الحفظ في الداتابيس، نقوم بتحديث الـ Array محلياً وعرضه
+    // نستخدم الكائن العائد من السيرفر 'savedItem' لأنه يحتوي على الـ _id الحقيقي من المونجو
+    itemsData.unshift(savedItem); 
+    renderItems();
+    
+    // إشعار النجاح حسب اللغة المحددة
+    if (currentLang === 'ar') {
+      showToast("📢 رائع! تم حفظ ونشر عرضك في قاعدة البيانات بنجاح، وسيظهر للمستخدمين دلالياً!");
+    } else {
+      showToast("📢 Awesome! Your offer has been saved to the database successfully and will match semantically!");
+    }
+
+    // 4. تفريغ الحقول والعودة لصفحة الاستكشاف
+    document.getElementById('formTitle').value = '';
+    document.getElementById('formSwap').value = '';
+    switchView('explore');
+  })
+  .catch(error => {
+    console.error("Error creating item:", error);
+    showToast(currentLang === 'ar' ? "❌ فشل نشر العرض، تأكدي من تشغيل السيرفر!" : "❌ Failed to publish, check server connection!");
+  });
+}
+
+function triggerTrade(itemId, itemTitle, ownerName) {
+  // 1. تجميع بيانات عرض المقايضة الجديد
+  const tradeData = {
+    item_id: itemId || "64c5909d...", // معرّف السلعة الأصلية من الداتابيس
+    item_title: itemTitle || "شاشة كمبيوتر", 
+    owner_name: ownerName || "صاحب السلعة",
+    offerer_name: "مستخدم مبادر", // اسم الشخص الذي ضغط على الزر ليقدم عرضاً
+    offered_item: "عرض مقايضة مقترح" 
+  };
+
+  // 2. إرسال طلب لإنشاء عرض معلق (Pending Trade) في مجموعة الـ trades الجديدة
+  fetch(`${BACKEND_URL}/api/trades`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(tradeData)
+  })
+  .then(response => response.json())
+  .then(data => {
+    console.log("تم تسجيل طلب المقايضة بالباك إند:", data);
+    
+    // 3. إظهار رسالة التوجيه لغرف الدردشة
+    if (currentLang === 'ar') {
+      showToast("💬 تم إرسال طلبك! سيتم فتح غرف دردشة مباشرة وآمنة للاتفاق على المقايضة فوراً!");
+    } else {
+      showToast("💬 Offer sent! Secure live chatrooms will be opened instantly to finalize the swap!");
+    }
+  })
+  .catch(error => {
+    console.error("Error triggering trade:", error);
+  });
+}
+  // function handleWebSubmit(e) {
+  //   e.preventDefault();
+  //   const iconSelect = document.getElementById('formIcon');
+  //   const selectedText = iconSelect.options[iconSelect.selectedIndex].text;
+    
+  //   const newItem = {
+  //     title: document.getElementById('formTitle').value,
+  //     swapFor: document.getElementById('formSwap').value,
+  //     location: document.getElementById('formLocation').value,
+  //     icon: iconSelect.value,
+  //     category: currentLang === 'ar' ? selectedText.split(' ')[1] : selectedText.split(' ')[0]
+  //   };
+    
+  //   itemsData.unshift(newItem); 
+  //   renderItems();
+    
+  //   if (currentLang === 'ar') {
+  //     showToast("📢 رائع! تم نشر عرضك في لوحة التحكم بنجاح، وسيظهر للمستخدمين المهتمين دلالياً!");
+  //   } else {
+  //     showToast("📢 Awesome! Your offer has been published successfully and will match with interested users semantically!");
+  //   }
+    
+  //   document.getElementById('formTitle').value = '';
+  //   document.getElementById('formSwap').value = '';
+  //   switchView('explore');
+  // }
+
+  // function triggerTrade() {
+  //   if (currentLang === 'ar') {
+  //     showToast("💬 سيتم فتح غرف دردشة مباشرة وآمنة للاتفاق على المقايضة فوراً!");
+  //   } else {
+  //     showToast("💬 Secure live chatrooms will be opened instantly to finalize the swap!");
+  //   }
+  // }
+
+ 
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; 
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 4500);
+  }
+
+  window.onload = renderItems;
+  
+  const translations = {
+    ar: {
+      dir: "rtl", langBtn: "English", logo: "بدّل", navFeat: "المميزات", navHow: "كيف يعمل", navSearch: "البحث الذكي", navSim: "جرب التطبيق", navCta: "جرب التطبيق بالأسفل", heroBadge: "محرك مقايضة مدعوم بالذكاء الاصطناعي",
+      heroTitle: '<span class="accent">بدّل</span> أغراضك<br />بذكاء وبدون <span class="money">مال</span>',
+      heroDesc: "منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده في فلسطين. تصفح، أضف إعلانك، ودردش فوراً من الشاشة المجاورة كأنك داخل التطبيق تماماً!",
+      heroBtn: "جرب البحث الذكي بالذكاء الاصطناعي ↓",
+      
+      // نصوص الـ Web Interactive Panel الجديدة بالعربي
+      webTabExplore: "🔍 استكشاف السوق الحي",
+      webTabAdd: "➕ أضف غرضاً جديداً",
+      webSearchPh: "ابحث عن مقتنيات، مدن، أو اكتب طلبك بالعامية للـ AI...",
+      webAiHeader: "✨ تحليل جيميناي الدلالي فوري:",
+      webAiLoading: "جاري البحث ومطابقة الرغبات في نابلس ورام الله...",
+      webLabelHave: "الغرض المتوفر لديك",
+      webLabelWant: "الغرض المطلوب بديله",
+      webLabelCity: "المدينة المتواجد بها",
+      webLabelCat: "تصنيف الغرض (أيقونة تظهر بالسوق)",
+      webFormTitlePh: "مثال: كاميرا احترافية غيار عدسة",
+      webFormSwapPh: "مثال: بلايستيشن 4 أو لابتوب",
+      webBtnSubmit: "انشر العرض في السوق الحي فوراً 🚀",
+
+      simHomeT: "🔍 استكشف المقايضات", simSearchPh: "ابحث عن غرض، مدينة...", simItem1T: "دراجة هوائية ممتازة", simItem1R: "المطلوب: تابلت أو شاشة ذكية", simItem1L: "📍 نابلس", simItem2T: "كاميرا احترافية غيار عدسة", simItem2R: "المطلوب: بلايستيشن 4 أو لابتوب", simItem2L: "📍 رام الله", simOfferBtn: "تقديم عرض",
+      simAddT: "➕ أضف غرضاً جديداً", simAddL1: "ما هو الغرض الذي تملكه؟", simAddP1: "مثال: ساعة ذكية، لابتوب...", simAddL2: "ماذا تريد بدلاً منه للمقايضة？", simAddP2: "مثال: هاتف آيفون...", simAddL3: "المدينة", simAddBtn: "انشر غرضك الآن",
+      simMsgT: "💬 صندوق المحادثات", simAvChar: "أ", simChatN: "أحمد محمود", simChatM: "هل الدراجة الهوائية متوفرة؟", simChatTime: "٢ د", navItemHome: "الرئيسية", navItemAdd: "إضافة غرض", navItemMsg: "رسائلي",
+      stat1: "تقييم المنصة", stat2: "مقايضة ناجحة", stat3: "مستعمل نشط", stat4: "مجاني بالكامل",
+      aiTag: "مطابق الصفقات الآلي", aiTitle: "🤖 ميزة البحث الذكي بالـ AI", aiDesc: "اكتب جملة بسيطة تشرح فيها ما تملكه وما تبحث عنه، وسيقوم الذكاء الاصطناعي بربطك فوراً بأفضل المقايضات المتوفرة في المدن الفلسطينية.",
+      aiPh: "مثال: عندي بلايستيشن 4 وبدي أبدله بدراجة هوائية في نابلس...", aiBtn: "تحليل بالـ AI", aiResT: "✨ صفقات مقترحة لك فوراً:", aiResCardT: "دراجة هوائية جبلية (صاحب العرض: أحمد من نابلس)", aiResCardR: "المطلوب منه للمقايضة: بلايستيشن 4 أو شاشة ذكية", aiResCardM: "🎯 تطابق بنسبة 98%", aiResCardB: "ابدأ التبادل الآن",
+      featTag: "المميزات", featTitle: "لماذا تختار بدّل؟", featDesc: "منصة متكاملة تجمع بين المقايضة المباشرة والمجتمع المحلي لتجربة آمنة وسريعة بدون تكاليف مالية.",
+      featC1T: "مطابقة ذكية بالـ AI", featC1D: "نظام ذكاء اصطناعي يحلل طلبات المقايضة ويربط أصحاب المصالح تلقائياً وبأعلى دقة.", featC2T: "آمن وموثوق", featC2D: "نظام تقييمات واضح ومجتمع محلي لضمان تبادل آمن وناجح للأغراض.",
+      howTag: "كيف يعمل", howTitle: "ثلاث خطوات بسيطة للمقايضة", step1T: "أضف غرضك", step1D: "ارفع تفاصيل وحالة الغرض الذي تملكه وحدد ماذا تريد بدلاً منه.", step2T: "تصفح الصفقات", step2D: "اكتشف ما يعرضه الآخرون في مدينتك وتواصل مع صاحب العرض المتوافق.", step3T: "أتم المقايضة", step3D: "تواصل مباشرة عبر صندوق الرسائل الفوري لتحديد مكان اللقاء والتبادل.",
+      botTitle: "مساعد بدّل الذكي", botStatus: "متصل ومستعد لمساعدتك", botWelcome: "مرحباً بك! أنا مساعدك الذكي في منصة بدّل. كيف يمكنني مساعدتك في مقايضة أغراضك اليوم بدون مال؟ 🔄", botPh: "اسألني عن كيفية عمل التطبيق...", botSend: "إرسال", footer: "جميع الحقوق محفوظة © منصة بدّل 2026"
+    },
+    en: {
+      dir: "ltr", langBtn: "العربية", logo: "Baddel", navFeat: "Features", navHow: "How it Works", navSearch: "AI Search", navSim: "Try App", navCta: "Try App Below", heroBadge: "AI-Powered Barter Engine",
+      heroTitle: '<span class="accent">Swap</span> Your Items<br />Smartly with <span class="money">Zero Cash</span>',
+      heroDesc: "A smart platform that allows you to exchange what you don't need for what you want in Palestine. Browse, add listings, and chat directly from the interactive screen!",
+      heroBtn: "Try Smart AI Search ↓",
+      
+      // نصوص الـ Web Interactive Panel الجديدة بالإنجليزي
+      webTabExplore: "🔍 Explore Live Market",
+      webTabAdd: "➕ Add New Item",
+      webSearchPh: "Search items, cities, or type your request in slang for AI...",
+      webAiHeader: "✨ Instant Gemini Semantic Analysis:",
+      webAiLoading: "Searching and matching desires in Nablus and Ramallah...",
+      webLabelHave: "Item You Have",
+      webLabelWant: "Item You Want Instead",
+      webLabelCity: "Your Location (City)",
+      webLabelCat: "Item Category (Icon shown in market)",
+      webFormTitlePh: "e.g., Professional Camera with extra lens",
+      webFormSwapPh: "e.g., PlayStation 4 or Laptop",
+      webBtnSubmit: "Publish Offer to Live Market Instantly 🚀",
+
+      simHomeT: "🔍 Explore Swaps", simSearchPh: "Search for item, city...", simItem1T: "Excellent Bicycle", simItem1R: "Wanted: Tablet or Smart Screen", simItem1L: "📍 Nablus", simItem2T: "Professional DSLR Camera", simItem2R: "Wanted: Playstation 4 or Laptop", simItem2L: "📍 Ramallah", simOfferBtn: "Make Offer",
+      simAddT: "➕ Add New Item", simAddL1: "What item do you have?", simAddP1: "e.g., Smart Watch, Laptop...", simAddL2: "What do you want instead?", simAddP2: "e.g., iPhone...", simAddL3: "City", simAddBtn: "Publish Item Now",
+      simMsgT: "💬 Inbox Messages", simAvChar: "A", simChatN: "Ahmed Mahmoud", simChatM: "Is the bicycle still available?", simChatTime: "2m ago", navItemHome: "Home", navItemAdd: "Add Item", navItemMsg: "Chats",
+      stat1: "Platform Rating", stat2: "Successful Swaps", stat3: "Active Users", stat4: "100% Free",
+      aiTag: "Automated Matcher", aiTitle: "🤖 AI Smart Search Feature", aiDesc: "Describe what you have and what you want in a simple sentence. The AI will instantly match you with the best available deals across Palestinian cities.",
+      aiPh: "e.g., I have a PS4 and want to swap it for a bicycle in Nablus...", aiBtn: "Analyze with AI", aiResT: "✨ AI Instant Matches Recommended for You:", aiResCardT: "Mountain Bicycle (Owner: Ahmed from Nablus)", aiResCardR: "Wanted from his side: Playstation 4 or Smart TV", aiResCardM: "🎯 98% Match Score", aiResCardB: "Start Swap Now",
+      featTag: "Features", featTitle: "Why Choose Baddel?", featDesc: "An all-in-one platform combining direct modern bartering with local community trust for cash-free swaps.",
+      featC1T: "AI Smart Matching", featC1D: "Advanced AI models that parse barter offers and link double-coincidences of wants precisely.", featC2T: "Safe & Secure", featC2D: "Transparent user rating systems to guarantee seamless and trusted physical meetups.",
+      howTag: "How it Works", howTitle: "Three Simple Steps to Swap", step1T: "List Your Item", step1D: "Upload details of what you own and explicitly set what you are looking for.", step2T: "Discover Matches", step2D: "Explore what others offer in your city and target perfectly aligned listings.", step3T: "Complete the Deal", step3D: "Chat instantly to agree on a physical location and successfully swap.",
+      botTitle: "Baddel AI Assistant", botStatus: "Online & Ready", botWelcome: "Hello! I am your AI assistant. How can I help you barter your items today without any money? 🔄", botPh: "Ask me anything about bartering...", botSend: "Send", footer: "All Rights Reserved © Baddel Platform 2026"
+    }
+  };
+
+  function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌗';
+    showToastByLang(
+      isDark ? 'تم تفعيل الوضع الداكن 🌙' : 'تم تفعيل الوضع المضيء ☀️',
+      isDark ? 'Dark mode enabled 🌙' : 'Light mode enabled ☀️'
+    );
+  }
+
+  function toggleLanguage() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    const dict = translations[currentLang];
+
+    document.documentElement.lang = currentLang;
+    document.body.setAttribute('dir', dict.dir);
+    if(currentLang === 'en') {
+      document.body.classList.add('lang-en');
+    } else {
+      document.body.classList.remove('lang-en');
+    }
+
+    document.getElementById('langBtn').textContent = dict.langBtn;
+    document.getElementById('txt-logo').textContent = dict.logo;
+    document.getElementById('nav-feat').textContent = dict.navFeat;
+    document.getElementById('nav-how').textContent = dict.navHow;
+    document.getElementById('nav-search').textContent = dict.navSearch;
+    document.getElementById('nav-sim').textContent = dict.navSim;
+    document.getElementById('nav-cta-btn').textContent = dict.navCta;
+    
+    document.getElementById('mob-feat').textContent = dict.navFeat;
+    document.getElementById('mob-how').textContent = dict.navHow;
+    document.getElementById('mob-search').textContent = dict.navSearch;
+    document.getElementById('mob-sim').textContent = dict.navSim;
+
+    document.getElementById('hero-badge-txt').textContent = dict.heroBadge;
+    document.getElementById('hero-title-html').innerHTML = dict.heroTitle;
+    document.getElementById('hero-desc-txt').textContent = dict.heroDesc;
+    document.getElementById('hero-btn').textContent = dict.heroBtn;
+
+    // 💡 تحديث عناصر الـ Web Interactive Panel الجديدة هنا ديناميكياً
+    if(document.getElementById('tab-explore')) document.getElementById('tab-explore').textContent = dict.webTabExplore;
+    if(document.getElementById('tab-add')) document.getElementById('tab-add').textContent = dict.webTabAdd;
+    if(document.getElementById('webSearchInput')) document.getElementById('webSearchInput').placeholder = dict.webSearchPh;
+    if(document.getElementById('aiHeader')) document.getElementById('aiHeader').textContent = dict.webAiHeader;
+    if(document.getElementById('aiText')) document.getElementById('aiText').textContent = dict.webAiLoading;
+    
+    // تحديث تيجان ونصوص الفورم الجديد
+    const webForm = document.querySelector('.web-form');
+    if(webForm) {
+      const labels = webForm.querySelectorAll('.form-group label');
+      if(labels.length >= 4) {
+        labels[0].textContent = dict.webLabelHave;
+        labels[1].textContent = dict.webLabelWant;
+        labels[2].textContent = dict.webLabelCity;
+        labels[3].textContent = dict.webLabelCat;
+      }
+      if(document.getElementById('formTitle')) document.getElementById('formTitle').placeholder = dict.webFormTitlePh;
+      if(document.getElementById('formSwap')) document.getElementById('formSwap').placeholder = dict.webFormSwapPh;
+      if(document.querySelector('.btn-submit-web')) document.querySelector('.btn-submit-web').textContent = dict.webBtnSubmit;
+    }
+
+    // تحديث خيارات المدن والتصنيفات للفورم العريض للـ ويب
+    const webLocSelect = document.getElementById('formLocation');
+    if(webLocSelect && webLocSelect.options.length >= 4) {
+      if(currentLang === 'en') {
+        webLocSelect.options[0].text = "Nablus"; webLocSelect.options[1].text = "Ramallah"; webLocSelect.options[2].text = "Hebron"; webLocSelect.options[3].text = "Jenin";
+      } else {
+        webLocSelect.options[0].text = "نابلس"; webLocSelect.options[1].text = "رام الله"; webLocSelect.options[2].text = "الخليل"; webLocSelect.options[3].text = "جنين";
+      }
+    }
+
+    const webIconSelect = document.getElementById('formIcon');
+    if(webIconSelect && webIconSelect.options.length >= 4) {
+      if(currentLang === 'en') {
+        webIconSelect.options[0].text = "📷 Cameras & Electronics"; webIconSelect.options[1].text = "🚲 Sports & Bikes"; webIconSelect.options[2].text = "💻 Computers & Laptops"; webIconSelect.options[3].text = "📦 Others";
+      } else {
+        webIconSelect.options[0].text = "📷 كاميرات وإلكترونيات"; webIconSelect.options[1].text = "🚲 رياضة ودراجات"; webIconSelect.options[2].text = "💻 أجهزة حاسوب ولابتوب"; webIconSelect.options[3].text = "📦 أخرى";
+      }
+    }
+
+    // إعادة بناء الكروت لعرضها باللغة الصحيحة فوراً
+    renderItems();
+
+    // Simulator (القديم في حال وجوده)
+    if(document.getElementById('sim-home-title')) document.getElementById('sim-home-title').textContent = dict.simHomeT;
+    if(document.getElementById('sim-search-input')) document.getElementById('sim-search-input').placeholder = dict.simSearchPh;
+    if(document.getElementById('sim-item1-title')) document.getElementById('sim-item1-title').textContent = dict.simItem1T;
+    if(document.getElementById('sim-item1-req')) document.getElementById('sim-item1-req').textContent = dict.simItem1R;
+    if(document.getElementById('sim-item1-loc')) document.getElementById('sim-item1-loc').textContent = dict.simItem1L;
+    if(document.getElementById('sim-item2-title')) document.getElementById('sim-item2-title').textContent = dict.simItem2T;
+    if(document.getElementById('sim-item2-req')) document.getElementById('sim-item2-req').textContent = dict.simItem2R;
+    if(document.getElementById('sim-item2-loc')) document.getElementById('sim-item2-loc').textContent = dict.simItem2L;
+    
+    document.querySelectorAll('.sim-offer-btn').forEach(btn => btn.textContent = dict.simOfferBtn);
+
+    if(document.getElementById('sim-add-title')) document.getElementById('sim-add-title').textContent = dict.simAddT;
+    if(document.getElementById('sim-add-lbl1')) document.getElementById('sim-add-lbl1').textContent = dict.simAddL1;
+    if(document.getElementById('sim-add-ph1')) document.getElementById('sim-add-ph1').placeholder = dict.simAddP1;
+    if(document.getElementById('sim-add-lbl2')) document.getElementById('sim-add-lbl2').textContent = dict.simAddL2;
+    if(document.getElementById('sim-add-ph2')) document.getElementById('sim-add-ph2').placeholder = dict.simAddP2;
+    if(document.getElementById('sim-add-lbl3')) document.getElementById('sim-add-lbl3').textContent = dict.simAddL3;
+    if(document.getElementById('sim-add-btn')) document.getElementById('sim-add-btn').textContent = dict.simAddBtn;
+
+    const select = document.getElementById('sim-add-select');
+    if(select && select.options.length >= 3) {
+      if(currentLang === 'en') {
+        select.options[0].text = "Nablus"; select.options[1].text = "Ramallah"; select.options[2].text = "Hebron";
+      } else {
+        select.options[0].text = "نابلس"; select.options[1].text = "رام الله"; select.options[2].text = "الخليل";
+      }
+    }
+
+    if(document.getElementById('sim-msg-title')) document.getElementById('sim-msg-title').textContent = dict.simMsgT;
+    if(document.getElementById('sim-avatar-char')) document.getElementById('sim-avatar-char').textContent = dict.simAvChar;
+    if(document.getElementById('sim-chat-name')) document.getElementById('sim-chat-name').textContent = dict.simChatN;
+    if(document.getElementById('sim-chat-msg')) document.getElementById('sim-chat-msg').textContent = dict.simChatM;
+    if(document.getElementById('sim-chat-time')) document.getElementById('sim-chat-time').textContent = dict.simChatTime;
+
+    const navHome = document.querySelector('.nav-item-home');
+    const navAdd = document.querySelector('.nav-item-add');
+    const navMsg = document.querySelector('.nav-item-msg');
+    if(navHome) navHome.textContent = dict.navItemHome;
+    if(navAdd) navAdd.textContent = dict.navItemAdd;
+    if(navMsg) navMsg.textContent = dict.navItemMsg;
+
+    // Stats
+    document.getElementById('stat-lbl1').textContent = dict.stat1;
+    document.getElementById('stat-lbl2').textContent = dict.stat2;
+    document.getElementById('stat-lbl3').textContent = dict.stat3;
+    document.getElementById('stat-lbl4').textContent = dict.stat4;
+
+    // AI Search
+    document.getElementById('ai-search-tag').textContent = dict.aiTag;
+    document.getElementById('ai-search-title').textContent = dict.aiTitle;
+    document.getElementById('ai-search-desc').textContent = dict.aiDesc;
+    document.getElementById('aiSearchInput').placeholder = dict.aiPh;
+    document.getElementById('ai-search-btn').textContent = dict.aiBtn;
+    document.getElementById('ai-res-title').textContent = dict.aiResT;
+    document.getElementById('ai-res-card-t').textContent = dict.aiResCardT;
+    document.getElementById('ai-res-card-r').textContent = dict.aiResCardR;
+    document.getElementById('ai-res-card-m').textContent = dict.aiResCardM;
+    document.getElementById('ai-res-card-b').textContent = dict.aiResCardB;
+
+    // Features
+    document.getElementById('feat-tag').textContent = dict.featTag;
+    document.getElementById('feat-title').textContent = dict.featTitle;
+    document.getElementById('feat-desc').textContent = dict.featDesc;
+    document.getElementById('feat-c1-t').textContent = dict.featC1T;
+    document.getElementById('feat-c1-d').textContent = dict.featC1D;
+    document.getElementById('feat-c2-t').textContent = dict.featC2T;
+    document.getElementById('feat-c2-d').textContent = dict.featC2D;
+
+    // How
+    document.getElementById('how-tag').textContent = dict.howTag;
+    document.getElementById('how-title').textContent = dict.howTitle;
+    document.getElementById('step1-t').textContent = dict.step1T;
+    document.getElementById('step1-d').textContent = dict.step1D;
+    document.getElementById('step2-t').textContent = dict.step2T;
+    document.getElementById('step2-d').textContent = dict.step2D;
+    document.getElementById('step3-t').textContent = dict.step3T;
+    document.getElementById('step3-d').textContent = dict.step3D;
+
+    // Bot
+    document.getElementById('bot-h-title').textContent = dict.botTitle;
+    document.getElementById('bot-h-status').textContent = dict.botStatus;
+    document.getElementById('bot-welcome-msg').textContent = dict.botWelcome;
+    document.getElementById('aiChatInputField').placeholder = dict.botPh;
+    document.getElementById('bot-send-btn').textContent = dict.botSend;
+    document.getElementById('footer-text').textContent = dict.footer;
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  function showToastByLang(msgAr, msgEn) {
+    const toast = document.getElementById('toast');
+    toast.textContent = currentLang === 'ar' ? msgAr : msgEn;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function switchSimView(viewId) {
+    const views = document.querySelectorAll('.app-view');
+    views.forEach(view => view.classList.remove('active'));
+
+    const targetView = document.getElementById(viewId);
+    if(targetView) targetView.classList.add('active');
+
+    document.querySelectorAll('.phone-nav-item').forEach(btn => btn.classList.remove('active'));
+    if (viewId === 'sim-home') document.getElementById('sim-nav-home').classList.add('active');
+    if (viewId === 'sim-add') document.getElementById('sim-nav-add').classList.add('active');
+    if (viewId === 'sim-messages') document.getElementById('sim-nav-messages').classList.add('active');
+  }
+
+  function triggerAISearch() {
+    const query = document.getElementById('aiSearchInput').value.trim();
+    if(!query) {
+      showToastByLang('من فضلك اكتب ما تبحث عنه أولاً！', 'Please write what you are looking for first!');
+      return;
+    }
+    showToastByLang('جاري تحليل نص المقايضة ومطابقته بالـ AI...', 'Analyzing barter request with AI...');
+    setTimeout(() => {
+      document.getElementById('aiResults').style.display = 'block';
+    }, 1200);
+  }
+
+  function toggleAIChat() {
+    const win = document.getElementById('aiChatWindow');
+    win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+  }
+
+ async function sendFloatingChatMessage() {
+  const input = document.getElementById('aiChatInputField');
+  const txt = input.value.trim();
+  if (!txt) return;
+
+  const container = document.getElementById('aiChatMessages');
+  
+  // 1. عرض رسالة المستخدم فوراً
+  container.innerHTML += `<div class="msg-bubble user">${txt}</div>`;
+  input.value = '';
+  
+  // 2. إضافة مؤشر "جاري التفكير..."
+  container.innerHTML += `<div class="msg-bubble bot" id="loading">Thinking ... 🧠</div>`;
+  container.scrollTop = container.scrollHeight;
+
+  try {
+    // 3. استخدام دالتكِ للاتصال بالسيرفر
+    const res = await fetch("https://fuzzy-space-barnacle-r4wr5j75rx9hxqqg-5000.app.github.dev/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: txt })
+    });
+    
+    const data = await res.json();
+    
+    // 4. إزالة مؤشر التفكير وإضافة رد البوت
+    document.getElementById('loading').remove();
+    container.innerHTML += `<div class="msg-bubble bot">${data.reply}</div>`;
+    container.scrollTop = container.scrollHeight;
+    
+  } catch (error) {
+    document.getElementById('loading').remove();
+    container.innerHTML += `<div class="msg-bubble bot">عذراً، حدث خطأ في الاتصال بالسيرفر.</div>`;
+  }
+
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.1 };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  });
+</script>
+
 </body>
 </html>

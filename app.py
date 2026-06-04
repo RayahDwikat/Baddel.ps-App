@@ -1,511 +1,291 @@
-
-
 import os
-from datetime import datetime, timezone
-from bson import ObjectId
-from bson.errors import InvalidId
+import base64
+import re  # 🌟 أضفنا الـ Regex لتنظيف مخرجات الـ AI
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from pymongo import MongoClient, DESCENDING
-from pymongo.errors import ConnectionFailure, OperationFailure
+import requests
+from pymongo import MongoClient
+from bson import ObjectId
+from bson.errors import InvalidId  # 🌟 لمنع الانهيارات عند معالجة الـ IDs
+from datetime import datetime
 from dotenv import load_dotenv
 
 load_dotenv()
 
-# ── App Setup ──────────────────────────────────────────────────────────────
+API_KEY = os.getenv("OPENROUTER_API_KEY")
+API_URL = "https://openrouter.ai/api/v1/chat/completions"
+MODEL = "google/gemini-2.5-flash-lite"
+
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+CORS(app)
 
-# ── MongoDB Connection ─────────────────────────────────────────────────────
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
-DB_NAME   = os.getenv("DB_NAME", "baddel_db")
+MONGO_URI = os.getenv("MONGO_URI")
+client = MongoClient(MONGO_URI)
+db = client["baddel_db"]
 
-try:
-    client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
-    client.admin.command("ping")
-    db = client[DB_NAME]
-    print(f"✅  Connected to MongoDB → {DB_NAME}")
-except ConnectionFailure as e:
-    print(f"❌  MongoDB connection failed: {e}")
-    db = None
+items_collection = db["items"]
+trades_collection = db["trades"]
+messages_collection = db["messages"]  # 🌟 مجموعة جديدة لتخزين رسائل الشات بين المستخدمين
 
-# ── Collections ────────────────────────────────────────────────────────────
-def col(name):
-    """Return a collection or raise a clear error if DB is unavailable."""
-    if db is None:
-        raise RuntimeError("Database not connected")
-    return db[name]
+def serialize_item(item):
+    if item is None: return None
+    item["_id"] = str(item["_id"])
+    if "createdAt" in item and isinstance(item["createdAt"], datetime):
+        item["createdAt"] = item["createdAt"].isoformat()
+    return item
 
-# ── Helpers ────────────────────────────────────────────────────────────────
-def serialize(doc):
-    """Convert MongoDB document to JSON-serialisable dict."""
-    if doc is None:
-        return None
-    doc = dict(doc)
-    doc["id"] = str(doc.pop("_id"))
-    # Convert any nested datetime to ISO string
-    for key, val in doc.items():
-        if isinstance(val, datetime):
-            doc[key] = val.isoformat()
-    return doc
+def serialize_trade(trade):
+    if trade is None: return None
+    trade["_id"] = str(trade["_id"])
+    if "createdAt" in trade and isinstance(trade["createdAt"], datetime):
+        trade["createdAt"] = trade["createdAt"].isoformat()
+    return trade
 
-def now_utc():
-    return datetime.now(timezone.utc)
+def serialize_message(msg):
+    if msg is None: return None
+    msg["_id"] = str(msg["_id"])
+    if "timestamp" in msg and isinstance(msg["timestamp"], datetime):
+        msg["timestamp"] = msg["timestamp"].isoformat()
+    return msg
 
-def bad_request(msg, code=400):
-    return jsonify({"error": msg}), code
+SYSTEM_PROMPT = """
+You are a helpful assistant for the 'Baddel' bartering platform. 
+You MUST respond in the same language the user uses to communicate with you. 
+If the user speaks English, respond in English. If they speak Arabic, respond in Arabic.
+"""
 
-def not_found(msg="Not found"):
-    return jsonify({"error": msg}), 404
+@app.route("/")
+def home():
+    return jsonify({"status": "backend is alive"})
 
-# ── Health ─────────────────────────────────────────────────────────────────
-@app.route("/api/health")
-def health():
-    status = "ok" if db is not None else "no_db"
-    return jsonify({"status": status, "app": "بدّل", "version": "1.0.0"})
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# USERS
-# ═══════════════════════════════════════════════════════════════════════════
-
-@app.route("/api/users", methods=["GET"])
-def get_users():
-    """List all users (admin use)."""
-    users = [serialize(u) for u in col("users").find().sort("created_at", DESCENDING)]
-    return jsonify(users)
-
-
-@app.route("/api/users/<user_id>", methods=["GET"])
-def get_user(user_id):
-    """Get a single user by ID."""
+# ── Items API ──
+@app.route('/api/items', methods=['GET'])
+def get_items():
     try:
-        user = col("users").find_one({"_id": ObjectId(user_id)})
-    except InvalidId:
-        return bad_request("Invalid user ID")
-    if not user:
-        return not_found("User not found")
-    return jsonify(serialize(user))
+        cursor = items_collection.find().sort("createdAt", -1).limit(100) # 🌟 تحديد سقف حماية للميموري
+        items = [serialize_item(item) for item in cursor]
+        return jsonify(items), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
-
-@app.route("/api/users", methods=["POST"])
-def create_user():
-    """Register a new user."""
-    data = request.get_json(silent=True) or {}
-    name  = (data.get("name") or "").strip()
-    email = (data.get("email") or "").strip().lower()
-    phone = (data.get("phone") or "").strip()
-    city  = (data.get("city") or "").strip()
-
-    if not name:
-        return bad_request("Name is required")
-    if not email:
-        return bad_request("Email is required")
-
-    if col("users").find_one({"email": email}):
-        return bad_request("Email already registered", 409)
-
-    user = {
-        "name":        name,
-        "email":       email,
-        "phone":       phone,
-        "city":        city,
-        "rating":      5.0,
-        "swaps_count": 0,
-        "created_at":  now_utc(),
-    }
-    result = col("users").insert_one(user)
-    user["_id"] = result.inserted_id
-    return jsonify(serialize(user)), 201
-
-
-@app.route("/api/users/<user_id>", methods=["PUT"])
-def update_user(user_id):
-    """Update user profile."""
+@app.route('/api/items', methods=['POST'])
+def add_item():
     try:
-        oid = ObjectId(user_id)
-    except InvalidId:
-        return bad_request("Invalid user ID")
+        data = request.get_json()
+        category = data.get("category", "أغراض")
+        icon = data.get("icon")
+        
+        if not icon:
+            if "إلكترونيات" in category or "Electronics" in category:
+                icon = "💻"
+            elif "رياضة" in category or "Sports" in category:
+                icon = "🚲"
+            else:
+                icon = "📦"
 
-    data    = request.get_json(silent=True) or {}
-    allowed = {"name", "phone", "city"}
-    updates = {k: v for k, v in data.items() if k in allowed and v}
-    if not updates:
-        return bad_request("No valid fields to update")
+        new_item = {
+            "title": data.get("title"),
+            "category": category,
+            "icon": icon,
+            "swapFor": data.get("swapFor"),
+            "location": data.get("location", "نابلس"),
+            "user": data.get("user") or data.get("owner_name") or "أحمد m.",
+            "desc": data.get("desc", "خالية من الخدوش واستخدام خفيف جداً"),
+            "image": data.get("image", "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500"),
+            "createdAt": datetime.utcnow()
+        }
+        
+        result = items_collection.insert_one(new_item)
+        new_item["_id"] = str(result.inserted_id)
+        new_item["createdAt"] = new_item["createdAt"].isoformat()
+        return jsonify(new_item), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
 
-    updates["updated_at"] = now_utc()
-    result = col("users").update_one({"_id": oid}, {"$set": updates})
-    if result.matched_count == 0:
-        return not_found("User not found")
-
-    user = col("users").find_one({"_id": oid})
-    return jsonify(serialize(user))
-
-
-@app.route("/api/users/<user_id>", methods=["DELETE"])
-def delete_user(user_id):
-    """Delete a user."""
+# ── Trades API ──
+@app.route('/api/trades', methods=['POST'])
+def create_trade():
     try:
-        oid = ObjectId(user_id)
-    except InvalidId:
-        return bad_request("Invalid user ID")
+        data = request.get_json()
+        new_trade = {
+            "item_id": data.get("item_id"),
+            "item_title": data.get("item_title"),
+            "owner_name": data.get("owner_name", "صاحب السلعة"),
+            "offerer_name": data.get("offerer_name", "مستخدم مبادر"),
+            "offered_item": data.get("offered_item"),
+            "status": "pending",
+            "createdAt": datetime.utcnow()
+        }
+        result = trades_collection.insert_one(new_trade)
+        new_trade["_id"] = str(result.inserted_id)
+        new_trade["createdAt"] = new_trade["createdAt"].isoformat()
+        return jsonify(new_trade), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
 
-    result = col("users").delete_one({"_id": oid})
-    if result.deleted_count == 0:
-        return not_found("User not found")
-    return jsonify({"message": "User deleted"})
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# LISTINGS (swap offers)
-# ═══════════════════════════════════════════════════════════════════════════
-
-LISTING_CATEGORIES = [
-    "إلكترونيات", "ملابس", "كتب", "أثاث", "رياضة",
-    "مطبخ", "ألعاب", "موسيقى", "مركبات", "أخرى",
-]
-
-@app.route("/api/listings", methods=["GET"])
-def get_listings():
-    """
-    List listings with optional filters:
-      ?city=رام الله
-      ?category=إلكترونيات
-      ?q=كاميرا         (text search in title / description)
-      ?limit=20
-      ?skip=0
-    """
-    query = {}
-
-    city     = request.args.get("city", "").strip()
-    category = request.args.get("category", "").strip()
-    q        = request.args.get("q", "").strip()
-    limit    = min(int(request.args.get("limit", 20)), 100)
-    skip     = int(request.args.get("skip", 0))
-
-    if city:
-        query["city"] = city
-    if category:
-        query["category"] = category
-    if q:
-        query["$or"] = [
-            {"title":       {"$regex": q, "$options": "i"}},
-            {"description": {"$regex": q, "$options": "i"}},
-            {"want":        {"$regex": q, "$options": "i"}},
-        ]
-
-    query["status"] = {"$ne": "deleted"}
-
-    listings = [
-        serialize(l)
-        for l in col("listings")
-            .find(query)
-            .sort("created_at", DESCENDING)
-            .skip(skip)
-            .limit(limit)
-    ]
-    total = col("listings").count_documents(query)
-    return jsonify({"listings": listings, "total": total, "skip": skip, "limit": limit})
-
-
-@app.route("/api/listings/<listing_id>", methods=["GET"])
-def get_listing(listing_id):
-    """Get a single listing."""
+@app.route('/api/trades', methods=['GET'])
+def get_trades():
     try:
-        listing = col("listings").find_one({"_id": ObjectId(listing_id)})
-    except InvalidId:
-        return bad_request("Invalid listing ID")
-    if not listing:
-        return not_found("Listing not found")
-    return jsonify(serialize(listing))
+        cursor = trades_collection.find().sort("createdAt", -1)
+        trades = [serialize_trade(trade) for trade in cursor]
+        return jsonify(trades), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
-
-@app.route("/api/listings", methods=["POST"])
-def create_listing():
-    """Create a new swap listing."""
-    data = request.get_json(silent=True) or {}
-
-    title       = (data.get("title") or "").strip()
-    description = (data.get("description") or "").strip()
-    want        = (data.get("want") or "").strip()
-    city        = (data.get("city") or "").strip()
-    category    = (data.get("category") or "أخرى").strip()
-    user_id     = (data.get("user_id") or "").strip()
-    emoji       = (data.get("emoji") or "📦").strip()
-
-    if not title:
-        return bad_request("Title is required")
-    if not want:
-        return bad_request("'want' field (what you want in exchange) is required")
-    if not city:
-        return bad_request("City is required")
-    if category not in LISTING_CATEGORIES:
-        category = "أخرى"
-
-    listing = {
-        "title":       title,
-        "description": description,
-        "want":        want,
-        "city":        city,
-        "category":    category,
-        "emoji":       emoji,
-        "user_id":     user_id,
-        "status":      "active",
-        "views":       0,
-        "created_at":  now_utc(),
-    }
-    result = col("listings").insert_one(listing)
-    listing["_id"] = result.inserted_id
-    return jsonify(serialize(listing)), 201
-
-
-@app.route("/api/listings/<listing_id>", methods=["PUT"])
-def update_listing(listing_id):
-    """Update a listing."""
+@app.route('/api/trades/<trade_id>', methods=['PATCH'])
+def update_trade_status(trade_id):
     try:
-        oid = ObjectId(listing_id)
-    except InvalidId:
-        return bad_request("Invalid listing ID")
+        if not ObjectId.is_valid(trade_id):
+            return jsonify({"error": "معرّف العرض غير صالح الفتح أو التحديث"}), 400
+            
+        data = request.get_json()
+        new_status = data.get("status")
+        
+        result = trades_collection.update_one(
+            {"_id": ObjectId(trade_id)},
+            {"$set": {"status": new_status}}
+        )
+        if result.modified_count > 0:
+            return jsonify({"message": f"تم تحديث حالة العرض بنجاح إلى {new_status}"}), 200
+            return jsonify({"error": "لم يتم العثور على العرض المطلوب"}), 404
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
 
-    data    = request.get_json(silent=True) or {}
-    allowed = {"title", "description", "want", "city", "category", "emoji", "status"}
-    updates = {k: v for k, v in data.items() if k in allowed}
-    if not updates:
-        return bad_request("No valid fields to update")
-    updates["updated_at"] = now_utc()
+# ── 🌟 نظام شات المقايضة المباشر (Chat Room API) ──
 
-    result = col("listings").update_one({"_id": oid}, {"$set": updates})
-    if result.matched_count == 0:
-        return not_found("Listing not found")
-
-    listing = col("listings").find_one({"_id": oid})
-    return jsonify(serialize(listing))
-
-
-@app.route("/api/listings/<listing_id>", methods=["DELETE"])
-def delete_listing(listing_id):
-    """Soft-delete a listing."""
+@app.route('/api/chat/send', methods=['POST'])
+def send_chat_message():
+    """ إرسال رسالة جديدة داخل شات المقايضة المقبولة """
     try:
-        oid = ObjectId(listing_id)
-    except InvalidId:
-        return bad_request("Invalid listing ID")
+        data = request.get_json()
+        trade_id = data.get("trade_id")
+        sender = data.get("sender", "مستخدم")
+        text = data.get("text", "").strip()
 
-    result = col("listings").update_one(
-        {"_id": oid},
-        {"$set": {"status": "deleted", "deleted_at": now_utc()}}
-    )
-    if result.matched_count == 0:
-        return not_found("Listing not found")
-    return jsonify({"message": "Listing deleted"})
+        if not trade_id or not text:
+            return jsonify({"error": "بيانات الرسالة ناقصة"}), 400
 
+        new_msg = {
+            "trade_id": trade_id,
+            "sender": sender,
+            "text": text,
+            "timestamp": datetime.utcnow()
+        }
+        result = messages_collection.insert_one(new_msg)
+        return jsonify(serialize_message(new_msg)), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
-@app.route("/api/listings/<listing_id>/view", methods=["POST"])
-def increment_view(listing_id):
-    """Increment view counter for a listing."""
+@app.route('/api/chat/<trade_id>', methods=['GET'])
+def get_chat_messages(trade_id):
+    """ جلب تاريخ الرسائل الخاص بغرفة مقايضة معينة """
     try:
-        oid = ObjectId(listing_id)
-    except InvalidId:
-        return bad_request("Invalid listing ID")
-    col("listings").update_one({"_id": oid}, {"$inc": {"views": 1}})
-    return jsonify({"message": "View recorded"})
+        cursor = messages_collection.find({"trade_id": trade_id}).sort("timestamp", 1)
+        messages = [serialize_message(msg) for msg in cursor]
+        return jsonify(messages), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
-
-# ═══════════════════════════════════════════════════════════════════════════
-# SWAP REQUESTS
-# ═══════════════════════════════════════════════════════════════════════════
-
-@app.route("/api/swaps", methods=["GET"])
-def get_swaps():
-    """List swap requests. Filter by ?user_id= or ?listing_id="""
-    query  = {}
-    uid    = request.args.get("user_id", "").strip()
-    lid    = request.args.get("listing_id", "").strip()
-    if uid:
-        query["$or"] = [{"requester_id": uid}, {"owner_id": uid}]
-    if lid:
-        query["listing_id"] = lid
-
-    swaps = [serialize(s) for s in col("swaps").find(query).sort("created_at", DESCENDING)]
-    return jsonify(swaps)
-
-
-@app.route("/api/swaps", methods=["POST"])
-def create_swap():
-    """Propose a swap."""
-    data = request.get_json(silent=True) or {}
-
-    listing_id   = (data.get("listing_id") or "").strip()
-    requester_id = (data.get("requester_id") or "").strip()
-    offer_title  = (data.get("offer_title") or "").strip()
-    message      = (data.get("message") or "").strip()
-
-    if not listing_id or not offer_title:
-        return bad_request("listing_id and offer_title are required")
-
-    swap = {
-        "listing_id":   listing_id,
-        "requester_id": requester_id,
-        "offer_title":  offer_title,
-        "message":      message,
-        "status":       "pending",   # pending | accepted | rejected | completed
-        "created_at":   now_utc(),
-    }
-    result = col("swaps").insert_one(swap)
-    swap["_id"] = result.inserted_id
-    return jsonify(serialize(swap)), 201
-
-
-@app.route("/api/swaps/<swap_id>", methods=["PUT"])
-def update_swap(swap_id):
-    """Update swap status: accepted | rejected | completed"""
+# ── Chatbot API (الذكاء الاصطناعي العام) ──
+@app.route("/chat", methods=["POST"])
+def chat():
     try:
-        oid = ObjectId(swap_id)
-    except InvalidId:
-        return bad_request("Invalid swap ID")
+        user_msg = request.json["message"]
+        response = requests.post(
+            API_URL,
+            headers={"Authorization": f"Bearer {API_KEY}"},
+            json={
+                "model": MODEL,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": user_msg}
+                ]
+            }
+        )
+        reply = response.json()["choices"][0]["message"]["content"]
+        return jsonify({"reply": reply}), 200
+    except Exception as e:
+        return jsonify({"reply": "عذراً، واجهت مشكلة في الاتصال بجمناي عبر OpenRouter."}), 500
 
-    data   = request.get_json(silent=True) or {}
-    status = (data.get("status") or "").strip()
+# ── Vision API ──
+@app.route("/analyze", methods=["POST"])
+def analyze():
+    try:
+        if 'image' not in request.files:
+            return jsonify({"result": "الرجاء رفع صورة السلعة أولاً"}), 400
+            
+        image_file = request.files["image"]
+        custom_prompt = request.form.get("prompt", "حلل هذا الغرض المعروض للمقايضة واقترح قيمته أو أشياء يمكن مقايضتها به في فلسطين.")
+        
+        full_prompt = f"{SYSTEM_PROMPT}\nطلب المستخدم: {custom_prompt}"
 
-    if status not in ("pending", "accepted", "rejected", "completed"):
-        return bad_request("status must be pending | accepted | rejected | completed")
+        image_bytes = image_file.read()
+        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+        image_url = f"data:image/jpeg;base64,{image_b64}"
+        
+        response = requests.post(
+            API_URL,
+            headers={"Authorization": f"Bearer {API_KEY}"},
+            json={
+                "model": VISION_MODEL,
+                "messages": [{
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": full_prompt},
+                        {"type": "image_url", "image_url": {"url": image_url}}
+                    ]
+                }]
+            }
+        )
+        answer = response.json()["choices"][0]["message"]["content"]
+        return jsonify({"result": answer}), 200
+    except Exception as e:
+        return jsonify({"result": "فشل تحليل الصورة، تأكد من إعداد الـ API Key بشكل صحيح."}), 500
 
-    result = col("swaps").update_one(
-        {"_id": oid},
-        {"$set": {"status": status, "updated_at": now_utc()}}
-    )
-    if result.matched_count == 0:
-        return not_found("Swap not found")
-
-    swap = col("swaps").find_one({"_id": oid})
-    return jsonify(serialize(swap))
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# CONTACT / INTEREST FORM  (from the landing page)
-# ═══════════════════════════════════════════════════════════════════════════
-
-@app.route("/api/contact", methods=["POST"])
-def contact():
-    """Save a contact / early-access form submission."""
-    data = request.get_json(silent=True) or {}
-
-    name    = (data.get("name") or "").strip()
-    email   = (data.get("email") or "").strip().lower()
-    phone   = (data.get("phone") or "").strip()
-    city    = (data.get("city") or "").strip()
-    message = (data.get("message") or "").strip()
-
-    if not name:
-        return bad_request("الاسم مطلوب")
-    if not email:
-        return bad_request("البريد الإلكتروني مطلوب")
-    if not phone:
-        return bad_request("رقم الهاتف مطلوب")
-
-    submission = {
-        "name":       name,
-        "email":      email,
-        "phone":      phone,
-        "city":       city,
-        "message":    message,
-        "created_at": now_utc(),
-    }
-    col("contacts").insert_one(submission)
-    return jsonify({"message": "شكراً! تم تسجيل طلبك بنجاح وسنتواصل معك قريباً."}), 201
-
-
-@app.route("/api/contacts", methods=["GET"])
-def get_contacts():
-    """List all contact submissions (admin)."""
-    contacts = [
-        serialize(c)
-        for c in col("contacts").find().sort("created_at", DESCENDING)
-    ]
-    return jsonify(contacts)
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# STATS  (for the landing page counters)
-# ═══════════════════════════════════════════════════════════════════════════
-
-@app.route("/api/stats", methods=["GET"])
-def stats():
-    """Aggregate platform statistics."""
-    if db is None:
-        return jsonify({"users": 0, "listings": 0, "swaps": 0, "cities": 0})
-
-    users_count    = col("users").count_documents({})
-    listings_count = col("listings").count_documents({"status": "active"})
-    swaps_count    = col("swaps").count_documents({"status": "completed"})
-    cities_count   = len(col("listings").distinct("city"))
-
-    return jsonify({
-        "users":    users_count,
-        "listings": listings_count,
-        "swaps":    swaps_count,
-        "cities":   cities_count,
-    })
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# SEED DATA  (development only)
-# ═══════════════════════════════════════════════════════════════════════════
-
-@app.route("/api/seed", methods=["POST"])
-def seed():
-    """Seed the database with sample listings (dev helper)."""
-    if os.getenv("FLASK_ENV") == "production":
-        return bad_request("Seed is disabled in production", 403)
-
-    sample = [
-        {"title":"دراجة هوائية",   "emoji":"🚲", "want":"كاميرا",          "city":"رام الله", "category":"رياضة",     "description":"دراجة بحالة ممتازة، استُخدمت قليلاً"},
-        {"title":"كاميرا كانون",   "emoji":"📷", "want":"حاسوب محمول",     "city":"نابلس",    "category":"إلكترونيات","description":"كاميرا DSLR مع عدسة 18-55"},
-        {"title":"كتب جامعية",     "emoji":"📚", "want":"ألعاب أطفال",     "city":"الخليل",   "category":"كتب",       "description":"مجموعة كتب هندسة وعلوم حاسوب"},
-        {"title":"ساعة ذكية",      "emoji":"⌚", "want":"هاتف",            "city":"بيت لحم",  "category":"إلكترونيات","description":"Apple Watch Series 6"},
-        {"title":"بلايستيشن 4",   "emoji":"🎮", "want":"لابتوب",          "city":"جنين",     "category":"إلكترونيات","description":"PS4 مع دراعيْن وألعاب"},
-        {"title":"طاولة مكتب",    "emoji":"🪑", "want":"دراجة",           "city":"طولكرم",   "category":"أثاث",      "description":"طاولة خشبية بحالة جيدة"},
-        {"title":"ملابس شتوية",   "emoji":"👗", "want":"كتب",             "city":"قلقيلية",  "category":"ملابس",     "description":"مجموعة ملابس شتاء لم تُلبس كثيراً"},
-        {"title":"جيتار كلاسيكي", "emoji":"🎸", "want":"كيبورد موسيقي",  "city":"أريحا",    "category":"موسيقى",    "description":"جيتار مبتدئين بحالة ممتازة"},
-    ]
-
-    col("listings").delete_many({})
-    for item in sample:
-        item["status"]     = "active"
-        item["views"]      = 0
-        item["user_id"]    = ""
-        item["created_at"] = now_utc()
-        col("listings").insert_one(item)
-
-    return jsonify({"message": f"Seeded {len(sample)} listings"}), 201
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Error Handlers
-# ═══════════════════════════════════════════════════════════════════════════
-
-@app.errorhandler(404)
-def e404(e):
-    return jsonify({"error": "Route not found"}), 404
-
-@app.errorhandler(405)
-def e405(e):
-    return jsonify({"error": "Method not allowed"}), 405
-
-@app.errorhandler(500)
-def e500(e):
-    return jsonify({"error": "Internal server error"}), 500
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Entry point
-# ═══════════════════════════════════════════════════════════════════════════
+# ── AI Semantic Search API ──
+@app.route('/api/ai/search', methods=['GET'])
+def ai_search():
+    try:
+        query = request.args.get('query', '').strip()
+        if not query: return jsonify([]), 200
+            
+        all_items = list(items_collection.find().sort("createdAt", -1).limit(40))
+        if not all_items: return jsonify([]), 200
+            
+        items_summary = ""
+        for index, item in enumerate(all_items):
+            items_summary += f"[{index}]: العنوان: {item['title']}, الوصف: {item.get('desc', '')}, المقابل: {item.get('swapFor', '')}\n"
+        
+        search_prompt = (
+            f"لديك قائمة الأغراض التالية المتاحة للمقايضة:\n{items_summary}\n"
+            f"المستخدم يبحث عن شيء يطابق المعنى التالي: '{query}'\n"
+            "حلل المعنى واصطد الأغراض المناسبة لطلب المستخدم حتى لو لم تتطابق الكلمات حرفياً. "
+            "أعد لي فقط الأرقام الترتيبية للأغراض المناسبة مفصولة بفاصلة، مثل: 0,2 أو رد بـ 'لاشيء' إن لم تجد إطلاقاً. "
+            "ممنوع كتابة أي كلمة شرح إضافية خارج الأرقام والفاصلة."
+        )
+        
+        response = requests.post(
+            API_URL,
+            headers={"Authorization": f"Bearer {API_KEY}"},
+            json={
+                "model": MODEL,
+                "messages": [{"role": "user", "content": search_prompt}],
+                "temperature": 0.1  # 🌟 تقليل العشوائية لضمان عودة الأرقام بدقة
+            }
+        )
+        
+        ai_result = response.json()["choices"][0]["message"]["content"].strip()
+        
+        if "لاشيء" in ai_result or not ai_result: 
+            return jsonify([]), 200
+            
+        matched_indices = [int(x) for x in re.findall(r'\d+', ai_result)]
+        
+        filtered_items = [serialize_item(all_items[i]) for i in matched_indices if i < len(all_items)]
+        return jsonify(filtered_items), 200
+    except Exception as e:
+        print(f"Search AI Error: {str(e)}")
+        return jsonify([]), 500
 
 if __name__ == "__main__":
-    PORT  = int(os.getenv("PORT", 5000))
-    DEBUG = os.getenv("FLASK_ENV", "development") != "production"
-    print(f"🚀  بدّل API running on http://localhost:{PORT}")
-    print(f"    Health:   http://localhost:{PORT}/api/health")
-    print(f"    Listings: http://localhost:{PORT}/api/listings")
-    print(f"    Contact:  http://localhost:{PORT}/api/contact")
-    print(f"    Seed DB:  POST http://localhost:{PORT}/api/seed")
-    app.run(host="0.0.0.0", port=PORT, debug=DEBUG)
+    app.run(host="0.0.0.0", port=5000, debug=True)
