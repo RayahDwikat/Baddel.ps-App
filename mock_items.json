@@ -1,0 +1,144 @@
+[
+  {
+    "_id": "0efdaed9-a7e6-4d46-8d86-0efc3933413f",
+    "title": "camera",
+    "category": "حاسوب",
+    "icon": "💻",
+    "swapFor": "laptop",
+    "location": "الخليل",
+    "user": "Community member",
+    "desc": "No scratches, very lightly used and clean",
+    "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500",
+    "createdAt": "2026-10-21T22:33:01.277617+00:00"
+  },
+  {
+    "_id": "920bae7a-f30e-4297-90da-3149e4c477f4",
+    "title": "كاميرا",
+    "category": "حاسوب",
+    "icon": "💻",
+    "swapFor": "لابتوب",
+    "location": "رام الله",
+    "user": "مستخدم مبادر",
+    "desc": "خالية من الخدوش واستخدام خفيف جداً ونظيف",
+    "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500",
+    "createdAt": "2026-10-21T20:31:26.714788+00:00",
+    "translations": {
+      "ar": {
+        "title": "كاميرا",
+        "desc": "خالية من الخدوش واستخدام خفيف جداً ونظيف",
+        "swapFor": "لابتوب",
+        "user": "مستخدم مبادر"
+      },
+      "en": {
+        "title": "Excellent Condition Camera",
+        "desc": "Scratch-free, very light and clean use.",
+        "swapFor": "Laptop",
+        "user": "Proactive User"
+      }
+    }
+  },
+  {
+    "_id": "156b6860-527d-4d39-8ee5-54c32b283347",
+    "title": "دراجة جبلية",
+    "category": "رياضة",
+    "icon": "🚲",
+    "desc": "دراجة بحالة جيدة ومناسبة للطرق الجبلية",
+    "swapFor": "حاسوب محمول أو جهاز ألعاب",
+    "image": "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500",
+    "user": "ليان",
+    "location": "نابلس",
+    "createdAt": "2026-10-01T09:00:00+00:00",
+    "translations": {
+      "ar": {
+        "title": "دراجة جبلية",
+        "desc": "دراجة بحالة جيدة ومناسبة للطرق الجبلية",
+        "swapFor": "حاسوب محمول أو جهاز ألعاب",
+        "user": "ليان"
+      },
+      "en": {
+        "title": "Mountain bike",
+        "desc": "Bike in good condition, great for mountain roads",
+        "swapFor": "Laptop or game console",
+        "user": "Layan"
+      }
+    }
+  },
+  {
+    "_id": "fd4c6a96-52d4-48be-912e-87cd5c36dd68",
+    "title": "كاميرا رقمية",
+    "category": "إلكترونيات",
+    "icon": "📷",
+    "desc": "كاميرا رقمية بعدسة واضحة وبطارية إضافية",
+    "swapFor": "هاتف ذكي أو جهاز لوحي",
+    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+    "user": "عمر",
+    "location": "رام الله",
+    "createdAt": "2026-10-02T09:00:00+00:00",
+    "translations": {
+      "ar": {
+        "title": "كاميرا رقمية",
+        "desc": "كاميرا رقمية بعدسة واضحة وبطارية إضافية",
+        "swapFor": "هاتف ذكي أو جهاز لوحي",
+        "user": "عمر"
+      },
+      "en": {
+        "title": "Digital camera",
+        "desc": "Digital camera with a sharp lens and a spare battery",
+        "swapFor": "Smartphone or tablet",
+        "user": "Omar"
+      }
+    }
+  },
+  {
+    "_id": "decf9334-1c20-463b-9986-98f715e214fe",
+    "title": "غيتار صوتي",
+    "category": "موسيقى",
+    "icon": "🎸",
+    "desc": "غيتار خشبي بحالة ممتازة مع حقيبة حمل",
+    "swapFor": "سماعات استوديو أو آلة موسيقية",
+    "image": "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=500",
+    "user": "سارة",
+    "location": "بيت لحم",
+    "createdAt": "2026-10-03T09:00:00+00:00",
+    "translations": {
+      "ar": {
+        "title": "غيتار صوتي",
+        "desc": "غيتار خشبي بحالة ممتازة مع حقيبة حمل",
+        "swapFor": "سماعات استوديو أو آلة موسيقية",
+        "user": "سارة"
+      },
+      "en": {
+        "title": "Acoustic guitar",
+        "desc": "Wooden guitar in excellent condition with a carry bag",
+        "swapFor": "Studio headphones or a musical instrument",
+        "user": "Sara"
+      }
+    }
+  },
+  {
+    "_id": "bfc39803-736c-41e1-b0e6-f616b6022d17",
+    "title": "لوح تزلج",
+    "category": "رياضة",
+    "icon": "🛹",
+    "desc": "لوح تزلج متين مع عجلات شبه جديدة",
+    "swapFor": "دراجة أو معدات رياضية",
+    "image": "https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=500",
+    "user": "كريم",
+    "location": "جنين",
+    "createdAt": "2026-10-04T09:00:00+00:00",
+    "translations": {
+      "ar": {
+        "title": "لوح تزلج",
+        "desc": "لوح تزلج متين مع عجلات شبه جديدة",
+        "swapFor": "دراجة أو معدات رياضية",
+        "user": "كريم"
+      },
+      "en": {
+        "title": "Skateboard",
+        "desc": "Sturdy skateboard with almost new wheels",
+        "swapFor": "Bike or sports gear",
+        "user": "Karim"
+      }
+    }
+  }
+]

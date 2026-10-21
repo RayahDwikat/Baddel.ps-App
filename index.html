@@ -5,71 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بدّل - Baddel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
   <style>
-    /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    /* المتغيرات الافتراضية (Light Mode) */
+
     :root {
-      --green-dark:   #1a4a2e;
-      --green-main:   #2d6a4f;
-      --green-mid:    #40916c;
-      --green-light:  #74c69d;
-      --green-pale:   #d8f3dc;
-      --green-bg:     #f0f9f2;
-      --gold:         #f4a417;
-      --text-dark:    #1a2e1f;
-      --text-mid:     #3d5a45;
-      --text-light:   #6b8f74;
-      --white:        #ffffff;
-      --card-shadow:  0 4px 24px rgba(45,106,79,.12);
-      --radius-lg:    1.2rem;
-      --radius-xl:    2rem;
-      --font-site:    'Tajawal', sans-serif;
-      
-      /* ألوان المحاكي (Simulator Light) */
-      --sim-bg:       #f4f9f5;
-      --sim-card:     #ffffff;
-      --sim-header:   #ffffff;
-      --sim-border:   rgba(0,0,0,0.05);
+      --green-dark: #1a4a2e;
+      --green-main: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #74c69d;
+      --green-pale: #d8f3dc;
+      --green-bg: #f0f9f2;
+      --gold: #f4a417;
+      --text-dark: #1a2e1f;
+      --text-mid: #3d5a45;
+      --text-light: #6b8f74;
+      --white: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #fafcfb;
+      --input-bg: #f8fafc;
+      --line: #e3ece7;
+      --chat-bg: #f4f9f5;
+      --card-shadow: 0 4px 24px rgba(45,106,79,.12);
+      --radius-lg: 1.2rem;
+      --radius-xl: 2rem;
+      --font-site: 'Tajawal', system-ui, sans-serif;
       --hero-gradient: linear-gradient(160deg, var(--green-bg) 0%, #eaf7ef 50%, var(--white) 100%);
     }
-    
-    /* متغيرات الوضع الداكن (Dark Mode) */
     body.dark-mode {
-      --white:        #121212;
-      --green-bg:     #1a261f;
-      --green-pale:   #2a3e33;
-      --green-dark:   #d8f3dc;
-      --text-dark:    #f0f9f2;
-      --text-mid:     #b2c7b8;
-      --text-light:   #8fa896;
-      --card-shadow:  0 4px 24px rgba(0,0,0,.4);
-      
-      /* ألوان المحاكي في الوضع الداكن */
-      --sim-bg:       #181c19;
-      --sim-card:     #222824;
-      --sim-header:   #1e2320;
-      --sim-border:   rgba(255,255,255,0.08);
+      --white: #121212;
+      --surface: #1c221e;
+      --surface-soft: #181d1a;
+      --input-bg: #222824;
+      --line: rgba(255,255,255,.09);
+      --chat-bg: #181c19;
+      --green-bg: #1a261f;
+      --green-pale: #2a3e33;
+      --green-dark: #d8f3dc;
+      --text-dark: #f0f9f2;
+      --text-mid: #b2c7b8;
+      --text-light: #8fa896;
+      --card-shadow: 0 4px 24px rgba(0,0,0,.4);
       --hero-gradient: linear-gradient(160deg, #141b17 0%, #121212 100%);
+      color-scheme: dark;
     }
-    
+    body.lang-en { --font-site: 'Inter', system-ui, sans-serif; }
+
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-site);
       background: var(--white);
       color: var(--text-dark);
       overflow-x: hidden;
-      transition: direction 0.3s, font-family 0.3s, background-color 0.3s, color 0.3s;
+      transition: background-color .3s, color .3s;
     }
-    
-    body.lang-en { --font-site: 'Inter', sans-serif; }
-    
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
+    button, input, select { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--green-light); outline-offset: 2px; }
 
-    /* ── Scrollbar ── */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--green-bg); }
     ::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 3px; }
@@ -77,350 +72,350 @@
     /* ── Navbar ── */
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: var(--white);
-      border-bottom: 1px solid var(--green-pale);
+      background: var(--white); border-bottom: 1px solid var(--green-pale);
       padding: 0 2rem; height: 64px;
       display: flex; align-items: center; justify-content: space-between;
       box-shadow: 0 2px 12px rgba(0,0,0,.04);
-      transition: background-color 0.3s, border-color 0.3s;
     }
-    .nav-logo {
-      display: flex; align-items: center; gap: .5rem;
-      font-size: 1.6rem; font-weight: 900; color: var(--green-dark);
-    }
-    .nav-logo .logo-icon {
-      width: 38px; height: 38px; background: var(--green-main);
-      border-radius: 10px; display: grid; place-items: center;
-    }
-    .nav-logo .logo-icon svg { width: 22px; height: 22px; fill: white; }
+    .nav-logo { display: flex; align-items: center; gap: .5rem; font-size: 1.6rem; font-weight: 900; color: var(--green-dark); }
+    .logo-icon { width: 38px; height: 38px; background: var(--green-main); border-radius: 10px; display: grid; place-items: center; }
+    .logo-icon svg { width: 22px; height: 22px; fill: white; }
     .nav-links { display: flex; gap: 2rem; align-items: center; }
     .nav-links a { font-size: .95rem; font-weight: 500; color: var(--text-mid); transition: color .2s; }
     .nav-links a:hover { color: var(--green-light); }
-    
-    .nav-actions { display: flex; align-items: center; gap: 0.8rem; }
-    
-    /* أزرار التحكم (اللغة والثيم) */
+    .nav-actions { display: flex; align-items: center; gap: .8rem; }
     .control-btn {
       background: var(--green-bg); color: var(--green-main);
       border: 1px solid var(--green-pale); padding: .4rem .9rem;
-      border-radius: 50px; font-weight: 700; font-size: .85rem;
-      cursor: pointer; font-family: inherit; transition: all 0.2s;
+      border-radius: 50px; font-weight: 700; font-size: .85rem; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
     body.dark-mode .control-btn { color: var(--green-light); }
     .control-btn:hover { background: var(--green-pale); }
     .theme-toggle-btn { width: 36px; height: 36px; padding: 0; font-size: 1.1rem; }
-
-    .nav-cta {
-      background: var(--green-main); color: white;
-      padding: .5rem 1.4rem; border-radius: 50px;
-      font-size: .9rem; font-weight: 700;
-      transition: background .2s, transform .15s;
-      cursor: pointer; border: none; font-family: inherit;
-    }
-    .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .nav-cta { background: var(--green-main); color: white; padding: .5rem 1.4rem; border-radius: 50px; font-size: .9rem; font-weight: 700; }
+    .nav-cta:hover { background: var(--green-dark); }
     body.dark-mode .nav-cta:hover { color: #121212; }
-    
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
-    .hamburger span { width: 26px; height: 2.5px; background: var(--green-dark); border-radius: 2px; transition: .3s; }
-    
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: .3rem; }
+    .hamburger span { width: 26px; height: 2.5px; background: var(--green-dark); border-radius: 2px; }
     .mobile-menu {
       display: none; position: fixed; top: 64px; right: 0; left: 0;
-      background: var(--white); padding: 1.5rem 2rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,.1); z-index: 99;
-      flex-direction: column; gap: 1.2rem; border-bottom: 1px solid var(--green-pale);
+      background: var(--white); padding: 1.5rem 2rem; z-index: 99;
+      box-shadow: 0 8px 24px rgba(0,0,0,.1); flex-direction: column; gap: 1.2rem;
+      border-bottom: 1px solid var(--green-pale);
     }
     .mobile-menu.open { display: flex; }
 
     /* ── Hero ── */
     .hero {
-      min-height: calc(100vh - 64px);
-      background: var(--hero-gradient);
-      display: grid; grid-template-columns: 1.1fr 0.9fr;
-      align-items: center; gap: 3rem; padding: 3rem 5vw; position: relative; overflow: hidden;
-      transition: background 0.3s;
+      min-height: calc(100vh - 64px); background: var(--hero-gradient);
+      display: grid; grid-template-columns: 1fr 1fr; align-items: start;
+      gap: 3rem; padding: 3rem 5vw;
     }
-    .hero-text { position: relative; z-index: 1; }
+    /* Heading stays pinned at the top while the market panel changes size */
+    .hero-text { position: sticky; top: calc(64px + 2rem); align-self: start; padding-top: 2rem; }
+    /* The list scrolls inside the panel, so adding items never pushes the page */
+    #webItemsContainer { max-height: 620px; overflow-y: auto; padding-inline-end: .35rem; overscroll-behavior: contain; }
     .hero-badge {
       display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--sim-card); border: 1px solid var(--green-pale);
-      padding: .4rem 1rem; border-radius: 50px;
-      font-size: .85rem; color: var(--green-main); font-weight: 600;
-      margin-bottom: 1.5rem; box-shadow: var(--card-shadow);
+      background: var(--surface); border: 1px solid var(--green-pale);
+      padding: .4rem 1rem; border-radius: 50px; font-size: .85rem;
+      color: var(--green-main); font-weight: 600; margin-bottom: 1.5rem; box-shadow: var(--card-shadow);
     }
     body.dark-mode .hero-badge { color: var(--green-light); }
     .hero-badge .dot { width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; }
     .hero-title { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.2; color: var(--green-dark); margin-bottom: 1rem; }
-    .hero-title .accent { color: var(--green-light); }
-    body:not(.dark-mode) .hero-title .accent { color: var(--green-main); }
+    .hero-title .accent { color: var(--green-main); }
+    body.dark-mode .hero-title .accent { color: var(--green-light); }
     .hero-title .money { color: var(--gold); }
     .hero-desc { font-size: 1.05rem; line-height: 1.9; color: var(--text-mid); max-width: 520px; margin-bottom: 2rem; }
-    
     .btn-primary {
-      background: var(--green-main); color: white;
-      padding: .85rem 2rem; border-radius: 50px;
-      font-size: 1rem; font-weight: 700;
-      display: inline-flex; align-items: center; gap: .5rem;
-      box-shadow: 0 4px 16px rgba(45,106,79,.35);
-      transition: all .2s; cursor: pointer; border: none; font-family: inherit;
+      background: var(--green-main); color: white; padding: .85rem 2rem; border-radius: 50px;
+      font-size: 1rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      box-shadow: 0 4px 16px rgba(45,106,79,.35); transition: background .2s, transform .15s; cursor: pointer; border: none;
     }
-    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
     body.dark-mode .btn-primary:hover { color: #121212; }
+    .btn-primary:disabled { opacity: .6; cursor: wait; transform: none; }
 
-    /* ── محاكي التطبيق المدمج ── */
-    .simulator-container { display: flex; justify-content: center; align-items: center; position: relative; }
-    .phone-frame {
-      width: 340px; height: 600px; background: #1a2e1f; border-radius: 40px;
-      padding: 12px; box-shadow: 0 25px 65px rgba(0,0,0,0.4);
-      border: 4px solid #2d4233; position: relative;
+    /* ── Interactive panel ── */
+    .web-interactive-panel {
+      background: var(--surface); border-radius: 20px; border: 1px solid var(--line);
+      box-shadow: var(--card-shadow); overflow: hidden; display: flex; flex-direction: column; min-height: 580px;
     }
-    .phone-notch {
-      width: 110px; height: 18px; background: #1a2e1f;
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; z-index: 1000;
+    .panel-tabs { display: flex; background: var(--surface-soft); border-bottom: 1px solid var(--line); }
+    .panel-tab-btn {
+      flex: 1; background: none; border: none; border-bottom: 3px solid transparent;
+      padding: 1.2rem; font-size: 1rem; font-weight: 700; color: var(--text-mid); cursor: pointer;
     }
-    .phone-screen {
-      background: var(--sim-bg); width: 100%; height: 100%; border-radius: 32px;
-      overflow: hidden; position: relative; display: flex; flex-direction: column;
-      transition: background-color 0.3s;
+    .panel-tab-btn.active { color: var(--green-main); background: var(--surface); border-bottom-color: var(--green-main); }
+    body.dark-mode .panel-tab-btn.active { color: var(--green-light); border-bottom-color: var(--green-light); }
+    .panel-body { padding: 1.8rem; flex-grow: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+    .panel-view { display: none; flex-direction: column; gap: 1.2rem; }
+    .panel-view.active { display: flex; }
+
+    .search-wrapper { display: flex; gap: .8rem; }
+    .search-wrapper input {
+      flex-grow: 1; padding: .9rem 1.2rem; border-radius: 10px; border: 1px solid var(--line);
+      font-size: .95rem; outline: none; background: var(--input-bg); color: var(--text-dark);
     }
+    .search-wrapper input:focus { border-color: var(--green-main); }
+    .btn-camera { background: var(--green-bg); border: 1px solid var(--line); padding: 0 1.2rem; border-radius: 10px; cursor: pointer; font-size: 1.2rem; }
+    .btn-camera:hover { background: var(--green-pale); }
 
-    .app-view { display: none; width: 100%; height: 100%; flex-direction: column; overflow-y: auto; padding-bottom: 65px; padding-top: 20px; }
-    .app-view.active { display: flex; }
-
-    .app-header {
-      background: var(--sim-header); padding: 1rem 1rem .6rem; border-bottom: 1px solid var(--sim-border);
-      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
-      transition: background-color 0.3s, border-color 0.3s;
-    }
-    .app-header h4 { font-weight: 800; color: var(--green-dark); font-size: 1.05rem; }
-    .app-body { padding: 0.8rem; }
-    .app-search { width: 100%; padding: .6rem .9rem; border: 1px solid var(--green-pale); border-radius: 10px; background: var(--sim-card); color: var(--text-dark); margin-bottom: .8rem; font-family: inherit; font-size: .85rem; outline: none; }
-
-    /* بطاقات السلع */
-    .app-card { background: var(--sim-card); border-radius: 12px; padding: .8rem; display: flex; gap: .8rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: .8rem; transition: background-color 0.3s; }
-    .app-card-thumb { width: 60px; height: 60px; background: var(--green-bg); border-radius: 8px; display: grid; place-items: center; font-size: 1.6rem; flex-shrink: 0; }
-    .app-card-info { display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
-    .app-card-title { font-weight: 700; font-size: .88rem; color: var(--text-dark); }
-    .app-card-req { font-size: .75rem; color: var(--text-mid); margin-top: 2px; }
-    .app-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: .75rem; color: var(--text-light); margin-top: 4px; }
-    
-    .btn-action-sm { background: var(--green-main); color: white; border: none; padding: .25rem .7rem; border-radius: 6px; font-size: .75rem; font-weight: 700; cursor: pointer; font-family: inherit; }
-    body.dark-mode .btn-action-sm { color: #121212; background: var(--green-light); }
-
-    /* فورم الإضافة */
-    .app-form-group { margin-bottom: .8rem; }
-    body[dir="rtl"] .app-form-group { text-align: right; }
-    body[dir="ltr"] .app-form-group { text-align: left; }
-    .app-form-group label { font-size: .8rem; font-weight: 600; color: var(--text-mid); display: block; margin-bottom: 4px; }
-    .app-form-group input, .app-form-group select {
-      width: 100%; padding: .6rem; border-radius: 8px; border: 1.5px solid var(--green-pale); background: var(--sim-card); color: var(--text-dark); font-family: inherit; font-size: .8rem; outline: none;
+    .ai-feedback-box {
+      background: var(--green-pale); border-radius: 10px; padding: 1rem; font-size: .9rem; line-height: 1.6;
+      border-inline-start: 4px solid var(--green-main); color: var(--green-dark);
     }
 
-    /* واجهة شات المحاكي */
-    .app-chat-item { background: var(--sim-card); padding: .8rem; border-radius: 10px; margin-bottom: .6rem; display: flex; align-items: center; gap: .8rem; box-shadow: 0 2px 6px rgba(0,0,0,0.02); cursor: pointer; }
-    .app-chat-avatar { width: 36px; height: 36px; background: var(--green-light); border-radius: 50%; display: grid; place-items: center; color: white; font-weight: 700; font-size: .85rem; }
-    body.dark-mode .app-chat-avatar { color: #121212; }
+    .web-items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .web-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 1rem; display: flex; flex-direction: column; gap: .55rem;
+    }
+    .card-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--green-bg); }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .card-badge { background: var(--green-bg); color: var(--green-main); padding: .2rem .6rem; border-radius: 4px; font-size: .75rem; font-weight: 700; }
+    body.dark-mode .card-badge { color: var(--green-light); }
+    .card-owner { font-size: .78rem; color: var(--text-light); }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); }
+    .card-desc { font-size: .82rem; color: var(--text-light); line-height: 1.5; }
+    .card-swap { font-size: .85rem; color: var(--text-mid); }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: .6rem; border-top: 1px dashed var(--line); }
+    .card-location { font-size: .8rem; color: var(--text-light); }
+    .btn-card-action { background: var(--green-main); color: white; border: none; padding: .4rem 1rem; border-radius: 6px; font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .btn-card-action:hover { background: var(--green-dark); }
+    body.dark-mode .btn-card-action { background: var(--green-light); color: #121212; }
+    .empty-state { grid-column: 1 / -1; text-align: center; color: var(--text-light); padding: 2rem 1rem; font-size: .95rem; }
 
-    /* شريط تنقل المحاكي السفلي */
-    .phone-nav {
-      position: absolute; bottom: 0; left: 0; width: 100%; height: 56px;
-      background: var(--sim-header); border-top: 1px solid var(--sim-border);
-      display: flex; justify-content: space-around; align-items: center; z-index: 100; padding-bottom: 4px;
-      transition: background-color 0.3s, border-color 0.3s;
+    .web-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: .5rem; }
+    .form-group label { font-size: .9rem; font-weight: 700; color: var(--text-dark); }
+    .form-group input, .form-group select {
+      padding: .8rem; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; outline: none;
+      background: var(--input-bg); color: var(--text-dark);
     }
-    .phone-nav-item {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: var(--text-light); font-size: .7rem; font-weight: 600; cursor: pointer; background: none; border: none; font-family: inherit;
-    }
-    .phone-nav-item.active { color: var(--green-main); }
-    body.dark-mode .phone-nav-item.active { color: var(--green-light); }
-    .phone-nav-item svg { width: 18px; height: 18px; fill: currentColor; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--green-main); }
+    .btn-submit-web { grid-column: 1 / -1; background: var(--green-main); color: white; border: none; padding: 1rem; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: .5rem; }
+    .btn-submit-web:hover { background: var(--green-dark); }
+    .btn-submit-web:disabled { opacity: .6; cursor: wait; }
 
     /* ── Stats ── */
-    .stats { background: var(--white); padding: 3.5rem 5vw; display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; text-align: center; border-top: 1px solid var(--green-pale); transition: background-color 0.3s; }
-    .stat-item .stat-num { font-size: 2.2rem; font-weight: 900; color: var(--green-main); display: block; }
-    body.dark-mode .stat-item .stat-num { color: var(--green-light); }
-    .stat-item .stat-label { font-size: .9rem; color: var(--text-light); }
+    .stats { background: var(--white); padding: 3.5rem 5vw; display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; text-align: center; border-top: 1px solid var(--green-pale); }
+    .stat-num { font-size: 2.2rem; font-weight: 900; color: var(--green-main); display: block; }
+    body.dark-mode .stat-num { color: var(--green-light); }
+    .stat-label { font-size: .9rem; color: var(--text-light); }
 
-    /* ── Section Shared ── */
+    /* ── Sections ── */
     section { padding: 5rem 5vw; }
     .section-tag { display: inline-block; background: var(--green-pale); color: var(--green-main); padding: .35rem 1rem; border-radius: 50px; font-size: .82rem; font-weight: 700; margin-bottom: 1rem; }
     body.dark-mode .section-tag { color: var(--green-light); }
     .section-title { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; color: var(--green-dark); margin-bottom: 1rem; }
     .section-desc { font-size: 1rem; color: var(--text-light); max-width: 520px; line-height: 1.8; }
+    .section-head { text-align: center; max-width: 600px; margin: 0 auto; }
+    .section-head .section-desc { margin: 0 auto; }
 
-    /* ── Features ── */
-    .features { background: var(--green-bg); transition: background-color 0.3s; }
+    .features { background: var(--green-bg); }
     .features-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
     .features-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .feat-card { background: var(--white); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); transition: background-color 0.3s; }
+    .feat-card { background: var(--white); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); line-height: 1.7; }
+    .feat-card h3 { margin-bottom: .4rem; }
     .feat-card.highlight { background: var(--green-main); color: white; }
     body.dark-mode .feat-card.highlight { background: var(--green-pale); color: var(--text-dark); }
     .feat-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--green-pale); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 1rem; }
-    .feat-card.highlight .feat-icon { background: rgba(255,255,255,0.2); }
+    .feat-card.highlight .feat-icon { background: rgba(255,255,255,.2); }
 
-    /* ── How it works ── */
     .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
-    .step { text-align: center; padding: 2rem 1.5rem; border-radius: var(--radius-xl); background: var(--green-bg); position: relative; transition: background-color 0.3s; }
-    .step-num { position: absolute; top: -1rem; right: 50%; transform: translateX(50%); width: 32px; height: 32px; border-radius: 50%; background: var(--green-main); color: white; display: grid; place-items: center; font-weight: 700; }
+    .step { text-align: center; padding: 2rem 1.5rem; border-radius: var(--radius-xl); background: var(--green-bg); position: relative; line-height: 1.7; }
+    .step h3 { margin: .6rem 0 .4rem; }
+    .step-num { position: absolute; top: -1rem; left: 50%; transform: translateX(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--green-main); color: white; display: grid; place-items: center; font-weight: 700; }
     body.dark-mode .step-num { background: var(--green-light); color: #121212; }
 
-    /* ── AI Smart Search Section ── */
-    .ai-search-section { background: var(--white); text-align: center; transition: background-color 0.3s; }
-    .ai-search-box { background: var(--green-bg); border-radius: var(--radius-xl); padding: 3rem 2rem; max-width: 750px; margin: 2rem auto 0; box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); transition: background-color 0.3s; }
-    .ai-search-wrapper { display: flex; gap: .8rem; background: var(--white); padding: .5rem; border-radius: 50px; border: 2px solid var(--green-light); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .ai-search-input { flex-grow: 1; border: none; background: transparent; padding: 0 1.5rem; font-family: inherit; font-size: 1rem; color: var(--text-dark); outline: none; }
+    .ai-search-section { background: var(--white); }
+    .ai-search-box { background: var(--green-bg); border-radius: var(--radius-xl); padding: 3rem 2rem; max-width: 820px; margin: 2rem auto 0; box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); }
+    .ai-search-wrapper { display: flex; gap: .8rem; background: var(--surface); padding: .5rem; border-radius: 50px; border: 2px solid var(--green-light); }
+    .ai-search-input { flex-grow: 1; border: none; background: transparent; padding: 0 1.5rem; font-size: 1rem; color: var(--text-dark); outline: none; }
     .ai-results-container { margin-top: 2rem; display: none; }
-    body[dir="rtl"] .ai-results-container { text-align: right; }
-    body[dir="ltr"] .ai-results-container { text-align: left; }
-    .ai-results-title { font-weight: 800; color: var(--green-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
-    
-    /* ── AI Chatbot Window ── */
-    .ai-bot-launcher { position: fixed; bottom: 2rem; width: 60px; height: 60px; background: var(--green-main); color: white; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; box-shadow: 0 8px 32px rgba(0,0,0,0.3); cursor: pointer; z-index: 9999; transition: transform .2s; }
-    body.dark-mode .ai-bot-launcher { background: var(--green-light); color: #121212; }
-    .ai-bot-launcher:hover { transform: scale(1.05); }
-    .ai-chat-window { position: fixed; bottom: 6.5rem; width: 340px; height: 450px; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); border: 1px solid var(--green-pale); display: none; flex-direction: column; overflow: hidden; z-index: 9999; animation: slideUp .3s ease-in-out; }
-    
-    body[dir="rtl"] .ai-bot-launcher, body[dir="rtl"] .ai-chat-window { left: 2rem; }
-    body[dir="ltr"] .ai-bot-launcher, body[dir="ltr"] .ai-chat-window { right: 2rem; }
+    .ai-results-container.visible { display: block; }
+    .ai-results-title { font-weight: 800; color: var(--green-dark); margin-bottom: 1rem; }
 
-    .ai-chat-header { background: var(--green-main); color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
-    body.dark-mode .ai-chat-header { background: var(--green-pale); color: var(--text-dark); }
-    .ai-chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .8rem; background: var(--sim-bg); }
-    .msg-bubble { padding: .7rem 1rem; border-radius: 14px; max-width: 80%; font-size: .88rem; line-height: 1.5; }
-    
-    body[dir="rtl"] .msg-bubble.bot { border-bottom-right-radius: 2px; align-self: flex-start; }
-    body[dir="rtl"] .msg-bubble.user { border-bottom-left-radius: 2px; align-self: flex-end; }
-    body[dir="ltr"] .msg-bubble.bot { border-bottom-left-radius: 2px; align-self: flex-start; }
-    body[dir="ltr"] .msg-bubble.user { border-bottom-right-radius: 2px; align-self: flex-end; }
-    
-    .msg-bubble.bot { background: var(--sim-card); color: var(--text-dark); border: 1px solid var(--green-pale); }
-    .msg-bubble.user { background: var(--green-main); color: white; }
+    /* ── Assistant chat ── */
+    /* Dock: launcher + label pill, pinned to the reading-start corner */
+    .ai-bot-dock {
+      position: fixed; bottom: 1.6rem; inset-inline-start: 1.6rem; z-index: 9999;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .ai-bot-launcher {
+      position: relative; width: 68px; height: 68px; flex-shrink: 0; border-radius: 50%;
+      border: 3px solid #fff; cursor: pointer; color: #fff;
+      background: linear-gradient(140deg, #52b788 0%, #2d6a4f 55%, #1a4a2e 100%);
+      box-shadow: 0 10px 30px rgba(45,106,79,.45), 0 0 0 6px rgba(116,198,157,.18);
+      display: grid; place-items: center; transition: transform .2s, box-shadow .2s;
+    }
+    body.dark-mode .ai-bot-launcher { border-color: #1e2420; }
+    .ai-bot-launcher:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 36px rgba(45,106,79,.55), 0 0 0 8px rgba(116,198,157,.22); }
+    /* Two soft rings pulsing outwards to pull the eye */
+    .ai-bot-launcher::before, .ai-bot-launcher::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      border: 2px solid rgba(82,183,136,.55); animation: botPulse 2.6s ease-out infinite; pointer-events: none;
+    }
+    .ai-bot-launcher::after { animation-delay: 1.3s; }
+    body.chat-open .ai-bot-launcher::before, body.chat-open .ai-bot-launcher::after { animation: none; opacity: 0; }
+    .launcher-icon { position: absolute; font-size: 1.9rem; line-height: 1; transition: transform .25s, opacity .2s; }
+    .launcher-icon.close { font-size: 1.6rem; font-weight: 700; opacity: 0; transform: rotate(-90deg) scale(.6); }
+    body.chat-open .launcher-icon.bot { opacity: 0; transform: rotate(90deg) scale(.6); }
+    body.chat-open .launcher-icon.close { opacity: 1; transform: none; }
+    .ai-bot-badge {
+      position: absolute; top: -4px; inset-inline-end: -4px; min-width: 22px; height: 22px; padding: 0 5px;
+      border-radius: 11px; background: var(--gold); color: #1a2e1f; border: 2px solid #fff;
+      font-size: .72rem; font-weight: 900; display: grid; place-items: center; animation: badgePop .5s .8s both;
+    }
+    .ai-bot-dock.seen .ai-bot-badge { display: none; }
+
+    .ai-bot-label {
+      display: flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem; border-radius: 50px;
+      background: var(--white); color: var(--text-dark); border: 1.5px solid var(--green-light);
+      box-shadow: 0 8px 24px rgba(45,106,79,.2); font-weight: 700; font-size: .88rem; cursor: pointer;
+      white-space: nowrap; transition: opacity .2s, transform .2s;
+    }
+    .ai-bot-label:hover { border-color: var(--green-main); transform: translateY(-2px); }
+    .ai-bot-label .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 0 3px rgba(46,204,113,.25); }
+    body.chat-open .ai-bot-label { opacity: 0; pointer-events: none; transform: translateY(6px); }
+
+    /* One-time teaser bubble */
+    .ai-bot-teaser {
+      position: fixed; bottom: calc(1.6rem + 68px + 1rem); inset-inline-start: 1.6rem; z-index: 9999;
+      width: min(300px, calc(100vw - 2rem)); padding: 1rem 1rem .9rem; border-radius: 18px;
+      background: var(--white); color: var(--text-dark); border: 1px solid var(--green-pale);
+      box-shadow: 0 18px 44px rgba(0,0,0,.18); opacity: 0; transform: translateY(10px) scale(.96);
+      transition: opacity .25s, transform .25s;
+    }
+    .ai-bot-teaser.show { opacity: 1; transform: none; }
+    .ai-bot-teaser[hidden] { display: none; }
+    .ai-bot-teaser::after {
+      content: ""; position: absolute; bottom: -8px; inset-inline-start: 26px; width: 16px; height: 16px;
+      background: var(--white); border-right: 1px solid var(--green-pale); border-bottom: 1px solid var(--green-pale); transform: rotate(45deg);
+    }
+    .teaser-close { position: absolute; top: .4rem; inset-inline-end: .5rem; background: none; border: none; color: var(--text-light); font-size: 1.2rem; cursor: pointer; }
+    .teaser-text { font-size: .9rem; line-height: 1.55; padding-inline-end: 1.2rem; margin-bottom: .75rem; }
+    .teaser-text strong { display: block; color: var(--green-dark); font-size: .98rem; margin-bottom: .15rem; }
+    .teaser-actions { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .teaser-actions button { flex: 1; padding: .5rem .7rem; border-radius: 50px; font-size: .8rem; font-weight: 700; cursor: pointer; border: 1.5px solid var(--green-pale); background: var(--green-bg); color: var(--text-dark); }
+    .teaser-actions .primary { background: var(--green-main); border-color: var(--green-main); color: #fff; }
+    body.dark-mode .teaser-actions .primary { background: var(--green-light); border-color: var(--green-light); color: #121212; }
+
+    .ai-chat-window {
+      position: fixed; bottom: calc(1.6rem + 68px + 1rem); inset-inline-start: 1.6rem;
+      width: min(390px, calc(100vw - 2rem)); height: min(580px, calc(100vh - 9rem));
+      background: var(--white); border-radius: 22px; border: 1px solid var(--green-pale);
+      box-shadow: 0 24px 70px rgba(10,40,25,.28); display: none; flex-direction: column; overflow: hidden; z-index: 9999;
+      animation: chatIn .28s cubic-bezier(.2,.9,.3,1.15);
+    }
+    [dir="rtl"] .ai-chat-window { transform-origin: bottom right; }
+    [dir="ltr"] .ai-chat-window { transform-origin: bottom left; }
+    .ai-chat-window.open { display: flex; }
+    .ai-chat-header {
+      position: relative; padding: 1.1rem 1.1rem 1rem; color: #fff;
+      background: linear-gradient(135deg, #40916c 0%, #2d6a4f 50%, #1a4a2e 100%);
+      display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+    }
+    .chat-header-main { display: flex; align-items: center; gap: .75rem; }
+    .chat-avatar {
+      position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 1.5rem; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.35);
+    }
+    .chat-avatar::after {
+      content: ""; position: absolute; bottom: 1px; inset-inline-end: 1px; width: 11px; height: 11px;
+      border-radius: 50%; background: #2ecc71; border: 2px solid #2d6a4f;
+    }
+    .ai-chat-header h5 { font-weight: 800; font-size: 1rem; }
+    .ai-chat-header p { font-size: .74rem; color: #c7f0d8; display: flex; align-items: center; gap: .35rem; }
+    .chat-close { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.12) !important; }
+    .chat-close:hover { background: rgba(255,255,255,.24) !important; }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .chat-chips[hidden] { display: none; }
+    .chat-chip {
+      padding: .45rem .8rem; border-radius: 50px; font-size: .78rem; font-weight: 600; cursor: pointer;
+      background: var(--white); color: var(--green-main); border: 1.5px solid var(--green-light); transition: background .15s;
+    }
+    body.dark-mode .chat-chip { color: var(--green-light); }
+    .chat-chip:hover { background: var(--green-pale); }
+    .chat-chip.primary { background: var(--green-main); border-color: var(--green-main); color: #fff; }
+    body.dark-mode .chat-chip.primary { background: var(--green-light); border-color: var(--green-light); color: #121212; }
+    .chat-close { background: none; border: none; color: inherit; font-size: 1.4rem; cursor: pointer; line-height: 1; }
+    .ai-chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .8rem; background: var(--chat-bg); }
+    .msg-bubble { padding: .7rem 1rem; border-radius: 14px; max-width: 85%; font-size: .88rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .msg-bubble.bot { align-self: flex-start; border-end-start-radius: 2px; background: var(--surface); color: var(--text-dark); border: 1px solid var(--green-pale); }
+    .msg-bubble.user { align-self: flex-end; border-end-end-radius: 2px; background: var(--green-main); color: white; }
     body.dark-mode .msg-bubble.user { background: var(--green-light); color: #121212; }
-    
+    .msg-bubble.typing { color: var(--text-light); font-style: italic; }
+    .chat-upload-preview { max-width: 180px; max-height: 140px; border-radius: 8px; object-fit: cover; display: block; margin-top: .45rem; }
+
+    .chat-match-list { display: flex; flex-direction: column; gap: .5rem; }
+    .chat-match-card { background: var(--surface); border: 1px solid var(--green-pale); border-radius: 10px; padding: .55rem; display: flex; gap: .6rem; color: var(--text-dark); }
+    .chat-match-card img { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: var(--green-bg); }
+    .chat-match-copy { min-width: 0; display: flex; flex-direction: column; gap: .15rem; font-size: .76rem; line-height: 1.45; }
+    .chat-match-copy strong { font-size: .85rem; }
+    .chat-match-meta { color: var(--text-light); }
+    .chat-match-btn { align-self: flex-start; margin-top: .25rem; background: var(--green-main); color: white; border: none; border-radius: 6px; padding: .25rem .7rem; font-size: .74rem; font-weight: 700; cursor: pointer; }
+    body.dark-mode .chat-match-btn { background: var(--green-light); color: #121212; }
+
+    .chat-attachment { display: flex; align-items: center; gap: .6rem; padding: .5rem .7rem; border-top: 1px solid var(--green-pale); background: var(--white); font-size: .78rem; color: var(--text-mid); }
+    .chat-attachment[hidden] { display: none; }
+    .chat-attachment img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+    .chat-attachment span { flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-attachment button { background: none; border: none; color: var(--text-light); font-size: 1.1rem; cursor: pointer; }
+
     .ai-chat-input-area { padding: .6rem; border-top: 1px solid var(--green-pale); display: flex; gap: .5rem; background: var(--white); }
-    .ai-chat-input { flex-grow: 1; border: 1px solid var(--green-pale); background: var(--sim-card); color: var(--text-dark); padding: .6rem 1rem; border-radius: 50px; font-family: inherit; font-size: .85rem; outline: none; }
-    
-    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .ai-chat-input { flex-grow: 1; min-width: 0; border: 1px solid var(--green-pale); background: var(--surface); color: var(--text-dark); padding: .6rem 1rem; border-radius: 50px; font-size: .85rem; outline: none; }
+    .chat-image-button { width: 38px; height: 38px; flex-shrink: 0; border: 1px solid var(--green-pale); border-radius: 50%; background: var(--surface); cursor: pointer; font-size: 1rem; }
+    .chat-send { padding: .4rem 1rem; font-size: .8rem; flex-shrink: 0; box-shadow: none; }
 
-    /* ── Footer ── */
-    footer { background: #112e1d; color: rgba(255,255,255,0.6); padding: 3rem 5vw 1.5rem; text-align: center; border-top: 1px solid var(--green-pale); margin-top: 5rem; }
+    @keyframes chatIn { from { transform: translateY(14px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes botPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+    @keyframes badgePop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
 
-    /* ── Toast Alert ── */
-    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: #1a4a2e; color: white; padding: .8rem 1.5rem; border-radius: 50px; font-size: .9rem; opacity: 0; transition: all .3s; z-index: 10001; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    
+    footer { background: #112e1d; color: rgba(255,255,255,.6); padding: 3rem 5vw 1.5rem; text-align: center; margin-top: 5rem; }
+
+    /* One toast, one behaviour */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translate(-50%, 120px);
+      background: #1a4a2e; color: white; padding: .8rem 1.5rem; border-radius: 50px;
+      font-size: .9rem; font-weight: 600; opacity: 0; transition: transform .3s, opacity .3s;
+      z-index: 10001; box-shadow: 0 8px 20px rgba(0,0,0,.3); pointer-events: none; max-width: calc(100vw - 2rem); text-align: center;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
     .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .5s; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in.visible { opacity: 1; transform: none; }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .fade-in { opacity: 1; transform: none; }
+    }
     @media (max-width: 992px) {
-      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+      .hero-text { text-align: center; position: static; padding-top: 0; }
+      #webItemsContainer { max-height: 540px; }
       .hero-desc { margin: 0 auto 2rem; }
-      .simulator-container { order: -1; margin-bottom: 1rem; }
     }
     @media (max-width: 768px) {
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
+      nav { padding: 0 1rem; }
       .stats { grid-template-columns: repeat(2,1fr); }
-      .features-inner, .steps { grid-template-columns: 1fr; }
+      .features-inner, .steps, .features-cards { grid-template-columns: 1fr; }
       .ai-search-wrapper { border-radius: 20px; flex-direction: column; padding: .8rem; }
       .ai-search-input { padding: .5rem; text-align: center; }
+      .ai-bot-dock { bottom: 1rem; inset-inline-start: 1rem; }
+      .ai-bot-label { display: none; }
+      .ai-bot-teaser, .ai-chat-window { bottom: calc(1rem + 68px + .8rem); inset-inline-start: 1rem; }
+      .ai-chat-window { height: min(560px, calc(100vh - 7.5rem)); }
     }
-    .web-interactive-panel {
-      background: var(--white);
-      border-radius: 20px;
-      border: 1px solid rgba(45, 106, 79, 0.08);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-height: 580px;
+    @media (max-width: 550px) {
+      .web-items-grid, .web-form { grid-template-columns: 1fr; }
+      .panel-body { padding: 1.1rem; }
     }
-
-    /* شريط التبويب العلوي النظيف */
-    .panel-tabs {
-      display: flex;
-      background: #fafcfb;
-      border-bottom: 1px solid #edf2f0;
-    }
-    .panel-tab-btn {
-      flex: 1;
-      background: none;
-      border: none;
-      padding: 1.2rem;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-mid);
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-    .panel-tab-btn.active {
-      color: var(--green-main);
-      background: var(--white);
-      border-bottom: 3px solid var(--green-main);
-    }
-
-    /* محتوى لوحة الويب */
-    .panel-body { padding: 1.8rem; flex-grow: 1; display: flex; flex-direction: column; gap: 1.5rem; }
-    .panel-view { display: none; flex-direction: column; gap: 1.2rem; }
-    .panel-view.active { display: flex; }
-
-    /* صندوق البحث الذكي العريض */
-    .search-wrapper { display: flex; gap: 0.8rem; width: 100%; }
-    .search-wrapper input { flex-grow: 1; padding: 0.9rem 1.2rem; border-radius: 10px; border: 1px solid #e2e8f0; font-family: inherit; font-size: 0.95rem; outline: none; background: #f8fafc; transition: 0.2s; }
-    .search-wrapper input:focus { border-color: var(--green-main); background: var(--white); }
-    .btn-camera { background: #edf2f0; border: none; padding: 0 1.2rem; border-radius: 10px; cursor: pointer; font-size: 1.2rem; transition: 0.2s; }
-    .btn-camera:hover { background: #e2e8f0; }
-
-    /* بلوك تحليل الذكاء الاصطناعي الأنيق */
-    .ai-feedback-box { background: var(--green-pale); border-radius: 10px; padding: 1rem; font-size: 0.9rem; line-height: 1.6; border-right: 4px solid var(--green-main); color: var(--green-dark); }
-
-    /* شبكة عرض السلع المرتبة (Web Style) */
-    .web-items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    @media (max-width: 550px) { .web-items-grid { grid-template-columns: 1fr; } }
-    
-    .web-card {
-      background: var(--white);
-      border: 1px solid #edf2f0;
-      border-radius: 12px;
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      position: relative;
-      transition: 0.2s;
-    }
-    .web-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-    .card-meta { display: flex; align-items: center; justify-content: space-between; }
-    .card-badge { background: var(--green-bg); color: var(--green-main); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
-    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); }
-    .card-swap { font-size: 0.85rem; color: var(--text-mid); }
-    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.4rem; padding-top: 0.6rem; border-top: 1px dashed #f0f0f0; }
-    .card-location { font-size: 0.8rem; color: #a0a0a0; }
-    .btn-card-action { background: var(--green-dark); color: white; border: none; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .btn-card-action:hover { background: var(--green-main); }
-
-    /* نموذج الإضافة المرتب */
-    .web-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-    @media (max-width: 550px) { .web-form { grid-template-columns: 1fr; } }
-    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
-    .form-group.full-width { grid-column: span 2; }
-    @media (max-width: 550px) { .form-group.full-width { grid-column: span 1; } }
-    .form-group label { font-size: 0.9rem; font-weight: 700; color: var(--text-dark); }
-    .form-group input, .form-group select { padding: 0.8rem; border: 1px solid #e2e8f0; border-radius: 8px; font-family: inherit; font-size: 0.9rem; outline: none; }
-    .form-group input:focus, .form-group select:focus { border-color: var(--green-main); }
-    .btn-submit-web { grid-column: span 2; background: var(--green-main); color: white; border: none; padding: 1rem; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.2s; margin-top: 0.5rem; }
-    @media (max-width: 550px) { .btn-submit-web { grid-column: span 1; } }
-    .btn-submit-web:hover { background: var(--green-dark); }
-
-    /* التنبيه السريع */
-    .toast { position: fixed; top: 2rem; left: 50%; transform: translateX(-50%); background: var(--green-dark); color: white; padding: 0.8rem 1.8rem; border-radius: 8px; display: none; font-size: 0.95rem; font-weight: 700; z-index: 10000; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
   </style>
 </head>
 <body>
@@ -428,144 +423,118 @@
 <nav>
   <div class="nav-logo">
     <div class="logo-icon">
-      <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
     </div>
-    <span id="txt-logo">بدّل</span>
+    <span data-i18n="logo">بدّل</span>
   </div>
   <ul class="nav-links">
-    <li><a href="#features" id="nav-feat">المميزات</a></li>
-    <li><a href="#how" id="nav-how">كيف يعمل</a></li>
-    <li><a href="#ai-search" id="nav-search">البحث الذكي</a></li>
-    <li><a href="#simulator-section" id="nav-sim">جرب التطبيق</a></li>
+    <li><a href="#features" data-i18n="navFeat">المميزات</a></li>
+    <li><a href="#how" data-i18n="navHow">كيف يعمل</a></li>
+    <li><a href="#ai-search" data-i18n="navSearch">البحث الذكي</a></li>
+    <li><a href="#market" data-i18n="navSim">جرب التطبيق</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="control-btn theme-toggle-btn" onclick="toggleDarkMode()" id="themeBtn" title="تبديل الوضع الداكن">🌗</button>
-    <button class="control-btn" onclick="toggleLanguage()" id="langBtn">English</button>
-    <a href="#simulator-section" class="nav-cta" id="nav-cta-btn">جرب التطبيق بالأسفل</a>
+    <button class="control-btn theme-toggle-btn" onclick="toggleDarkMode()" id="themeBtn" data-i18n-title="themeTitle" title="تبديل الوضع الداكن">🌗</button>
+    <button class="control-btn" onclick="toggleLanguage()" data-i18n="langBtn">English</button>
+    <a href="#market" class="nav-cta" data-i18n="navCta">جرب التطبيق</a>
   </div>
-  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#features" onclick="toggleMenu()" id="mob-feat">المميزات</a>
-  <a href="#how" onclick="toggleMenu()" id="mob-how">كيف يعمل</a>
-  <a href="#ai-search" onclick="toggleMenu()" id="mob-search">البحث الذكي</a>
-  <a href="#simulator-section" onclick="toggleMenu()" id="mob-sim">جرب التطبيق</a>
+  <a href="#features" onclick="toggleMenu()" data-i18n="navFeat">المميزات</a>
+  <a href="#how" onclick="toggleMenu()" data-i18n="navHow">كيف يعمل</a>
+  <a href="#ai-search" onclick="toggleMenu()" data-i18n="navSearch">البحث الذكي</a>
+  <a href="#market" onclick="toggleMenu()" data-i18n="navSim">جرب التطبيق</a>
 </div>
 
-<section class="hero" id="simulator-section">
+<section class="hero" id="market">
   <div class="hero-text fade-in">
-    <div class="hero-badge"><span class="dot"></span><span id="hero-badge-txt">محرك مقايضة مدعوم بالذكاء الاصطناعي</span></div>
-    <h1 class="hero-title" id="hero-title-html">
-      <span class="accent">بدّل</span> أغراضك<br />
-      بذكاء وبدون <span class="money">مال</span>
-    </h1>
-    <p class="hero-desc" id="hero-desc-txt">منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده في فلسطين. تصفح، أضف إعلانك، ودردش فوراً من الشاشة المجاورة كأنك داخل التطبيق تماماً!</p>
-    <a href="#ai-search" class="btn-primary" id="hero-btn">جرب البحث الذكي بالذكاء الاصطناعي ↓</a>
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">محرك مقايضة مدعوم بالذكاء الاصطناعي</span></div>
+    <h1 class="hero-title" data-i18n-html="heroTitle"><span class="accent">بدّل</span> أغراضك<br />بذكاء وبدون <span class="money">مال</span></h1>
+    <p class="hero-desc" data-i18n="heroDesc">منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده في فلسطين. تصفح السوق، أضف غرضك، أو صوّر غرضك واسأل المساعد عن شيء مشابه تبدله به.</p>
+    <button type="button" class="btn-primary" onclick="openChatWithImage()" data-i18n="heroBtn">📷 صوّر غرضك واعثر على بديل</button>
   </div>
 
-  
-<div class="web-interactive-panel">
-    
-    <!-- شريط التبويبات النظيف -->
+  <div class="web-interactive-panel">
     <div class="panel-tabs">
-      <button class="panel-tab-btn active" id="tab-explore" onclick="switchView('explore')" data-i18n="tab_explore">🔍 استكشاف السوق الحي</button>
-      <button class="panel-tab-btn" id="tab-add" onclick="switchView('add')" data-i18n="tab_add">➕ أضف غرضاً جديداً</button>
+      <button class="panel-tab-btn active" id="tab-explore" onclick="switchView('explore')" data-i18n="tabExplore">🔍 استكشاف السوق الحي</button>
+      <button class="panel-tab-btn" id="tab-add" onclick="switchView('add')" data-i18n="tabAdd">➕ أضف غرضاً جديداً</button>
     </div>
 
     <div class="panel-body">
-      
-      <!-- تبويب 1: استكشاف السلع والبحث الذكي -->
       <div id="view-explore" class="panel-view active">
         <div class="search-wrapper">
-          <!-- أضفنا id لسهولة الوصول للـ placeholder -->
-          <input type="text" id="webSearchInput" placeholder="ابحث عن مقتنيات، مدن، أو اكتب طلبك بالعامية للـ AI..." oninput="simulateAISearch()" />
-          <button class="btn-camera" title="البحث الفوري بالصور والكاميرا">📷</button>
+          <input type="search" id="webSearchInput" data-i18n-ph="webSearchPh" placeholder="ابحث عن غرض أو مدينة، أو اكتب طلبك بالعامية..." oninput="onWebSearchInput()" />
+          <button type="button" class="btn-camera" onclick="openChatWithImage()" data-i18n-title="cameraTitle" title="ابحث بصورة غرضك">📷</button>
         </div>
-
-        <!-- البلوك الذكي -->
-        <div id="aiBlock" style="display: none;">
+        <div id="aiBlock" hidden>
           <div class="ai-feedback-box">
-            <strong id="aiHeader" data-i18n="ai_header">✨ تحليل جيميناي الدلالي فوري:</strong> 
-            <span id="aiText" data-i18n="ai_loading">جاري البحث ومطابقة الرغبات في نابلس ورام الله...</span>
+            <strong data-i18n="aiHeader">✨ البحث الذكي:</strong>
+            <span id="aiText"></span>
           </div>
         </div>
-
-        <!-- شبكة السلع الحية -->
-        <div class="web-items-grid" id="webItemsContainer">
-          <!-- يتم تحميل البطاقات ديناميكياً من الـ JS -->
-        </div>
+        <div class="web-items-grid" id="webItemsContainer" aria-live="polite"></div>
       </div>
 
-      <!-- تبويب 2: فورم إضافة الغرض -->
       <div id="view-add" class="panel-view">
         <form class="web-form" onsubmit="handleWebSubmit(event)">
           <div class="form-group">
-            <label data-i18n="label_have">الغرض المتوفر لديك</label>
-            <input type="text" id="formTitle" placeholder="مثال: كاميرا احترافية غيار عدسة" required />
+            <label for="formTitle" data-i18n="labelHave">الغرض المتوفر لديك</label>
+            <input type="text" id="formTitle" maxlength="120" data-i18n-ph="formTitlePh" placeholder="مثال: كاميرا احترافية مع عدسة إضافية" required />
           </div>
           <div class="form-group">
-            <label data-i18n="label_want">الغرض المطلوب بديله</label>
-            <input type="text" id="formSwap" placeholder="مثال: بلايستيشن 4 أو لابتوب" required />
+            <label for="formSwap" data-i18n="labelWant">الغرض المطلوب بديله</label>
+            <input type="text" id="formSwap" maxlength="120" data-i18n-ph="formSwapPh" placeholder="مثال: بلايستيشن أو لابتوب" required />
           </div>
           <div class="form-group">
-            <label data-i18n="label_city">المدينة المتواجد بها</label>
+            <label for="formLocation" data-i18n="labelCity">المدينة المتواجد بها</label>
             <select id="formLocation">
-              <!-- القيم ستترجم ديناميكياً أو تترك كأسماء مدن ثابته، ويفضل إعطاؤها وسوم ترجمة -->
-              <option value="Nablus" data-i18n="city_nablus">نابلس</option>
-              <option value="Ramallah" data-i18n="city_ramallah">رام الله</option>
-              <option value="Hebron" data-i18n="city_hebron">الخليل</option>
-              <option value="Jenin" data-i18n="city_jenin">جنين</option>
+              <option value="نابلس" data-i18n="city_nablus">نابلس</option>
+              <option value="رام الله" data-i18n="city_ramallah">رام الله</option>
+              <option value="الخليل" data-i18n="city_hebron">الخليل</option>
+              <option value="جنين" data-i18n="city_jenin">جنين</option>
+              <option value="بيت لحم" data-i18n="city_bethlehem">بيت لحم</option>
             </select>
           </div>
           <div class="form-group">
-            <label data-i18n="label_category">تصنيف الغرض (أيقونة تظهر بالسوق)</label>
-            <select id="formIcon">
-              <option value="📷" data-i18n="cat_electronics">كاميرات وإلكترونيات</option>
-              <option value="🚲" data-i18n="cat_sports">رياضة ودراجات</option>
-              <option value="💻" data-i18n="cat_computers">أجهزة حاسوب ولابتوب</option>
-              <option value="📦" data-i18n="cat_others">أخرى</option>
+            <label for="formCategory" data-i18n="labelCat">تصنيف الغرض</label>
+            <select id="formCategory">
+              <option value="إلكترونيات" data-icon="📷" data-i18n="cat_electronics">📷 كاميرات وإلكترونيات</option>
+              <option value="رياضة" data-icon="🚲" data-i18n="cat_sports">🚲 رياضة ودراجات</option>
+              <option value="حاسوب" data-icon="💻" data-i18n="cat_computers">💻 أجهزة حاسوب ولابتوب</option>
+              <option value="موسيقى" data-icon="🎸" data-i18n="cat_music">🎸 آلات موسيقية</option>
+              <option value="أخرى" data-icon="📦" data-i18n="cat_others">📦 أخرى</option>
             </select>
           </div>
-          <button type="submit" class="btn-submit-web" id="btnSubmitWeb" data-i18n="btn_submit">انشر العرض في السوق الحي فوراً 🚀</button>
+          <button type="submit" class="btn-submit-web" id="btnSubmitWeb" data-i18n="btnSubmit">انشر العرض في السوق 🚀</button>
         </form>
       </div>
-
     </div>
-</div>
-<div id="toast" class="toast"></div>
+  </div>
 </section>
 
 <div class="stats">
-  <div class="stat-item fade-in"><span class="stat-num">4.9</span><span class="stat-label" id="stat-lbl1">تقييم المنصة</span></div>
-  <div class="stat-item fade-in"><span class="stat-num">25K+</span><span class="stat-label" id="stat-lbl2">مقايضة ناجحة</span></div>
-  <div class="stat-item fade-in"><span class="stat-num">10K+</span><span class="stat-label" id="stat-lbl3">مستعمل نشط</span></div>
-  <div class="stat-item fade-in"><span class="stat-num">100%</span><span class="stat-label" id="stat-lbl4">مجاني بالكامل</span></div>
+  <div class="stat-item fade-in"><span class="stat-num">4.9</span><span class="stat-label" data-i18n="stat1">تقييم المنصة</span></div>
+  <div class="stat-item fade-in"><span class="stat-num">25K+</span><span class="stat-label" data-i18n="stat2">مقايضة ناجحة</span></div>
+  <div class="stat-item fade-in"><span class="stat-num">10K+</span><span class="stat-label" data-i18n="stat3">مستخدم نشط</span></div>
+  <div class="stat-item fade-in"><span class="stat-num">100%</span><span class="stat-label" data-i18n="stat4">مجاني بالكامل</span></div>
 </div>
 
 <section class="ai-search-section" id="ai-search">
-  <div style="text-align:center; max-width:600px; margin:0 auto;">
-    <span class="section-tag" style="background: var(--green-pale); color: var(--green-main);" id="ai-search-tag">مطابق الصفقات الآلي</span>
-    <h2 class="section-title" id="ai-search-title">🤖 ميزة البحث الذكي بالـ AI</h2>
-    <p class="section-desc" id="ai-search-desc">اكتب جملة بسيطة تشرح فيها ما تملكه وما تبحث عنه، وسيقوم الذكاء الاصطناعي بربطك فوراً بأفضل المقايضات المتوفرة في المدن الفلسطينية.</p>
+  <div class="section-head">
+    <span class="section-tag" data-i18n="aiTag">مطابق الصفقات الآلي</span>
+    <h2 class="section-title" data-i18n="aiTitle">🤖 البحث الذكي بالـ AI</h2>
+    <p class="section-desc" data-i18n="aiDesc">اكتب جملة بسيطة تشرح فيها ما تملكه وما تبحث عنه، وسيربطك الذكاء الاصطناعي بأنسب المقايضات المتوفرة في المدن الفلسطينية.</p>
   </div>
-  
   <div class="ai-search-box fade-in">
     <div class="ai-search-wrapper">
-      <input type="text" id="aiSearchInput" class="ai-search-input" placeholder="مثال: عندي بلايستيشن 4 وبدي أبدله بدراجة هوائية في نابلس..." />
-      <button class="btn-primary" onclick="triggerAISearch()" id="ai-search-btn" style="border-radius: 50px; padding: .7rem 1.8rem;">تحليل بالـ AI</button>
+      <input type="text" id="aiSearchInput" class="ai-search-input" data-i18n-ph="aiPh" placeholder="مثال: عندي بلايستيشن وبدي أبدله بدراجة في نابلس..." onkeydown="if(event.key === 'Enter') triggerAISearch()" />
+      <button class="btn-primary" onclick="triggerAISearch()" id="aiSearchBtn" data-i18n="aiBtn">تحليل بالـ AI</button>
     </div>
-
     <div class="ai-results-container" id="aiResults">
-      <div class="ai-results-title" id="ai-res-title">✨ صفقات مقترحة لك فوراً:</div>
-      <div class="app-card" style="border: 1px solid var(--green-light);">
-        <div class="app-card-thumb">🚲</div>
-        <div class="app-card-info">
-          <div class="app-card-title" id="ai-res-card-t">دراجة هوائية جبلية (صاحب العرض: أحمد من نابلس)</div>
-          <div class="app-card-req" id="ai-res-card-r">المطلوب منه للمقايضة: بلايستيشن 4 أو شاشة ذكية</div>
-          <div class="app-card-meta"><span style="color:var(--green-light); font-weight:700;" id="ai-res-card-m">🎯 تطابق بنسبة 98%</span><button class="btn-action-sm" id="ai-res-card-b" onclick="showToastByLang('تم فتح محادثة المقايضة المباشرة!', 'Barter chat opened!')">ابدأ التبادل الآن</button></div>
-        </div>
-      </div>
+      <div class="ai-results-title" data-i18n="aiResT">✨ صفقات مقترحة لك:</div>
+      <div class="web-items-grid" id="aiResultsGrid" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -573,600 +542,1014 @@
 <section class="features" id="features">
   <div class="features-inner">
     <div>
-      <span class="section-tag" id="feat-tag">المميزات</span>
-      <h2 class="section-title" id="feat-title">لماذا تختار بدّل؟</h2>
-      <p class="section-desc" id="feat-desc">منصة متكاملة تجمع بين المقايضة المباشرة والمجتمع المحلي لتجربة آمنة وسريعة بدون تكاليف مالية.</p>
+      <span class="section-tag" data-i18n="featTag">المميزات</span>
+      <h2 class="section-title" data-i18n="featTitle">لماذا تختار بدّل؟</h2>
+      <p class="section-desc" data-i18n="featDesc">منصة متكاملة تجمع بين المقايضة المباشرة والمجتمع المحلي لتجربة آمنة وسريعة بدون تكاليف مالية.</p>
     </div>
     <div class="features-cards">
       <div class="feat-card highlight">
-        <div class="feat-icon">🤖</div>
-        <h3 id="feat-c1-t">مطابقة ذكية بالـ AI</h3>
-        <p id="feat-c1-d">نظام ذكاء اصطناعي يحلل طلبات المقايضة ويربط أصحاب المصالح تلقائياً وبأعلى دقة.</p>
+        <div class="feat-icon">📷</div>
+        <h3 data-i18n="featC1T">مطابقة بالصور</h3>
+        <p data-i18n="featC1D">صوّر غرضك داخل المحادثة، ويقترح عليك المساعد أغراضاً مشابهة أو أصحاب عروض يريدون غرضاً مثل غرضك.</p>
       </div>
       <div class="feat-card">
         <div class="feat-icon">🔒</div>
-        <h3 id="feat-c2-t">آمن وموثوق</h3>
-        <p id="feat-c2-d">نظام تقييمات واضح ومجتمع محلي لضمان تبادل آمن وناجح للأغراض.</p>
+        <h3 data-i18n="featC2T">آمن وموثوق</h3>
+        <p data-i18n="featC2D">نظام تقييمات واضح ومجتمع محلي لضمان تبادل آمن وناجح للأغراض.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="how-it-works" id="how">
-  <div style="text-align:center; max-width:600px; margin:0 auto;">
-    <span class="section-tag" id="how-tag">كيف يعمل</span>
-    <h2 class="section-title" id="how-title">ثلاث خطوات بسيطة للمقايضة</h2>
+<section id="how">
+  <div class="section-head">
+    <span class="section-tag" data-i18n="howTag">كيف يعمل</span>
+    <h2 class="section-title" data-i18n="howTitle">ثلاث خطوات بسيطة للمقايضة</h2>
   </div>
   <div class="steps">
-    <div class="step"><div class="step-num">١</div><h3 id="step1-t">أضف غرضك</h3><p id="step1-d">ارفع تفاصيل وحالة الغرض الذي تملكه وحدد ماذا تريد بدلاً منه.</p></div>
-    <div class="step"><div class="step-num">٢</div><h3 id="step2-t">تصفح الصفقات</h3><p id="step2-d">اكتشف ما يعرضه الآخرون في مدينتك وتواصل مع صاحب العرض المتوافق.</p></div>
-    <div class="step"><div class="step-num">٣</div><h3 id="step3-t">أتم المقايضة</h3><p id="step3-d">تواصل مباشرة عبر صندوق الرسائل الفوري لتحديد مكان اللقاء والتبادل.</p></div>
+    <div class="step"><div class="step-num">1</div><h3 data-i18n="step1T">أضف غرضك</h3><p data-i18n="step1D">اكتب تفاصيل الغرض الذي تملكه وحدد ماذا تريد بدلاً منه.</p></div>
+    <div class="step"><div class="step-num">2</div><h3 data-i18n="step2T">اعثر على تطابق</h3><p data-i18n="step2D">ابحث بالكلمات أو صوّر غرضك للمساعد ليقترح عليك العروض المناسبة.</p></div>
+    <div class="step"><div class="step-num">3</div><h3 data-i18n="step3T">أتم المقايضة</h3><p data-i18n="step3D">قدّم عرضك لصاحب الغرض واتفقا على مكان اللقاء والتبادل.</p></div>
   </div>
 </section>
 
-<div class="ai-bot-launcher" onclick="toggleAIChat()">🤖</div>
-<div class="ai-chat-window" id="aiChatWindow">
-  <div class="ai-chat-header">
-    <div style="display:flex; align-items:center; gap:.5rem;">
-      <span style="font-size:1.2rem;">🤖</span>
-      <div>
-        <h5 style="font-weight:bold; font-size:.85rem;" id="bot-h-title">مساعد بدّل الذكي</h5>
-        <p style="font-size:.65rem; color:var(--green-light);" id="bot-h-status">متصل ومستعد لمساعدتك</p>
-      </div>
-    </div>
-    <button onclick="toggleAIChat()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">×</button>
-  </div>
-  <div class="ai-chat-messages" id="aiChatMessages">
-    <div class="msg-bubble bot" id="bot-welcome-msg">مرحباً بك! أنا مساعدك الذكي في منصة بدّل. كيف يمكنني مساعدتك في مقايضة أغراضك اليوم بدون مال؟ 🔄</div>
-  </div>
-  <div class="ai-chat-input-area">
-    <input type="text" id="aiChatInputField" class="ai-chat-input" placeholder="اسألني عن كيفية عمل التطبيق..." onkeypress="if(event.key === 'Enter') sendFloatingChatMessage()" />
-    <button class="btn-primary" onclick="sendFloatingChatMessage()" id="bot-send-btn" style="padding:.4rem 1rem; font-size:.8rem; border-radius:50px;">إرسال</button>
+<div class="ai-bot-dock" id="botDock">
+  <button type="button" class="ai-bot-launcher" id="botLauncher" onclick="toggleAIChat()" aria-expanded="false" aria-controls="aiChatWindow" data-i18n-title="botTitle" title="مساعد بدّل الذكي">
+    <span class="launcher-icon bot" aria-hidden="true">🤖</span>
+    <span class="launcher-icon close" aria-hidden="true">✕</span>
+    <span class="ai-bot-badge" aria-hidden="true">1</span>
+  </button>
+  <button type="button" class="ai-bot-label" onclick="toggleAIChat(true)">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span data-i18n="botLabel">اسأل المساعد الذكي</span>
+  </button>
+</div>
+
+<div class="ai-bot-teaser" id="botTeaser" hidden role="status">
+  <button type="button" class="teaser-close" onclick="hideTeaser()" data-i18n-title="close" title="إغلاق">×</button>
+  <p class="teaser-text"><strong data-i18n="teaserTitle">أهلاً! 👋</strong><span data-i18n="teaserText">صوّر غرضك وأنا بقترح عليك أغراض تقدر تبدله فيها.</span></p>
+  <div class="teaser-actions">
+    <button type="button" class="primary" onclick="hideTeaser(); openChatWithImage()" data-i18n="chipPhoto">📷 صوّر غرضي</button>
+    <button type="button" onclick="hideTeaser(); toggleAIChat(true)" data-i18n="teaserAsk">💬 اسأل سؤال</button>
   </div>
 </div>
 
+<div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-labelledby="botTitle">
+  <div class="ai-chat-header">
+    <div class="chat-header-main">
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div>
+        <h5 id="botTitle" data-i18n="botTitle">مساعد بدّل الذكي</h5>
+        <p data-i18n="botStatus">متصل الآن ويرد خلال ثوانٍ</p>
+      </div>
+    </div>
+    <button type="button" class="chat-close" onclick="toggleAIChat(false)" aria-label="Close">×</button>
+  </div>
+  <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite">
+    <div class="msg-bubble bot" data-i18n="botWelcome">أهلاً فيك! صوّر غرضك واكتب هل عندكم شي مشابه أبدله، وأنا بقترح عليك أنسب العروض من السوق.</div>
+    <div class="chat-chips" id="chatChips">
+      <button type="button" class="chat-chip primary" onclick="openChatWithImage()" data-i18n="chipPhoto">📷 صوّر غرضي</button>
+      <button type="button" class="chat-chip" onclick="sendQuickMessage(this)" data-i18n="chipHow">كيف تتم المقايضة؟</button>
+      <button type="button" class="chat-chip" onclick="sendQuickMessage(this)" data-i18n="chipWhat">شو العروض المتوفرة هلأ؟</button>
+    </div>
+  </div>
+  <div class="chat-attachment" id="chatAttachment" hidden>
+    <img id="chatAttachmentThumb" alt="" />
+    <span id="chatAttachmentName"></span>
+    <button type="button" onclick="clearChatImage()" data-i18n-title="removeImage" title="إزالة الصورة">×</button>
+  </div>
+  <div class="ai-chat-input-area">
+    <input type="file" id="aiChatImageInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden onchange="onChatImageSelected()" />
+    <button type="button" class="chat-image-button" onclick="document.getElementById('aiChatImageInput').click()" data-i18n-title="attachImage" title="رفع صورة">📷</button>
+    <input type="text" id="aiChatInputField" class="ai-chat-input" data-i18n-ph="botPh" placeholder="ارفع صورة واكتب طلب المقايضة..." onkeydown="if(event.key === 'Enter') sendFloatingChatMessage()" />
+    <button class="btn-primary chat-send" onclick="sendFloatingChatMessage()" id="botSendBtn" data-i18n="botSend">إرسال</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
 <footer>
-  <p id="footer-text">جميع الحقوق محفوظة © منصة بدّل 2026</p>
+  <p data-i18n="footer">جميع الحقوق محفوظة © منصة بدّل 2026</p>
 </footer>
 
 <script>
-  let itemsData = [
-    { title: "دراجة هوائية ممتازة", swapFor: "تابلت أو شاشة ذكية", location: "نابلس", icon: "🚲", category: "رياضة" },
-    { title: "كاميرا احترافية غيار عدسة", swapFor: "بلايستيشن 4 أو لابتوب", location: "رام الله", icon: "📷", category: "إلكترونيات" }
-  ];
+/*!
+ * baddelPrompt — a styled, accessible replacement for window.prompt()
+ *
+ * Usage (returns a Promise, so use await):
+ *   const value = await baddelPrompt({ title: 'Make an offer', label: 'What will you offer?' });
+ *   // value is the trimmed text, or null if the user cancelled (same as prompt()).
+ *
+ * Options:
+ *   title, message, label, placeholder, defaultValue, hint, icon
+ *   confirmText, cancelText, busyText
+ *   required (default true), requiredMessage, maxLength (default 200)
+ *   item: { image, title, subtitle, meta }   optional preview card
+ *   onConfirm: async (value) => {}           optional; throw an Error to show its
+ *                                            message and keep the modal open
+ *
+ * Uses the app's CSS variables (--green-main, --white, ...) with fallbacks,
+ * follows the page direction (rtl/ltr) and body.dark-mode automatically.
+ */
+(function () {
+  const STYLE_ID = 'baddel-prompt-styles';
+  const CSS = `
+  .bp-dialog {
+    margin: auto; padding: 0; border: none; background: transparent; overflow: visible;
+    width: min(460px, calc(100vw - 2rem)); max-width: none; max-height: none;
+    color: var(--text-dark, #1a2e1f); font-family: inherit;
+  }
+  .bp-dialog::backdrop { background: rgba(12, 36, 22, .5); backdrop-filter: blur(4px); animation: bp-fade .2s ease-out; }
+  .bp-card {
+    background: var(--white, #fff); border: 1px solid var(--green-pale, #d8f3dc);
+    border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px rgba(10, 40, 25, .28);
+    animation: bp-in .24s cubic-bezier(.2, .9, .3, 1.15);
+  }
+  .bp-dialog.bp-closing .bp-card { animation: bp-out .16s ease-in forwards; }
+  .bp-dialog.bp-closing::backdrop { animation: bp-fade .16s ease-in reverse forwards; }
 
-  let currentLang = 'ar';
-  
+  .bp-head { display: flex; align-items: flex-start; gap: .9rem; padding: 1.4rem 1.4rem .2rem; }
+  .bp-icon {
+    width: 46px; height: 46px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center;
+    font-size: 1.35rem; background: var(--green-pale, #d8f3dc);
+  }
+  .bp-titles { min-width: 0; padding-top: .15rem; }
+  .bp-titles h2 { font-size: 1.15rem; font-weight: 800; line-height: 1.35; color: var(--green-dark, #1a4a2e); }
+  .bp-titles p { font-size: .88rem; line-height: 1.55; color: var(--text-light, #6b8f74); margin-top: .2rem; }
+  .bp-close {
+    margin-inline-start: auto; flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px;
+    border: none; background: transparent; color: var(--text-light, #6b8f74);
+    font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background .15s, color .15s;
+  }
+  .bp-close:hover { background: var(--green-bg, #f0f9f2); color: var(--text-dark, #1a2e1f); }
 
-  function renderItems() {
-    const container = document.getElementById('webItemsContainer');
-    if (!container) return; // حماية في حال عدم تحميل العنصر بعد
-    container.innerHTML = '';
-    
-    itemsData.forEach(item => {
-      // ترجمة التصنيف والطلب ديناميكياً داخل الكارد حسب اللغة الحالية للموقع
-      let displayCategory = item.category;
-      let displaySwapLabel = currentLang === 'ar' ? 'طلب التبديل:' : 'Wanted Swap:';
-      let displayActionBtn = currentLang === 'ar' ? 'تقديم عرض' : 'Make Offer';
-      let loc = item.location;
+  .bp-form { display: block; }
+  .bp-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 1.4rem 1.3rem; }
 
-      if (currentLang === 'en') {
-        if(item.category === 'رياضة' || item.category === 'Sports') displayCategory = 'Sports';
-        if(item.category === 'إلكترونيات' || item.category === 'Electronics') displayCategory = 'Electronics';
-        if(item.location === 'نابلس') loc = 'Nablus';
-        if(item.location === 'رام الله') loc = 'Ramallah';
-        if(item.location === 'الخليل') loc = 'Hebron';
-        if(item.location === 'جنين') loc = 'Jenin';
-      } else {
-        if(item.category === 'Sports') displayCategory = 'رياضة';
-        if(item.category === 'Electronics') displayCategory = 'إلكترونيات';
+  .bp-item {
+    display: flex; align-items: center; gap: .85rem; padding: .7rem;
+    background: var(--green-bg, #f0f9f2); border: 1px solid var(--green-pale, #d8f3dc); border-radius: 14px;
+  }
+  .bp-item img { width: 64px; height: 64px; flex-shrink: 0; border-radius: 10px; object-fit: cover; background: var(--green-pale, #d8f3dc); }
+  .bp-item-copy { min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+  .bp-item-copy strong { font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bp-item-copy span { font-size: .8rem; color: var(--text-mid, #3d5a45); }
+  .bp-item-copy .bp-item-meta { color: var(--text-light, #6b8f74); }
+
+  .bp-field { display: flex; flex-direction: column; gap: .45rem; }
+  .bp-field label { font-size: .92rem; font-weight: 700; color: var(--text-dark, #1a2e1f); }
+  .bp-input {
+    width: 100%; padding: .85rem 1rem; font: inherit; font-size: 1rem;
+    color: var(--text-dark, #1a2e1f); background: var(--input-bg, #f8fafc);
+    border: 1.5px solid var(--green-pale, #d8f3dc); border-radius: 12px; outline: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .bp-input::placeholder { color: var(--text-light, #6b8f74); opacity: .8; }
+  .bp-input:focus { border-color: var(--green-main, #2d6a4f); box-shadow: 0 0 0 4px rgba(64, 145, 108, .18); background: var(--white, #fff); }
+  .bp-input[aria-invalid="true"] { border-color: #d9534f; box-shadow: 0 0 0 4px rgba(217, 83, 79, .14); }
+  .bp-input:disabled { opacity: .7; }
+  .bp-row { display: flex; justify-content: space-between; gap: 1rem; font-size: .78rem; color: var(--text-light, #6b8f74); }
+  .bp-counter { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .bp-error { display: none; align-items: center; gap: .4rem; font-size: .82rem; color: #c9302c; }
+  .bp-error.bp-show { display: flex; }
+  .bp-shake { animation: bp-shake .32s ease-in-out; }
+
+  .bp-actions {
+    display: flex; justify-content: flex-end; gap: .6rem; padding: 1rem 1.4rem;
+    background: var(--green-bg, #f0f9f2); border-top: 1px solid var(--green-pale, #d8f3dc);
+  }
+  .bp-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-width: 110px; padding: .7rem 1.4rem; border-radius: 50px; font: inherit;
+    font-size: .92rem; font-weight: 700; cursor: pointer; transition: background .15s, transform .1s, opacity .15s;
+  }
+  .bp-btn:active { transform: scale(.97); }
+  .bp-btn:disabled { cursor: wait; opacity: .75; transform: none; }
+  .bp-btn-ghost { background: transparent; color: var(--text-mid, #3d5a45); border: 1.5px solid var(--green-pale, #d8f3dc); }
+  .bp-btn-ghost:hover { background: var(--green-pale, #d8f3dc); }
+  .bp-btn-primary { background: var(--green-main, #2d6a4f); color: #fff; border: 1.5px solid transparent; box-shadow: 0 4px 14px rgba(45, 106, 79, .3); }
+  .bp-btn-primary:hover { background: var(--green-dark, #1a4a2e); }
+  body.dark-mode .bp-btn-primary { background: var(--green-light, #74c69d); color: #121212; }
+  body.dark-mode .bp-btn-primary:hover { background: #8fd4b0; }
+  .bp-spinner {
+    width: 15px; height: 15px; border-radius: 50%; border: 2px solid currentColor; border-inline-end-color: transparent;
+    animation: bp-spin .7s linear infinite; display: none;
+  }
+  .bp-busy .bp-spinner { display: inline-block; }
+  .bp-dialog :focus-visible { outline: 2px solid var(--green-light, #74c69d); outline-offset: 2px; }
+
+  @keyframes bp-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes bp-out { to { opacity: 0; transform: translateY(8px) scale(.98); } }
+  @keyframes bp-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bp-spin { to { transform: rotate(360deg); } }
+  @keyframes bp-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  /* Phones: slide up from the bottom like a sheet */
+  @media (max-width: 520px) {
+    .bp-dialog { width: 100%; margin: auto 0 0; }
+    .bp-card { border-radius: 22px 22px 0 0; border-bottom: none; }
+    .bp-actions { flex-direction: column-reverse; padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+    .bp-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bp-card, .bp-dialog::backdrop, .bp-shake, .bp-dialog.bp-closing .bp-card { animation: none !important; }
+  }`;
+
+  let uid = 0;
+
+  function injectStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = CSS;
+    document.head.appendChild(style);
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function isRTL() {
+    return (document.documentElement.getAttribute('dir') || document.body.getAttribute('dir') || 'ltr') === 'rtl';
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function baddelPrompt(options = {}) {
+    injectStyles();
+    const rtl = isRTL();
+    const o = Object.assign({
+      title: rtl ? 'أدخل قيمة' : 'Enter a value',
+      message: '',
+      label: '',
+      placeholder: '',
+      defaultValue: '',
+      hint: '',
+      icon: '🔄',
+      confirmText: rtl ? 'تأكيد' : 'OK',
+      cancelText: rtl ? 'إلغاء' : 'Cancel',
+      busyText: rtl ? 'جاري الإرسال...' : 'Sending...',
+      required: true,
+      requiredMessage: rtl ? 'هذا الحقل مطلوب.' : 'This field is required.',
+      maxLength: 200,
+      item: null,
+      onConfirm: null,
+    }, options);
+
+    return new Promise(resolve => {
+      const id = `bp-${++uid}`;
+      const previousFocus = document.activeElement;
+      let settled = false;
+      let busy = false;
+
+      // ── Build DOM (textContent only, so user data can never inject HTML) ──
+      const dialog = el('dialog', 'bp-dialog');
+      dialog.dir = rtl ? 'rtl' : 'ltr';
+      dialog.setAttribute('aria-labelledby', `${id}-title`);
+      if (o.message) dialog.setAttribute('aria-describedby', `${id}-msg`);
+
+      const card = el('div', 'bp-card');
+      const form = el('form', 'bp-form');
+      form.noValidate = true;
+
+      const head = el('div', 'bp-head');
+      const icon = el('div', 'bp-icon', o.icon);
+      icon.setAttribute('aria-hidden', 'true');
+      const titles = el('div', 'bp-titles');
+      const title = el('h2', '', o.title);
+      title.id = `${id}-title`;
+      titles.appendChild(title);
+      if (o.message) {
+        const msg = el('p', '', o.message);
+        msg.id = `${id}-msg`;
+        titles.appendChild(msg);
+      }
+      const closeBtn = el('button', 'bp-close', '×');
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', o.cancelText);
+      head.append(icon, titles, closeBtn);
+
+      const body = el('div', 'bp-body');
+
+      if (o.item) {
+        const preview = el('div', 'bp-item');
+        if (o.item.image && /^(https?:|data:image\/)/i.test(o.item.image)) {
+          const img = el('img');
+          img.src = o.item.image;
+          img.alt = '';
+          img.onerror = () => img.remove();
+          preview.appendChild(img);
+        }
+        const copy = el('div', 'bp-item-copy');
+        if (o.item.title) copy.appendChild(el('strong', '', o.item.title));
+        if (o.item.subtitle) copy.appendChild(el('span', '', o.item.subtitle));
+        if (o.item.meta) copy.appendChild(el('span', 'bp-item-meta', o.item.meta));
+        preview.appendChild(copy);
+        body.appendChild(preview);
       }
 
-      container.innerHTML += `
-        <div class="web-card">
-          <div class="card-meta">
-            <span class="card-badge">${item.icon} ${displayCategory || 'Items'}</span>
-          </div>
-          <div class="card-title">${item.title}</div>
-          <div class="card-swap">${displaySwapLabel} <strong>${item.swapFor}</strong></div>
-          <div class="card-footer">
-            <span class="card-location">📍 ${loc}</span>
-            <button class="btn-card-action" onclick="triggerTrade()">${displayActionBtn}</button>
-          </div>
-        </div>
-      `;
+      const field = el('div', 'bp-field');
+      const input = el('input', 'bp-input');
+      input.type = 'text';
+      input.id = `${id}-input`;
+      input.autocomplete = 'off';
+      input.placeholder = o.placeholder;
+      input.value = o.defaultValue;
+      if (o.maxLength) input.maxLength = o.maxLength;
+      if (o.label) {
+        const label = el('label', '', o.label);
+        label.htmlFor = input.id;
+        field.appendChild(label);
+      } else {
+        input.setAttribute('aria-labelledby', title.id);
+      }
+      const row = el('div', 'bp-row');
+      const hint = el('span', '', o.hint);
+      const counter = el('span', 'bp-counter');
+      row.append(hint, counter);
+      const error = el('div', 'bp-error');
+      error.id = `${id}-err`;
+      error.setAttribute('role', 'alert');
+      input.setAttribute('aria-describedby', error.id);
+      field.append(input, row, error);
+      body.appendChild(field);
+
+      const actions = el('div', 'bp-actions');
+      const cancelBtn = el('button', 'bp-btn bp-btn-ghost', o.cancelText);
+      cancelBtn.type = 'button';
+      const confirmBtn = el('button', 'bp-btn bp-btn-primary');
+      confirmBtn.type = 'submit';
+      const spinner = el('span', 'bp-spinner');
+      spinner.setAttribute('aria-hidden', 'true');
+      const confirmLabel = el('span', '', o.confirmText);
+      confirmBtn.append(spinner, confirmLabel);
+      actions.append(cancelBtn, confirmBtn);
+
+      form.append(head, body, actions);
+      card.appendChild(form);
+      dialog.appendChild(card);
+
+      // ── Behaviour ──
+      function updateCounter() {
+        counter.textContent = o.maxLength ? `${input.value.length} / ${o.maxLength}` : '';
+      }
+
+      function showError(message) {
+        error.textContent = '';
+        error.append(el('span', '', '⚠'), el('span', '', message));
+        error.classList.add('bp-show');
+        input.setAttribute('aria-invalid', 'true');
+        input.classList.remove('bp-shake');
+        void input.offsetWidth; // restart the shake animation
+        input.classList.add('bp-shake');
+        input.focus();
+      }
+
+      function clearError() {
+        error.classList.remove('bp-show');
+        error.textContent = '';
+        input.setAttribute('aria-invalid', 'false');
+      }
+
+      function setBusy(state) {
+        busy = state;
+        confirmBtn.classList.toggle('bp-busy', state);
+        confirmBtn.disabled = state;
+        cancelBtn.disabled = state;
+        closeBtn.disabled = state;
+        input.disabled = state;
+        confirmLabel.textContent = state ? o.busyText : o.confirmText;
+      }
+
+      function finish(value) {
+        if (settled) return;
+        settled = true;
+        const done = () => {
+          if (dialog.open) dialog.close();
+          dialog.remove();
+          if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+          resolve(value);
+        };
+        if (prefersReducedMotion()) return done();
+        dialog.classList.add('bp-closing');
+        setTimeout(done, 160);
+      }
+
+      function cancel() {
+        if (!busy) finish(null);
+      }
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (busy) return;
+        const value = input.value.trim();
+        if (o.required && !value) return showError(o.requiredMessage);
+        clearError();
+        if (typeof o.onConfirm !== 'function') return finish(value);
+        setBusy(true);
+        try {
+          await o.onConfirm(value);
+          finish(value);
+        } catch (err) {
+          setBusy(false);
+          showError((err && err.message) || String(err));
+        }
+      });
+
+      input.addEventListener('input', () => { clearError(); updateCounter(); });
+      cancelBtn.addEventListener('click', cancel);
+      closeBtn.addEventListener('click', cancel);
+      dialog.addEventListener('cancel', event => { event.preventDefault(); cancel(); }); // Esc key
+      dialog.addEventListener('click', event => { if (event.target === dialog) cancel(); }); // backdrop
+
+      updateCounter();
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      input.focus();
+      input.select();
     });
   }
 
-  function switchView(viewName) {
-    document.querySelectorAll('.panel-view').forEach(v => v.classList.remove('active'));
-    document.querySelectorAll('.panel-tab-btn').forEach(b => b.classList.remove('active'));
-    
-    if(viewName === 'explore') {
-      document.getElementById('view-explore').classList.add('active');
-      document.getElementById('tab-explore').classList.add('active');
-    } else {
-      document.getElementById('view-add').classList.add('active');
-      document.getElementById('tab-add').classList.add('active');
-    }
-  }
+  window.baddelPrompt = baddelPrompt;
+})();
+</script>
 
-  function simulateAISearch() {
-    const query = document.getElementById('webSearchInput').value;
-    const aiBlock = document.getElementById('aiBlock');
-    const aiText = document.getElementById('aiText');
-    
-    if(query.trim().length > 2) {
-      aiBlock.style.display = 'block';
-      if (currentLang === 'ar') {
-        aiText.textContent = `جاري مطابقة طلبك ("${query}") مع قاعدة البيانات دلالياً لتوفير صفقات تبادل عادلة بفلسطين...`;
-      } else {
-        aiText.textContent = `Matching your request ("${query}") semantically with our database to provide fair barter deals in Palestine...`;
-      }
-    } else {
-      aiBlock.style.display = 'none';
-    }
-  }
-// 🌟 تعريف رابط الباك إند الخاص بكِ على Codespaces (بناءً على رابط بورت 3000 المفتوح لديكِ)
-const BACKEND_URL = "https://fuzzy-space-barnacle-r4wr5j75rx9hxqqg-5000.app.github.dev";
+<script>
+  // ── Backend URL: same origin when Flask serves the page, Codespaces port 5000, else local ──
+  const BACKEND_URL = window.BADDEL_API_URL || (
+    location.port === '5000' ? location.origin
+    : location.hostname.endsWith('.app.github.dev')
+      ? `https://${location.hostname.replace(/-\d+\.app\.github\.dev$/, '-5000.app.github.dev')}`
+      : 'http://127.0.0.1:5000'
+  );
+  const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+  const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
-function handleWebSubmit(e) {
-  e.preventDefault();
-  const iconSelect = document.getElementById('formIcon');
-  const selectedText = iconSelect.options[iconSelect.selectedIndex].text;
-  
-  // 1. تجميع البيانات الأصلية من الـ Form
-  const newItem = {
-    title: document.getElementById('formTitle').value,
-    swapFor: document.getElementById('formSwap').value,
-    location: document.getElementById('formLocation').value,
-    icon: iconSelect.value,
-    category: currentLang === 'ar' ? selectedText.split(' ')[1] : selectedText.split(' ')[0],
-    desc: "خالية من الخدوش واستخدام خفيف جداً ونظيف", // حقل افتراضي ليتناسب مع الداتابيس
-    user: "مستخدم مبادر"
-  };
-
-  // 2. إرسال البيانات فوراً للباك إند ليتم تخزينها في MongoDB Atlas
-  fetch(`${BACKEND_URL}/api/items`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(newItem)
-  })
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("فشل في الاتصال بالسيرفر وحفظ الغرض");
-    }
-    return response.json();
-  })
-  .then(savedItem => {
-    // 3. عند نجاح الحفظ في الداتابيس، نقوم بتحديث الـ Array محلياً وعرضه
-    // نستخدم الكائن العائد من السيرفر 'savedItem' لأنه يحتوي على الـ _id الحقيقي من المونجو
-    itemsData.unshift(savedItem); 
-    renderItems();
-    
-    // إشعار النجاح حسب اللغة المحددة
-    if (currentLang === 'ar') {
-      showToast("📢 رائع! تم حفظ ونشر عرضك في قاعدة البيانات بنجاح، وسيظهر للمستخدمين دلالياً!");
-    } else {
-      showToast("📢 Awesome! Your offer has been saved to the database successfully and will match semantically!");
-    }
-
-    // 4. تفريغ الحقول والعودة لصفحة الاستكشاف
-    document.getElementById('formTitle').value = '';
-    document.getElementById('formSwap').value = '';
-    switchView('explore');
-  })
-  .catch(error => {
-    console.error("Error creating item:", error);
-    showToast(currentLang === 'ar' ? "❌ فشل نشر العرض، تأكدي من تشغيل السيرفر!" : "❌ Failed to publish, check server connection!");
-  });
-}
-
-function triggerTrade(itemId, itemTitle, ownerName) {
-  // 1. تجميع بيانات عرض المقايضة الجديد
-  const tradeData = {
-    item_id: itemId || "64c5909d...", // معرّف السلعة الأصلية من الداتابيس
-    item_title: itemTitle || "شاشة كمبيوتر", 
-    owner_name: ownerName || "صاحب السلعة",
-    offerer_name: "مستخدم مبادر", // اسم الشخص الذي ضغط على الزر ليقدم عرضاً
-    offered_item: "عرض مقايضة مقترح" 
-  };
-
-  // 2. إرسال طلب لإنشاء عرض معلق (Pending Trade) في مجموعة الـ trades الجديدة
-  fetch(`${BACKEND_URL}/api/trades`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(tradeData)
-  })
-  .then(response => response.json())
-  .then(data => {
-    console.log("تم تسجيل طلب المقايضة بالباك إند:", data);
-    
-    // 3. إظهار رسالة التوجيه لغرف الدردشة
-    if (currentLang === 'ar') {
-      showToast("💬 تم إرسال طلبك! سيتم فتح غرف دردشة مباشرة وآمنة للاتفاق على المقايضة فوراً!");
-    } else {
-      showToast("💬 Offer sent! Secure live chatrooms will be opened instantly to finalize the swap!");
-    }
-  })
-  .catch(error => {
-    console.error("Error triggering trade:", error);
-  });
-}
-  // function handleWebSubmit(e) {
-  //   e.preventDefault();
-  //   const iconSelect = document.getElementById('formIcon');
-  //   const selectedText = iconSelect.options[iconSelect.selectedIndex].text;
-    
-  //   const newItem = {
-  //     title: document.getElementById('formTitle').value,
-  //     swapFor: document.getElementById('formSwap').value,
-  //     location: document.getElementById('formLocation').value,
-  //     icon: iconSelect.value,
-  //     category: currentLang === 'ar' ? selectedText.split(' ')[1] : selectedText.split(' ')[0]
-  //   };
-    
-  //   itemsData.unshift(newItem); 
-  //   renderItems();
-    
-  //   if (currentLang === 'ar') {
-  //     showToast("📢 رائع! تم نشر عرضك في لوحة التحكم بنجاح، وسيظهر للمستخدمين المهتمين دلالياً!");
-  //   } else {
-  //     showToast("📢 Awesome! Your offer has been published successfully and will match with interested users semantically!");
-  //   }
-    
-  //   document.getElementById('formTitle').value = '';
-  //   document.getElementById('formSwap').value = '';
-  //   switchView('explore');
-  // }
-
-  // function triggerTrade() {
-  //   if (currentLang === 'ar') {
-  //     showToast("💬 سيتم فتح غرف دردشة مباشرة وآمنة للاتفاق على المقايضة فوراً!");
-  //   } else {
-  //     showToast("💬 Secure live chatrooms will be opened instantly to finalize the swap!");
-  //   }
-  // }
-
- 
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg; 
-    t.style.display = 'block';
-    setTimeout(() => t.style.display = 'none', 4500);
-  }
-
-  window.onload = renderItems;
-  
   const translations = {
     ar: {
-      dir: "rtl", langBtn: "English", logo: "بدّل", navFeat: "المميزات", navHow: "كيف يعمل", navSearch: "البحث الذكي", navSim: "جرب التطبيق", navCta: "جرب التطبيق بالأسفل", heroBadge: "محرك مقايضة مدعوم بالذكاء الاصطناعي",
+      dir: 'rtl', pageTitle: 'بدّل - Baddel', langBtn: 'English', logo: 'بدّل', themeTitle: 'تبديل الوضع الداكن',
+      navFeat: 'المميزات', navHow: 'كيف يعمل', navSearch: 'البحث الذكي', navSim: 'جرب التطبيق', navCta: 'جرب التطبيق',
+      heroBadge: 'محرك مقايضة مدعوم بالذكاء الاصطناعي',
       heroTitle: '<span class="accent">بدّل</span> أغراضك<br />بذكاء وبدون <span class="money">مال</span>',
-      heroDesc: "منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده في فلسطين. تصفح، أضف إعلانك، ودردش فوراً من الشاشة المجاورة كأنك داخل التطبيق تماماً!",
-      heroBtn: "جرب البحث الذكي بالذكاء الاصطناعي ↓",
-      
-      // نصوص الـ Web Interactive Panel الجديدة بالعربي
-      webTabExplore: "🔍 استكشاف السوق الحي",
-      webTabAdd: "➕ أضف غرضاً جديداً",
-      webSearchPh: "ابحث عن مقتنيات، مدن، أو اكتب طلبك بالعامية للـ AI...",
-      webAiHeader: "✨ تحليل جيميناي الدلالي فوري:",
-      webAiLoading: "جاري البحث ومطابقة الرغبات في نابلس ورام الله...",
-      webLabelHave: "الغرض المتوفر لديك",
-      webLabelWant: "الغرض المطلوب بديله",
-      webLabelCity: "المدينة المتواجد بها",
-      webLabelCat: "تصنيف الغرض (أيقونة تظهر بالسوق)",
-      webFormTitlePh: "مثال: كاميرا احترافية غيار عدسة",
-      webFormSwapPh: "مثال: بلايستيشن 4 أو لابتوب",
-      webBtnSubmit: "انشر العرض في السوق الحي فوراً 🚀",
-
-      simHomeT: "🔍 استكشف المقايضات", simSearchPh: "ابحث عن غرض، مدينة...", simItem1T: "دراجة هوائية ممتازة", simItem1R: "المطلوب: تابلت أو شاشة ذكية", simItem1L: "📍 نابلس", simItem2T: "كاميرا احترافية غيار عدسة", simItem2R: "المطلوب: بلايستيشن 4 أو لابتوب", simItem2L: "📍 رام الله", simOfferBtn: "تقديم عرض",
-      simAddT: "➕ أضف غرضاً جديداً", simAddL1: "ما هو الغرض الذي تملكه؟", simAddP1: "مثال: ساعة ذكية، لابتوب...", simAddL2: "ماذا تريد بدلاً منه للمقايضة？", simAddP2: "مثال: هاتف آيفون...", simAddL3: "المدينة", simAddBtn: "انشر غرضك الآن",
-      simMsgT: "💬 صندوق المحادثات", simAvChar: "أ", simChatN: "أحمد محمود", simChatM: "هل الدراجة الهوائية متوفرة؟", simChatTime: "٢ د", navItemHome: "الرئيسية", navItemAdd: "إضافة غرض", navItemMsg: "رسائلي",
-      stat1: "تقييم المنصة", stat2: "مقايضة ناجحة", stat3: "مستعمل نشط", stat4: "مجاني بالكامل",
-      aiTag: "مطابق الصفقات الآلي", aiTitle: "🤖 ميزة البحث الذكي بالـ AI", aiDesc: "اكتب جملة بسيطة تشرح فيها ما تملكه وما تبحث عنه، وسيقوم الذكاء الاصطناعي بربطك فوراً بأفضل المقايضات المتوفرة في المدن الفلسطينية.",
-      aiPh: "مثال: عندي بلايستيشن 4 وبدي أبدله بدراجة هوائية في نابلس...", aiBtn: "تحليل بالـ AI", aiResT: "✨ صفقات مقترحة لك فوراً:", aiResCardT: "دراجة هوائية جبلية (صاحب العرض: أحمد من نابلس)", aiResCardR: "المطلوب منه للمقايضة: بلايستيشن 4 أو شاشة ذكية", aiResCardM: "🎯 تطابق بنسبة 98%", aiResCardB: "ابدأ التبادل الآن",
-      featTag: "المميزات", featTitle: "لماذا تختار بدّل؟", featDesc: "منصة متكاملة تجمع بين المقايضة المباشرة والمجتمع المحلي لتجربة آمنة وسريعة بدون تكاليف مالية.",
-      featC1T: "مطابقة ذكية بالـ AI", featC1D: "نظام ذكاء اصطناعي يحلل طلبات المقايضة ويربط أصحاب المصالح تلقائياً وبأعلى دقة.", featC2T: "آمن وموثوق", featC2D: "نظام تقييمات واضح ومجتمع محلي لضمان تبادل آمن وناجح للأغراض.",
-      howTag: "كيف يعمل", howTitle: "ثلاث خطوات بسيطة للمقايضة", step1T: "أضف غرضك", step1D: "ارفع تفاصيل وحالة الغرض الذي تملكه وحدد ماذا تريد بدلاً منه.", step2T: "تصفح الصفقات", step2D: "اكتشف ما يعرضه الآخرون في مدينتك وتواصل مع صاحب العرض المتوافق.", step3T: "أتم المقايضة", step3D: "تواصل مباشرة عبر صندوق الرسائل الفوري لتحديد مكان اللقاء والتبادل.",
-      botTitle: "مساعد بدّل الذكي", botStatus: "متصل ومستعد لمساعدتك", botWelcome: "مرحباً بك! أنا مساعدك الذكي في منصة بدّل. كيف يمكنني مساعدتك في مقايضة أغراضك اليوم بدون مال؟ 🔄", botPh: "اسألني عن كيفية عمل التطبيق...", botSend: "إرسال", footer: "جميع الحقوق محفوظة © منصة بدّل 2026"
+      heroDesc: 'منصة ذكية تتيح لك مقايضة ما لا تحتاجه بما تريده في فلسطين. تصفح السوق، أضف غرضك، أو صوّر غرضك واسأل المساعد عن شيء مشابه تبدله به.',
+      heroBtn: '📷 صوّر غرضك واعثر على بديل',
+      tabExplore: '🔍 استكشاف السوق الحي', tabAdd: '➕ أضف غرضاً جديداً',
+      webSearchPh: 'ابحث عن غرض أو مدينة، أو اكتب طلبك بالعامية...', cameraTitle: 'ابحث بصورة غرضك',
+      aiHeader: '✨ البحث الذكي:', aiSearching: 'أفهم طلبك وأطابقه مع السوق...', aiFound: 'لقيت {n} عرض مناسب لطلبك.',
+      aiNone: 'ما في عروض مطابقة حالياً، جرّب كلمات ثانية أو أضف غرضك.', aiFallback: 'البحث الذكي غير متاح الآن، هذه نتائج البحث العادي.',
+      labelHave: 'الغرض المتوفر لديك', labelWant: 'الغرض المطلوب بديله', labelCity: 'المدينة المتواجد بها', labelCat: 'تصنيف الغرض',
+      formTitlePh: 'مثال: كاميرا احترافية مع عدسة إضافية', formSwapPh: 'مثال: بلايستيشن أو لابتوب', btnSubmit: 'انشر العرض في السوق 🚀',
+      city_nablus: 'نابلس', city_ramallah: 'رام الله', city_hebron: 'الخليل', city_jenin: 'جنين', city_bethlehem: 'بيت لحم',
+      cat_electronics: '📷 كاميرات وإلكترونيات', cat_sports: '🚲 رياضة ودراجات', cat_computers: '💻 أجهزة حاسوب ولابتوب', cat_music: '🎸 آلات موسيقية', cat_others: '📦 أخرى',
+      stat1: 'تقييم المنصة', stat2: 'مقايضة ناجحة', stat3: 'مستخدم نشط', stat4: 'مجاني بالكامل',
+      aiTag: 'مطابق الصفقات الآلي', aiTitle: '🤖 البحث الذكي بالـ AI',
+      aiDesc: 'اكتب جملة بسيطة تشرح فيها ما تملكه وما تبحث عنه، وسيربطك الذكاء الاصطناعي بأنسب المقايضات المتوفرة في المدن الفلسطينية.',
+      aiPh: 'مثال: عندي بلايستيشن وبدي أبدله بدراجة في نابلس...', aiBtn: 'تحليل بالـ AI', aiBtnBusy: 'جاري التحليل...', aiResT: '✨ صفقات مقترحة لك:',
+      featTag: 'المميزات', featTitle: 'لماذا تختار بدّل؟', featDesc: 'منصة متكاملة تجمع بين المقايضة المباشرة والمجتمع المحلي لتجربة آمنة وسريعة بدون تكاليف مالية.',
+      featC1T: 'مطابقة بالصور', featC1D: 'صوّر غرضك داخل المحادثة، ويقترح عليك المساعد أغراضاً مشابهة أو أصحاب عروض يريدون غرضاً مثل غرضك.',
+      featC2T: 'آمن وموثوق', featC2D: 'نظام تقييمات واضح ومجتمع محلي لضمان تبادل آمن وناجح للأغراض.',
+      howTag: 'كيف يعمل', howTitle: 'ثلاث خطوات بسيطة للمقايضة',
+      step1T: 'أضف غرضك', step1D: 'اكتب تفاصيل الغرض الذي تملكه وحدد ماذا تريد بدلاً منه.',
+      step2T: 'اعثر على تطابق', step2D: 'ابحث بالكلمات أو صوّر غرضك للمساعد ليقترح عليك العروض المناسبة.',
+      step3T: 'أتم المقايضة', step3D: 'قدّم عرضك لصاحب الغرض واتفقا على مكان اللقاء والتبادل.',
+      botTitle: 'مساعد بدّل الذكي', botStatus: 'متصل الآن ويرد خلال ثوانٍ', botLabel: 'اسأل المساعد الذكي', close: 'إغلاق',
+      teaserTitle: 'أهلاً! 👋', teaserText: 'صوّر غرضك وأنا بقترح عليك أغراض تقدر تبدله فيها.', teaserAsk: '💬 اسأل سؤال',
+      chipPhoto: '📷 صوّر غرضي', chipHow: 'كيف تتم المقايضة؟', chipWhat: 'شو العروض المتوفرة هلأ؟',
+      botWelcome: 'أهلاً فيك! صوّر غرضك واكتب هل عندكم شي مشابه أبدله، وأنا بقترح عليك أنسب العروض من السوق.',
+      botPh: 'ارفع صورة واكتب طلب المقايضة...', botSend: 'إرسال', attachImage: 'رفع صورة', removeImage: 'إزالة الصورة', uploadedAlt: 'الصورة المرفوعة',
+      defaultImagePrompt: 'هل لديكم شيء مشابه أستطيع مقايضته؟', chatChecking: 'أفحص الصورة والعروض المتاحة...', chatThinking: 'أكتب الرد...',
+      chatError: 'تعذر الاتصال بالخادم، تأكد أنه يعمل وحاول مرة أخرى.', imageTooBig: 'حجم الصورة أكبر من 8 ميغابايت، اختر صورة أصغر.', imageType: 'اختر صورة بصيغة JPG أو PNG أو WEBP.',
+      swapLabel: 'طلب التبديل:', makeOffer: 'تقديم عرض', itemsFallback: 'غرض متاح', emptyItems: 'لا توجد أغراض مطابقة. جرّب بحثاً آخر أو أضف غرضك.',
+      loadFail: 'تعذر تحميل أغراض السوق، تأكد من تشغيل الخادم.', publishOk: '📢 تم نشر غرضك في السوق!', publishFail: '❌ فشل نشر العرض، تأكد من تشغيل الخادم.',
+      offerTitle: 'قدّم عرض مقايضة', offerSubtitle: 'سيصل عرضك مباشرة إلى صاحب الغرض.', offerPrompt: 'ما الغرض الذي تعرضه مقابل {title}؟', offerLabel: 'ماذا تعرض مقابله؟', offerPh: 'مثال: بلايستيشن مع يدين تحكم',
+      offerHint: 'صاحب الغرض يبحث عن: {wants}', offerCancel: 'إلغاء', offerSend: 'أرسل العرض', offerSending: 'جاري الإرسال...',
+      offerEmpty: 'اكتب الغرض الذي تريد عرضه أولاً.', offerOk: '💬 تم إرسال عرضك لصاحب الغرض!', offerFail: '❌ تعذر إرسال العرض: {error}',
+      enterQuery: 'اكتب ما تبحث عنه أولاً.', darkOn: 'تم تفعيل الوضع الداكن 🌙', lightOn: 'تم تفعيل الوضع المضيء ☀️',
+      defaultDesc: 'خالية من الخدوش واستخدام خفيف جداً ونظيف', defaultUser: 'مستخدم مبادر',
+      footer: 'جميع الحقوق محفوظة © منصة بدّل 2026'
     },
     en: {
-      dir: "ltr", langBtn: "العربية", logo: "Baddel", navFeat: "Features", navHow: "How it Works", navSearch: "AI Search", navSim: "Try App", navCta: "Try App Below", heroBadge: "AI-Powered Barter Engine",
-      heroTitle: '<span class="accent">Swap</span> Your Items<br />Smartly with <span class="money">Zero Cash</span>',
-      heroDesc: "A smart platform that allows you to exchange what you don't need for what you want in Palestine. Browse, add listings, and chat directly from the interactive screen!",
-      heroBtn: "Try Smart AI Search ↓",
-      
-      // نصوص الـ Web Interactive Panel الجديدة بالإنجليزي
-      webTabExplore: "🔍 Explore Live Market",
-      webTabAdd: "➕ Add New Item",
-      webSearchPh: "Search items, cities, or type your request in slang for AI...",
-      webAiHeader: "✨ Instant Gemini Semantic Analysis:",
-      webAiLoading: "Searching and matching desires in Nablus and Ramallah...",
-      webLabelHave: "Item You Have",
-      webLabelWant: "Item You Want Instead",
-      webLabelCity: "Your Location (City)",
-      webLabelCat: "Item Category (Icon shown in market)",
-      webFormTitlePh: "e.g., Professional Camera with extra lens",
-      webFormSwapPh: "e.g., PlayStation 4 or Laptop",
-      webBtnSubmit: "Publish Offer to Live Market Instantly 🚀",
-
-      simHomeT: "🔍 Explore Swaps", simSearchPh: "Search for item, city...", simItem1T: "Excellent Bicycle", simItem1R: "Wanted: Tablet or Smart Screen", simItem1L: "📍 Nablus", simItem2T: "Professional DSLR Camera", simItem2R: "Wanted: Playstation 4 or Laptop", simItem2L: "📍 Ramallah", simOfferBtn: "Make Offer",
-      simAddT: "➕ Add New Item", simAddL1: "What item do you have?", simAddP1: "e.g., Smart Watch, Laptop...", simAddL2: "What do you want instead?", simAddP2: "e.g., iPhone...", simAddL3: "City", simAddBtn: "Publish Item Now",
-      simMsgT: "💬 Inbox Messages", simAvChar: "A", simChatN: "Ahmed Mahmoud", simChatM: "Is the bicycle still available?", simChatTime: "2m ago", navItemHome: "Home", navItemAdd: "Add Item", navItemMsg: "Chats",
-      stat1: "Platform Rating", stat2: "Successful Swaps", stat3: "Active Users", stat4: "100% Free",
-      aiTag: "Automated Matcher", aiTitle: "🤖 AI Smart Search Feature", aiDesc: "Describe what you have and what you want in a simple sentence. The AI will instantly match you with the best available deals across Palestinian cities.",
-      aiPh: "e.g., I have a PS4 and want to swap it for a bicycle in Nablus...", aiBtn: "Analyze with AI", aiResT: "✨ AI Instant Matches Recommended for You:", aiResCardT: "Mountain Bicycle (Owner: Ahmed from Nablus)", aiResCardR: "Wanted from his side: Playstation 4 or Smart TV", aiResCardM: "🎯 98% Match Score", aiResCardB: "Start Swap Now",
-      featTag: "Features", featTitle: "Why Choose Baddel?", featDesc: "An all-in-one platform combining direct modern bartering with local community trust for cash-free swaps.",
-      featC1T: "AI Smart Matching", featC1D: "Advanced AI models that parse barter offers and link double-coincidences of wants precisely.", featC2T: "Safe & Secure", featC2D: "Transparent user rating systems to guarantee seamless and trusted physical meetups.",
-      howTag: "How it Works", howTitle: "Three Simple Steps to Swap", step1T: "List Your Item", step1D: "Upload details of what you own and explicitly set what you are looking for.", step2T: "Discover Matches", step2D: "Explore what others offer in your city and target perfectly aligned listings.", step3T: "Complete the Deal", step3D: "Chat instantly to agree on a physical location and successfully swap.",
-      botTitle: "Baddel AI Assistant", botStatus: "Online & Ready", botWelcome: "Hello! I am your AI assistant. How can I help you barter your items today without any money? 🔄", botPh: "Ask me anything about bartering...", botSend: "Send", footer: "All Rights Reserved © Baddel Platform 2026"
+      dir: 'ltr', pageTitle: 'Baddel - Smart Bartering', langBtn: 'العربية', logo: 'Baddel', themeTitle: 'Toggle dark mode',
+      navFeat: 'Features', navHow: 'How it works', navSearch: 'AI search', navSim: 'Try the app', navCta: 'Try the app',
+      heroBadge: 'AI-powered barter engine',
+      heroTitle: '<span class="accent">Swap</span> your items<br />smartly with <span class="money">zero cash</span>',
+      heroDesc: 'A smart platform for trading what you don’t need for what you want in Palestine. Browse the market, list your item, or snap a photo and ask the assistant for something similar to swap.',
+      heroBtn: '📷 Snap your item, find a swap',
+      tabExplore: '🔍 Explore live market', tabAdd: '➕ Add new item',
+      webSearchPh: 'Search items or cities, or just describe what you want...', cameraTitle: 'Search with a photo of your item',
+      aiHeader: '✨ Smart search:', aiSearching: 'Understanding your request and matching it with the market...', aiFound: 'Found {n} listing(s) that fit your request.',
+      aiNone: 'No matching listings right now. Try other words or list your item.', aiFallback: 'Smart search is unavailable right now, showing regular search results.',
+      labelHave: 'Item you have', labelWant: 'Item you want instead', labelCity: 'Your city', labelCat: 'Category',
+      formTitlePh: 'e.g. Professional camera with extra lens', formSwapPh: 'e.g. PlayStation or laptop', btnSubmit: 'Publish to the market 🚀',
+      city_nablus: 'Nablus', city_ramallah: 'Ramallah', city_hebron: 'Hebron', city_jenin: 'Jenin', city_bethlehem: 'Bethlehem',
+      cat_electronics: '📷 Cameras & electronics', cat_sports: '🚲 Sports & bikes', cat_computers: '💻 Computers & laptops', cat_music: '🎸 Musical instruments', cat_others: '📦 Other',
+      stat1: 'Platform rating', stat2: 'Successful swaps', stat3: 'Active users', stat4: 'Completely free',
+      aiTag: 'Automated matcher', aiTitle: '🤖 AI smart search',
+      aiDesc: 'Describe what you have and what you want in one sentence, and the AI will match you with the best available swaps across Palestinian cities.',
+      aiPh: 'e.g. I have a PlayStation and want a bike in Nablus...', aiBtn: 'Analyze with AI', aiBtnBusy: 'Analyzing...', aiResT: '✨ Suggested swaps for you:',
+      featTag: 'Features', featTitle: 'Why Baddel?', featDesc: 'One place for direct bartering backed by local community trust, with no money involved.',
+      featC1T: 'Photo matching', featC1D: 'Snap your item in the chat and the assistant suggests similar listings, or owners who want something like yours.',
+      featC2T: 'Safe and trusted', featC2D: 'Clear ratings and a local community make every swap safer.',
+      howTag: 'How it works', howTitle: 'Three simple steps to swap',
+      step1T: 'List your item', step1D: 'Describe what you own and what you want in return.',
+      step2T: 'Find a match', step2D: 'Search with words, or show the assistant a photo of your item.',
+      step3T: 'Complete the swap', step3D: 'Send your offer to the owner and agree on where to meet.',
+      botTitle: 'Baddel AI assistant', botStatus: 'Online now, replies in seconds', botLabel: 'Ask the AI assistant', close: 'Close',
+      teaserTitle: 'Hi there! 👋', teaserText: 'Snap a photo of your item and I’ll suggest things you can swap it for.', teaserAsk: '💬 Ask a question',
+      chipPhoto: '📷 Snap my item', chipHow: 'How does swapping work?', chipWhat: 'What’s available right now?',
+      botWelcome: 'Hi! Upload a photo of your item and ask if we have something similar to swap, and I’ll suggest the best listings.',
+      botPh: 'Upload a photo and type your request...', botSend: 'Send', attachImage: 'Upload photo', removeImage: 'Remove photo', uploadedAlt: 'Uploaded item',
+      defaultImagePrompt: 'Do you have something similar I can exchange?', chatChecking: 'Checking the photo and available listings...', chatThinking: 'Typing...',
+      chatError: 'Could not reach the server. Make sure it is running and try again.', imageTooBig: 'The photo is larger than 8 MB, please choose a smaller one.', imageType: 'Please choose a JPG, PNG or WEBP photo.',
+      swapLabel: 'Wants:', makeOffer: 'Make offer', itemsFallback: 'Listing', emptyItems: 'No matching items. Try another search or list your own.',
+      loadFail: 'Could not load market listings, make sure the server is running.', publishOk: '📢 Your item is now live in the market!', publishFail: '❌ Could not publish, make sure the server is running.',
+      offerTitle: 'Make a swap offer', offerSubtitle: 'Your offer goes straight to the owner.', offerPrompt: 'What would you offer for {title}?', offerLabel: 'What will you offer for it?', offerPh: 'e.g. PlayStation with two controllers',
+      offerHint: 'The owner is looking for: {wants}', offerCancel: 'Cancel', offerSend: 'Send offer', offerSending: 'Sending...',
+      offerEmpty: 'Type the item you want to offer first.', offerOk: '💬 Your offer was sent to the owner!', offerFail: '❌ Could not send offer: {error}',
+      enterQuery: 'Type what you are looking for first.', darkOn: 'Dark mode on 🌙', lightOn: 'Light mode on ☀️',
+      defaultDesc: 'No scratches, very lightly used and clean', defaultUser: 'Community member',
+      footer: 'All rights reserved © Baddel 2026'
     }
   };
 
-  function toggleDarkMode() {
-    const isDark = document.body.classList.toggle('dark-mode');
-    document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌗';
-    showToastByLang(
-      isDark ? 'تم تفعيل الوضع الداكن 🌙' : 'تم تفعيل الوضع المضيء ☀️',
-      isDark ? 'Dark mode enabled 🌙' : 'Light mode enabled ☀️'
-    );
+  // Stored data uses Arabic values; these maps translate them for display
+  const CATEGORY_LABELS = {
+    'إلكترونيات': { ar: 'إلكترونيات', en: 'Electronics' },
+    'رياضة': { ar: 'رياضة', en: 'Sports' },
+    'حاسوب': { ar: 'حاسوب', en: 'Computers' },
+    'موسيقى': { ar: 'موسيقى', en: 'Music' },
+    'أخرى': { ar: 'أخرى', en: 'Other' },
+    'أغراض': { ar: 'أغراض', en: 'Items' }
+  };
+  const CITY_LABELS = {
+    'نابلس': { ar: 'نابلس', en: 'Nablus' },
+    'رام الله': { ar: 'رام الله', en: 'Ramallah' },
+    'الخليل': { ar: 'الخليل', en: 'Hebron' },
+    'جنين': { ar: 'جنين', en: 'Jenin' },
+    'بيت لحم': { ar: 'بيت لحم', en: 'Bethlehem' }
+  };
+
+  let currentLang = 'ar';
+  let itemsData = [];
+  const rendered = {};
+  let webSearchTimer = null;
+  let webSearchSeq = 0;
+  let selectedChatImage = null;
+  let attachmentUrl = null;
+  let isSending = false;
+  let toastTimer = null;
+
+  // ── Helpers ──
+  function tr(key, vars = {}) {
+    let text = translations[currentLang][key] ?? translations.ar[key] ?? key;
+    Object.entries(vars).forEach(([name, value]) => { text = text.replace(`{${name}}`, value); });
+    return text;
+  }
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function labelFor(map, value, lang = currentLang) {
+    if (!value) return '';
+    const entry = map[value] || Object.values(map).find(e => e.en === value || e.ar === value);
+    return entry ? entry[lang] : value;
+  }
+  // Item text comes from item.translations[lang]; falls back to the original field
+  function localized(item, field, lang = currentLang) {
+    const value = item?.translations?.[lang]?.[field];
+    return (typeof value === 'string' && value.trim()) ? value : (item?.[field] || '');
+  }
+  function isSafeImage(url) { return typeof url === 'string' && /^(https?:|data:image\/)/i.test(url); }
+
+  function showToast(key, vars) {
+    const toast = document.getElementById('toast');
+    toast.textContent = tr(key, vars);
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  async function fetchJSON(url, options) {
+    const response = await fetch(url, options);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || data.result || data.reply || `HTTP ${response.status}`);
+    return data;
+  }
+
+  // ── i18n ──
+  function applyTranslations() {
+    const dict = translations[currentLang];
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = dict.dir;
+    document.title = dict.pageTitle;
+    document.body.classList.toggle('lang-en', currentLang === 'en');
+    document.querySelectorAll('[data-i18n]').forEach(node => { if (dict[node.dataset.i18n] !== undefined) node.textContent = dict[node.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(node => { if (dict[node.dataset.i18nHtml] !== undefined) node.innerHTML = dict[node.dataset.i18nHtml]; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(node => { if (dict[node.dataset.i18nPh] !== undefined) node.placeholder = dict[node.dataset.i18nPh]; });
+    document.querySelectorAll('[data-i18n-title]').forEach(node => {
+      const value = dict[node.dataset.i18nTitle];
+      if (value !== undefined) { node.title = value; node.setAttribute('aria-label', value); }
+    });
+    Object.entries(rendered).forEach(([id, state]) => renderItems(state.list, id, state.emptyKey));
   }
 
   function toggleLanguage() {
     currentLang = currentLang === 'ar' ? 'en' : 'ar';
-    const dict = translations[currentLang];
+    applyTranslations();
+  }
 
-    document.documentElement.lang = currentLang;
-    document.body.setAttribute('dir', dict.dir);
-    if(currentLang === 'en') {
-      document.body.classList.add('lang-en');
-    } else {
-      document.body.classList.remove('lang-en');
+  function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌗';
+    showToast(isDark ? 'darkOn' : 'lightOn');
+  }
+
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+  // ── Market ──
+  function buildItemCard(item) {
+    const card = el('article', 'web-card');
+    if (isSafeImage(item.image)) {
+      const img = el('img', 'card-image');
+      img.src = item.image; img.alt = localized(item, 'title'); img.loading = 'lazy';
+      img.onerror = () => img.remove();
+      card.appendChild(img);
     }
+    const meta = el('div', 'card-meta');
+    meta.append(
+      el('span', 'card-badge', `${item.icon || '📦'} ${labelFor(CATEGORY_LABELS, item.category) || tr('itemsFallback')}`),
+      el('span', 'card-owner', localized(item, 'user'))
+    );
+    card.append(meta, el('h3', 'card-title', localized(item, 'title') || tr('itemsFallback')));
+    const desc = localized(item, 'desc');
+    if (desc) card.appendChild(el('p', 'card-desc', desc));
+    const swap = el('div', 'card-swap', `${tr('swapLabel')} `);
+    swap.appendChild(el('strong', '', localized(item, 'swapFor')));
+    const footer = el('div', 'card-footer');
+    const offerButton = el('button', 'btn-card-action', tr('makeOffer'));
+    offerButton.type = 'button';
+    offerButton.addEventListener('click', () => triggerTrade(item));
+    footer.append(el('span', 'card-location', `📍 ${labelFor(CITY_LABELS, item.location)}`), offerButton);
+    card.append(swap, footer);
+    return card;
+  }
 
-    document.getElementById('langBtn').textContent = dict.langBtn;
-    document.getElementById('txt-logo').textContent = dict.logo;
-    document.getElementById('nav-feat').textContent = dict.navFeat;
-    document.getElementById('nav-how').textContent = dict.navHow;
-    document.getElementById('nav-search').textContent = dict.navSearch;
-    document.getElementById('nav-sim').textContent = dict.navSim;
-    document.getElementById('nav-cta-btn').textContent = dict.navCta;
-    
-    document.getElementById('mob-feat').textContent = dict.navFeat;
-    document.getElementById('mob-how').textContent = dict.navHow;
-    document.getElementById('mob-search').textContent = dict.navSearch;
-    document.getElementById('mob-sim').textContent = dict.navSim;
+  function renderItems(list = itemsData, containerId = 'webItemsContainer', emptyKey = 'emptyItems') {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    rendered[containerId] = { list, emptyKey };
+    container.replaceChildren();
+    if (!list.length) { container.appendChild(el('p', 'empty-state', tr(emptyKey))); return; }
+    list.forEach(item => container.appendChild(buildItemCard(item)));
+  }
 
-    document.getElementById('hero-badge-txt').textContent = dict.heroBadge;
-    document.getElementById('hero-title-html').innerHTML = dict.heroTitle;
-    document.getElementById('hero-desc-txt').textContent = dict.heroDesc;
-    document.getElementById('hero-btn').textContent = dict.heroBtn;
-
-    // 💡 تحديث عناصر الـ Web Interactive Panel الجديدة هنا ديناميكياً
-    if(document.getElementById('tab-explore')) document.getElementById('tab-explore').textContent = dict.webTabExplore;
-    if(document.getElementById('tab-add')) document.getElementById('tab-add').textContent = dict.webTabAdd;
-    if(document.getElementById('webSearchInput')) document.getElementById('webSearchInput').placeholder = dict.webSearchPh;
-    if(document.getElementById('aiHeader')) document.getElementById('aiHeader').textContent = dict.webAiHeader;
-    if(document.getElementById('aiText')) document.getElementById('aiText').textContent = dict.webAiLoading;
-    
-    // تحديث تيجان ونصوص الفورم الجديد
-    const webForm = document.querySelector('.web-form');
-    if(webForm) {
-      const labels = webForm.querySelectorAll('.form-group label');
-      if(labels.length >= 4) {
-        labels[0].textContent = dict.webLabelHave;
-        labels[1].textContent = dict.webLabelWant;
-        labels[2].textContent = dict.webLabelCity;
-        labels[3].textContent = dict.webLabelCat;
-      }
-      if(document.getElementById('formTitle')) document.getElementById('formTitle').placeholder = dict.webFormTitlePh;
-      if(document.getElementById('formSwap')) document.getElementById('formSwap').placeholder = dict.webFormSwapPh;
-      if(document.querySelector('.btn-submit-web')) document.querySelector('.btn-submit-web').textContent = dict.webBtnSubmit;
+  async function loadItems() {
+    try {
+      const data = await fetchJSON(`${BACKEND_URL}/api/items`);
+      itemsData = Array.isArray(data) ? data : [];
+    } catch (error) {
+      console.error('Error loading items:', error);
+      showToast('loadFail');
     }
-
-    // تحديث خيارات المدن والتصنيفات للفورم العريض للـ ويب
-    const webLocSelect = document.getElementById('formLocation');
-    if(webLocSelect && webLocSelect.options.length >= 4) {
-      if(currentLang === 'en') {
-        webLocSelect.options[0].text = "Nablus"; webLocSelect.options[1].text = "Ramallah"; webLocSelect.options[2].text = "Hebron"; webLocSelect.options[3].text = "Jenin";
-      } else {
-        webLocSelect.options[0].text = "نابلس"; webLocSelect.options[1].text = "رام الله"; webLocSelect.options[2].text = "الخليل"; webLocSelect.options[3].text = "جنين";
-      }
-    }
-
-    const webIconSelect = document.getElementById('formIcon');
-    if(webIconSelect && webIconSelect.options.length >= 4) {
-      if(currentLang === 'en') {
-        webIconSelect.options[0].text = "📷 Cameras & Electronics"; webIconSelect.options[1].text = "🚲 Sports & Bikes"; webIconSelect.options[2].text = "💻 Computers & Laptops"; webIconSelect.options[3].text = "📦 Others";
-      } else {
-        webIconSelect.options[0].text = "📷 كاميرات وإلكترونيات"; webIconSelect.options[1].text = "🚲 رياضة ودراجات"; webIconSelect.options[2].text = "💻 أجهزة حاسوب ولابتوب"; webIconSelect.options[3].text = "📦 أخرى";
-      }
-    }
-
-    // إعادة بناء الكروت لعرضها باللغة الصحيحة فوراً
     renderItems();
-
-    // Simulator (القديم في حال وجوده)
-    if(document.getElementById('sim-home-title')) document.getElementById('sim-home-title').textContent = dict.simHomeT;
-    if(document.getElementById('sim-search-input')) document.getElementById('sim-search-input').placeholder = dict.simSearchPh;
-    if(document.getElementById('sim-item1-title')) document.getElementById('sim-item1-title').textContent = dict.simItem1T;
-    if(document.getElementById('sim-item1-req')) document.getElementById('sim-item1-req').textContent = dict.simItem1R;
-    if(document.getElementById('sim-item1-loc')) document.getElementById('sim-item1-loc').textContent = dict.simItem1L;
-    if(document.getElementById('sim-item2-title')) document.getElementById('sim-item2-title').textContent = dict.simItem2T;
-    if(document.getElementById('sim-item2-req')) document.getElementById('sim-item2-req').textContent = dict.simItem2R;
-    if(document.getElementById('sim-item2-loc')) document.getElementById('sim-item2-loc').textContent = dict.simItem2L;
-    
-    document.querySelectorAll('.sim-offer-btn').forEach(btn => btn.textContent = dict.simOfferBtn);
-
-    if(document.getElementById('sim-add-title')) document.getElementById('sim-add-title').textContent = dict.simAddT;
-    if(document.getElementById('sim-add-lbl1')) document.getElementById('sim-add-lbl1').textContent = dict.simAddL1;
-    if(document.getElementById('sim-add-ph1')) document.getElementById('sim-add-ph1').placeholder = dict.simAddP1;
-    if(document.getElementById('sim-add-lbl2')) document.getElementById('sim-add-lbl2').textContent = dict.simAddL2;
-    if(document.getElementById('sim-add-ph2')) document.getElementById('sim-add-ph2').placeholder = dict.simAddP2;
-    if(document.getElementById('sim-add-lbl3')) document.getElementById('sim-add-lbl3').textContent = dict.simAddL3;
-    if(document.getElementById('sim-add-btn')) document.getElementById('sim-add-btn').textContent = dict.simAddBtn;
-
-    const select = document.getElementById('sim-add-select');
-    if(select && select.options.length >= 3) {
-      if(currentLang === 'en') {
-        select.options[0].text = "Nablus"; select.options[1].text = "Ramallah"; select.options[2].text = "Hebron";
-      } else {
-        select.options[0].text = "نابلس"; select.options[1].text = "رام الله"; select.options[2].text = "الخليل";
-      }
-    }
-
-    if(document.getElementById('sim-msg-title')) document.getElementById('sim-msg-title').textContent = dict.simMsgT;
-    if(document.getElementById('sim-avatar-char')) document.getElementById('sim-avatar-char').textContent = dict.simAvChar;
-    if(document.getElementById('sim-chat-name')) document.getElementById('sim-chat-name').textContent = dict.simChatN;
-    if(document.getElementById('sim-chat-msg')) document.getElementById('sim-chat-msg').textContent = dict.simChatM;
-    if(document.getElementById('sim-chat-time')) document.getElementById('sim-chat-time').textContent = dict.simChatTime;
-
-    const navHome = document.querySelector('.nav-item-home');
-    const navAdd = document.querySelector('.nav-item-add');
-    const navMsg = document.querySelector('.nav-item-msg');
-    if(navHome) navHome.textContent = dict.navItemHome;
-    if(navAdd) navAdd.textContent = dict.navItemAdd;
-    if(navMsg) navMsg.textContent = dict.navItemMsg;
-
-    // Stats
-    document.getElementById('stat-lbl1').textContent = dict.stat1;
-    document.getElementById('stat-lbl2').textContent = dict.stat2;
-    document.getElementById('stat-lbl3').textContent = dict.stat3;
-    document.getElementById('stat-lbl4').textContent = dict.stat4;
-
-    // AI Search
-    document.getElementById('ai-search-tag').textContent = dict.aiTag;
-    document.getElementById('ai-search-title').textContent = dict.aiTitle;
-    document.getElementById('ai-search-desc').textContent = dict.aiDesc;
-    document.getElementById('aiSearchInput').placeholder = dict.aiPh;
-    document.getElementById('ai-search-btn').textContent = dict.aiBtn;
-    document.getElementById('ai-res-title').textContent = dict.aiResT;
-    document.getElementById('ai-res-card-t').textContent = dict.aiResCardT;
-    document.getElementById('ai-res-card-r').textContent = dict.aiResCardR;
-    document.getElementById('ai-res-card-m').textContent = dict.aiResCardM;
-    document.getElementById('ai-res-card-b').textContent = dict.aiResCardB;
-
-    // Features
-    document.getElementById('feat-tag').textContent = dict.featTag;
-    document.getElementById('feat-title').textContent = dict.featTitle;
-    document.getElementById('feat-desc').textContent = dict.featDesc;
-    document.getElementById('feat-c1-t').textContent = dict.featC1T;
-    document.getElementById('feat-c1-d').textContent = dict.featC1D;
-    document.getElementById('feat-c2-t').textContent = dict.featC2T;
-    document.getElementById('feat-c2-d').textContent = dict.featC2D;
-
-    // How
-    document.getElementById('how-tag').textContent = dict.howTag;
-    document.getElementById('how-title').textContent = dict.howTitle;
-    document.getElementById('step1-t').textContent = dict.step1T;
-    document.getElementById('step1-d').textContent = dict.step1D;
-    document.getElementById('step2-t').textContent = dict.step2T;
-    document.getElementById('step2-d').textContent = dict.step2D;
-    document.getElementById('step3-t').textContent = dict.step3T;
-    document.getElementById('step3-d').textContent = dict.step3D;
-
-    // Bot
-    document.getElementById('bot-h-title').textContent = dict.botTitle;
-    document.getElementById('bot-h-status').textContent = dict.botStatus;
-    document.getElementById('bot-welcome-msg').textContent = dict.botWelcome;
-    document.getElementById('aiChatInputField').placeholder = dict.botPh;
-    document.getElementById('bot-send-btn').textContent = dict.botSend;
-    document.getElementById('footer-text').textContent = dict.footer;
   }
 
-  function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open');
-  }
-
-  function showToastByLang(msgAr, msgEn) {
-    const toast = document.getElementById('toast');
-    toast.textContent = currentLang === 'ar' ? msgAr : msgEn;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
-  }
-
-  function switchSimView(viewId) {
-    const views = document.querySelectorAll('.app-view');
-    views.forEach(view => view.classList.remove('active'));
-
-    const targetView = document.getElementById(viewId);
-    if(targetView) targetView.classList.add('active');
-
-    document.querySelectorAll('.phone-nav-item').forEach(btn => btn.classList.remove('active'));
-    if (viewId === 'sim-home') document.getElementById('sim-nav-home').classList.add('active');
-    if (viewId === 'sim-add') document.getElementById('sim-nav-add').classList.add('active');
-    if (viewId === 'sim-messages') document.getElementById('sim-nav-messages').classList.add('active');
-  }
-
-  function triggerAISearch() {
-    const query = document.getElementById('aiSearchInput').value.trim();
-    if(!query) {
-      showToastByLang('من فضلك اكتب ما تبحث عنه أولاً！', 'Please write what you are looking for first!');
-      return;
-    }
-    showToastByLang('جاري تحليل نص المقايضة ومطابقته بالـ AI...', 'Analyzing barter request with AI...');
-    setTimeout(() => {
-      document.getElementById('aiResults').style.display = 'block';
-    }, 1200);
-  }
-
-  function toggleAIChat() {
-    const win = document.getElementById('aiChatWindow');
-    win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
-  }
-
- async function sendFloatingChatMessage() {
-  const input = document.getElementById('aiChatInputField');
-  const txt = input.value.trim();
-  if (!txt) return;
-
-  const container = document.getElementById('aiChatMessages');
-  
-  // 1. عرض رسالة المستخدم فوراً
-  container.innerHTML += `<div class="msg-bubble user">${txt}</div>`;
-  input.value = '';
-  
-  // 2. إضافة مؤشر "جاري التفكير..."
-  container.innerHTML += `<div class="msg-bubble bot" id="loading">Thinking ... 🧠</div>`;
-  container.scrollTop = container.scrollHeight;
-
-  try {
-    // 3. استخدام دالتكِ للاتصال بالسيرفر
-    const res = await fetch("https://fuzzy-space-barnacle-r4wr5j75rx9hxqqg-5000.app.github.dev/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: txt })
+  function switchView(viewName) {
+    ['explore', 'add'].forEach(name => {
+      document.getElementById(`view-${name}`).classList.toggle('active', name === viewName);
+      document.getElementById(`tab-${name}`).classList.toggle('active', name === viewName);
     });
-    
-    const data = await res.json();
-    
-    // 4. إزالة مؤشر التفكير وإضافة رد البوت
-    document.getElementById('loading').remove();
-    container.innerHTML += `<div class="msg-bubble bot">${data.reply}</div>`;
+  }
+
+  function localFilter(query) {
+    const tokens = query.toLowerCase().split(/\s+/).filter(tok => tok.length > 1);
+    return itemsData.filter(item => {
+      const haystack = [
+        item.title, item.desc, item.swapFor, item.user, item.category, item.location,
+        ...['ar', 'en'].flatMap(lang => ['title', 'desc', 'swapFor', 'user'].map(f => localized(item, f, lang))),
+        labelFor(CATEGORY_LABELS, item.category, 'en'), labelFor(CITY_LABELS, item.location, 'en')
+      ].join(' ').toLowerCase();
+      return tokens.some(tok => haystack.includes(tok));
+    });
+  }
+
+  async function fetchAISearch(query) {
+    const data = await fetchJSON(`${BACKEND_URL}/api/ai/search?query=${encodeURIComponent(query)}`);
+    return Array.isArray(data) ? data : [];
+  }
+
+  // Instant local filter while typing, then the AI refines the results
+  function onWebSearchInput() {
+    const query = document.getElementById('webSearchInput').value.trim();
+    const aiBlock = document.getElementById('aiBlock');
+    const aiText = document.getElementById('aiText');
+    clearTimeout(webSearchTimer);
+    const requestId = ++webSearchSeq;
+
+    if (query.length < 3) { aiBlock.hidden = true; renderItems(itemsData); return; }
+
+    renderItems(localFilter(query));
+    aiBlock.hidden = false;
+    aiText.textContent = tr('aiSearching');
+
+    webSearchTimer = setTimeout(async () => {
+      try {
+        const results = await fetchAISearch(query);
+        if (requestId !== webSearchSeq) return;
+        renderItems(results);
+        aiText.textContent = results.length ? tr('aiFound', { n: results.length }) : tr('aiNone');
+      } catch (error) {
+        if (requestId !== webSearchSeq) return;
+        aiText.textContent = tr('aiFallback');
+      }
+    }, 700);
+  }
+
+  async function triggerAISearch() {
+    const query = document.getElementById('aiSearchInput').value.trim();
+    if (!query) { showToast('enterQuery'); return; }
+    const button = document.getElementById('aiSearchBtn');
+    button.disabled = true;
+    button.textContent = tr('aiBtnBusy');
+    let results;
+    try { results = await fetchAISearch(query); }
+    catch (error) { console.error('AI search failed:', error); results = localFilter(query); }
+    renderItems(results, 'aiResultsGrid', 'aiNone');
+    document.getElementById('aiResults').classList.add('visible');
+    button.disabled = false;
+    button.textContent = tr('aiBtn');
+  }
+
+  async function handleWebSubmit(event) {
+    event.preventDefault();
+    const categorySelect = document.getElementById('formCategory');
+    const option = categorySelect.options[categorySelect.selectedIndex];
+    const submitButton = document.getElementById('btnSubmitWeb');
+    const newItem = {
+      title: document.getElementById('formTitle').value.trim(),
+      swapFor: document.getElementById('formSwap').value.trim(),
+      location: document.getElementById('formLocation').value,
+      category: categorySelect.value,
+      icon: option.dataset.icon,
+      desc: tr('defaultDesc'),
+      user: tr('defaultUser'),
+      lang: currentLang
+    };
+    submitButton.disabled = true;
+    try {
+      const savedItem = await fetchJSON(`${BACKEND_URL}/api/items`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newItem)
+      });
+      itemsData.unshift(savedItem);
+      document.getElementById('webSearchInput').value = '';
+      document.getElementById('aiBlock').hidden = true;
+      renderItems();
+      event.target.reset();
+      switchView('explore');
+      showToast('publishOk');
+    } catch (error) {
+      console.error('Error creating item:', error);
+      showToast('publishFail');
+    } finally {
+      submitButton.disabled = false;
+    }
+  }
+
+  // ── Offer modal (custom replacement for window.prompt) ──
+  async function triggerTrade(item) {
+    const title = localized(item, 'title') || tr('itemsFallback');
+    const wants = localized(item, 'swapFor');
+    await baddelPrompt({
+      icon: '🔄',
+      title: tr('offerTitle'),
+      message: tr('offerSubtitle'),
+      label: tr('offerPrompt', { title }),
+      placeholder: tr('offerPh'),
+      hint: wants ? tr('offerHint', { wants }) : '',
+      confirmText: tr('offerSend'),
+      cancelText: tr('offerCancel'),
+      busyText: tr('offerSending'),
+      requiredMessage: tr('offerEmpty'),
+      maxLength: 200,
+      item: {
+        image: item.image,
+        title: `${item.icon || '📦'} ${title}`,
+        subtitle: wants ? `${tr('swapLabel')} ${wants}` : '',
+        meta: [localized(item, 'user'), labelFor(CITY_LABELS, item.location)].filter(Boolean).join(' · ')
+      },
+      // Runs while the modal shows a spinner; throwing keeps it open with the message
+      onConfirm: async offeredItem => {
+        try {
+          await fetchJSON(`${BACKEND_URL}/api/trades`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ item_id: item._id, offerer_name: tr('defaultUser'), offered_item: offeredItem })
+          });
+        } catch (error) {
+          console.error('Error triggering trade:', error);
+          throw new Error(tr('offerFail', { error: error.message }));
+        }
+        showToast('offerOk');
+      }
+    });
+  }
+
+  // ── Assistant chat ──
+  function toggleAIChat(force) {
+    const win = document.getElementById('aiChatWindow');
+    const open = typeof force === 'boolean' ? force : !win.classList.contains('open');
+    win.classList.toggle('open', open);
+    document.body.classList.toggle('chat-open', open);
+    document.getElementById('botLauncher').setAttribute('aria-expanded', String(open));
+    if (open) {
+      hideTeaser();
+      document.getElementById('botDock').classList.add('seen');
+      document.getElementById('aiChatInputField').focus();
+    }
+  }
+
+  // ── Teaser bubble: appears once per visit to point people at the photo feature ──
+  let teaserTimer = null;
+  function showTeaser() {
+    if (document.body.classList.contains('chat-open')) return;
+    try {
+      if (sessionStorage.getItem('baddelTeaserShown')) return;
+      sessionStorage.setItem('baddelTeaserShown', '1');
+    } catch (error) { /* storage blocked: just show it */ }
+    const teaser = document.getElementById('botTeaser');
+    teaser.hidden = false;
+    requestAnimationFrame(() => teaser.classList.add('show'));
+    teaserTimer = setTimeout(hideTeaser, 12000);
+  }
+  function hideTeaser() {
+    clearTimeout(teaserTimer);
+    const teaser = document.getElementById('botTeaser');
+    if (teaser.hidden) return;
+    teaser.classList.remove('show');
+    setTimeout(() => { teaser.hidden = true; }, 250);
+  }
+
+  function sendQuickMessage(button) {
+    document.getElementById('aiChatInputField').value = button.textContent.trim();
+    sendFloatingChatMessage();
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('chat-open') && !document.querySelector('dialog[open]')) {
+      toggleAIChat(false);
+      document.getElementById('botLauncher').focus();
+    }
+  });
+
+  function openChatWithImage() {
+    toggleAIChat(true);
+    document.getElementById('aiChatImageInput').click();
+  }
+
+  function onChatImageSelected() {
+    const fileInput = document.getElementById('aiChatImageInput');
+    const file = fileInput.files[0];
+    if (!file) return;
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) { fileInput.value = ''; showToast('imageType'); return; }
+    if (file.size > MAX_IMAGE_BYTES) { fileInput.value = ''; showToast('imageTooBig'); return; }
+
+    clearChatImage(false);
+    selectedChatImage = file;
+    attachmentUrl = URL.createObjectURL(file);
+    document.getElementById('chatAttachmentThumb').src = attachmentUrl;
+    document.getElementById('chatAttachmentName').textContent = file.name;
+    document.getElementById('chatAttachment').hidden = false;
+
+    const input = document.getElementById('aiChatInputField');
+    if (!input.value.trim()) input.value = tr('defaultImagePrompt');
+    input.focus();
+  }
+
+  function clearChatImage(resetInput = true) {
+    if (attachmentUrl) URL.revokeObjectURL(attachmentUrl);
+    attachmentUrl = null;
+    selectedChatImage = null;
+    document.getElementById('chatAttachment').hidden = true;
+    document.getElementById('chatAttachmentThumb').removeAttribute('src');
+    if (resetInput) document.getElementById('aiChatImageInput').value = '';
+  }
+
+  function scrollChat() {
+    const container = document.getElementById('aiChatMessages');
     container.scrollTop = container.scrollHeight;
-    
-  } catch (error) {
-    document.getElementById('loading').remove();
-    container.innerHTML += `<div class="msg-bubble bot">عذراً، حدث خطأ في الاتصال بالسيرفر.</div>`;
   }
 
+  function appendChatText(role, text) {
+    const bubble = el('div', `msg-bubble ${role}`, text);
+    document.getElementById('aiChatMessages').appendChild(bubble);
+    return bubble;
   }
 
+  function appendChatMatches(matches) {
+    if (!Array.isArray(matches) || !matches.length) return;
+    const list = el('div', 'chat-match-list');
+    matches.forEach(item => {
+      const card = el('article', 'chat-match-card');
+      if (isSafeImage(item.image)) {
+        const img = el('img');
+        img.src = item.image; img.alt = localized(item, 'title'); img.loading = 'lazy';
+        img.onerror = () => img.remove();
+        card.appendChild(img);
+      }
+      const copy = el('div', 'chat-match-copy');
+      copy.appendChild(el('strong', '', `${item.icon || ''} ${localized(item, 'title') || tr('itemsFallback')}`.trim()));
+      const desc = localized(item, 'desc');
+      const swapFor = localized(item, 'swapFor');
+      if (desc) copy.appendChild(el('span', '', desc));
+      if (swapFor) copy.appendChild(el('span', '', `${tr('swapLabel')} ${swapFor}`));
+      const metaLine = [localized(item, 'user'), labelFor(CITY_LABELS, item.location)].filter(Boolean).join(' · ');
+      if (metaLine) copy.appendChild(el('span', 'chat-match-meta', metaLine));
+      const offerButton = el('button', 'chat-match-btn', tr('makeOffer'));
+      offerButton.type = 'button';
+      offerButton.addEventListener('click', () => triggerTrade(item));
+      copy.appendChild(offerButton);
+      card.appendChild(copy);
+      list.appendChild(card);
+    });
+    document.getElementById('aiChatMessages').appendChild(list);
+  }
+
+  function setSending(state) {
+    isSending = state;
+    document.getElementById('botSendBtn').disabled = state;
+  }
+
+  async function sendFloatingChatMessage() {
+    if (isSending) return;
+    const input = document.getElementById('aiChatInputField');
+    const text = input.value.trim();
+    const imageFile = selectedChatImage;
+    if (!text && !imageFile) return;
+
+    const prompt = text || tr('defaultImagePrompt');
+    document.getElementById('chatChips').hidden = true;
+    const userBubble = appendChatText('user', prompt);
+    if (imageFile) {
+      const preview = el('img', 'chat-upload-preview');
+      preview.alt = tr('uploadedAlt');
+      preview.src = URL.createObjectURL(imageFile);
+      preview.onload = scrollChat;
+      userBubble.appendChild(preview);
+    }
+    input.value = '';
+    clearChatImage();
+
+    const loading = appendChatText('bot', imageFile ? tr('chatChecking') : tr('chatThinking'));
+    loading.classList.add('typing');
+    setSending(true);
+    scrollChat();
+
+    try {
+      let response;
+      if (imageFile) {
+        const formData = new FormData();
+        formData.append('image', imageFile);
+        formData.append('prompt', prompt);
+        formData.append('lang', currentLang);
+        response = await fetch(`${BACKEND_URL}/analyze`, { method: 'POST', body: formData });
+      } else {
+        response = await fetch(`${BACKEND_URL}/chat`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, lang: currentLang })
+        });
+      }
+      const data = await response.json().catch(() => ({}));
+      loading.remove();
+      appendChatText('bot', data.result || data.reply || tr('chatError'));
+      appendChatMatches(data.matches);
+    } catch (error) {
+      console.error('Chat failed:', error);
+      loading.remove();
+      appendChatText('bot', tr('chatError'));
+    } finally {
+      setSending(false);
+      scrollChat();
+    }
+  }
+
+  // ── Boot ──
   document.addEventListener('DOMContentLoaded', () => {
-    const faders = document.querySelectorAll('.fade-in');
-    const appearOptions = { threshold: 0.1 };
-    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    loadItems();
+    setTimeout(showTeaser, 3500);
+    const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        obs.unobserve(entry.target);
       });
-    }, appearOptions);
-    faders.forEach(fader => appearOnScroll.observe(fader));
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(node => observer.observe(node));
   });
 </script>
 
